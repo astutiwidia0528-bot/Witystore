@@ -1,0 +1,458 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tiket Bioskop - Witystore</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Quicksand:wght@400;500;600;700&display=swap');
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: linear-gradient(135deg,#ffe5f5,#ecd4ff);
+  color: #812ba5;
+  font-family: 'Quicksand',sans-serif;
+  font-weight: 600;
+}
+
+main {
+  max-width: 850px;
+  margin: auto;
+  padding: 12px;
+}
+
+h1,h2,h3 {
+  font-family: 'Fredoka',sans-serif;
+  margin: 8px 0;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px;
+}
+
+header a {
+  text-decoration: none;
+  font-size: 24px;
+}
+
+.banner {
+  text-align: center;
+  padding: 25px 10px;
+  border-radius: 25px;
+  background: linear-gradient(135deg,#f9c7ee,#dcb0fa);
+  border: 2px solid white;
+}
+
+.banner h1 {
+  font-size: 34px;
+}
+
+.banner strong {
+  color: #dc398c;
+  font-size: 32px;
+}
+
+.ilustrasi {
+  font-size: 60px;
+}
+
+.diskon {
+  background: linear-gradient(90deg,#e779b8,#bd4acb);
+  color: white;
+  border-radius: 30px;
+  padding: 12px;
+  margin: 12px auto;
+  max-width: 320px;
+}
+
+.menu {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 7px;
+  margin: 12px 0;
+}
+
+.menu a {
+  background: #fff5ff;
+  padding: 12px 3px;
+  text-align: center;
+  border-radius: 17px;
+  text-decoration: none;
+  color: #812ba5;
+  font-size: 12px;
+  box-shadow: 0 4px 8px #b45ed525;
+}
+
+.menu span {
+  display: block;
+  font-size: 28px;
+}
+
+.card {
+  background: #fff7ff;
+  border: 2px solid white;
+  border-radius: 22px;
+  padding: 16px;
+  margin-bottom: 12px;
+  box-shadow: 0 5px 12px #b45ed520;
+}
+
+input, select {
+  width: 100%;
+  padding: 12px;
+  margin: 6px 0 12px;
+  border: 1px solid #deb5ed;
+  border-radius: 12px;
+  background: white;
+  color: #70258d;
+  font: inherit;
+  font-size: 16px;
+}
+
+.btn {
+  display: block;
+  width: 100%;
+  background: linear-gradient(90deg,#db87c7,#a66bd7);
+  color: white;
+  text-align: center;
+  text-decoration: none;
+  padding: 13px;
+  border: none;
+  border-radius: 25px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.counter {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.counter button {
+  background: #f0d4fa;
+  color: #9b35c2;
+  border: 1px solid #deb5ed;
+  border-radius: 10px;
+  width: 32px;
+  height: 32px;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.harga {
+  color: #ce2989;
+  font-weight: 700;
+}
+
+.total {
+  background: #f8d5f3;
+  border-radius: 15px;
+  padding: 12px;
+}
+
+.total h2 {
+  color: #c52b87;
+  font-size: 30px;
+}
+
+.dua {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+small {
+  font-size: 12px;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media(max-width:600px) {
+  .dua {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+<main>
+
+<header>
+  <a href="index.html">⬅️</a>
+  <h2>Witystore 🎀</h2>
+  <a href="index.html">🏠</a>
+</header>
+
+<div class="banner">
+  <div class="ilustrasi">🍿🎟️🥤</div>
+  <h1>Tiket Bioskop</h1>
+  <strong>CGV</strong>
+  <div class="diskon">
+    <h2>Diskon 15%</h2>
+    Setiap pembelian 2 tiket
+  </div>
+  🎁 Promo B1G1 • F&B
+</div>
+
+<div class="menu">
+  <a href="#jadwal">
+    <span>🎬</span>Jadwal Film
+  </a>
+  <a href="#tiket">
+    <span>🎟️</span>Pesan Tiket
+  </a>
+  <a href="#fnb">
+    <span>🍿</span>F&B
+  </a>
+  <a href="#promo">
+    <span>🎁</span>Promo B1G1
+  </a>
+</div>
+
+<section class="card" id="jadwal">
+  <h2>📅 Cek Jadwal Bioskop</h2>
+  <p>Cek film, lokasi, harga dan jam tayang melalui website resmi CGV.</p>
+
+  <a class="btn" href="https://www.cgv.id/" target="_blank" rel="noopener noreferrer">
+    🔍 Cek Jadwal Film CGV
+  </a>
+</section>
+
+<div class="dua">
+
+<section class="card" id="tiket">
+  <h2>🎟️ Pesan Tiket</h2>
+
+  <label>Judul Film</label>
+  <input id="film" placeholder="Nama film">
+
+  <label>Lokasi Bioskop</label>
+  <input id="lokasi" placeholder="Nama CGV">
+
+  <label>Tanggal</label>
+  <input id="tanggal" type="date">
+
+  <label>Jam Tayang</label>
+  <input id="jam" type="time">
+
+  <label>Harga normal per tiket</label>
+  <input id="harga" type="number" min="0" placeholder="Contoh: 50000" oninput="hitung()">
+
+  <div class="row">
+    Jumlah tiket
+    <div class="counter">
+      <button onclick="ubah('tiket',-1)">−</button>
+      <b id="jumlahTiket">2</b>
+      <button onclick="ubah('tiket',1)">+</button>
+    </div>
+  </div>
+
+  <hr>
+
+  <div class="row">
+    Harga normal
+    <span id="normal">Rp0</span>
+  </div>
+
+  <div class="row">
+    Diskon 15%
+    <span class="harga" id="potongan">Rp0</span>
+  </div>
+
+  <div class="row total">
+    Total tiket
+    <b class="harga" id="totalTiket">Rp0</b>
+  </div>
+
+  <small>✔ Diskon berlaku setiap pembelian 2 tiket.</small>
+</section>
+
+<section class="card" id="fnb">
+  <h2>🍿 Pilih F&B</h2>
+  <p>Opsional</p>
+
+  <div class="row">
+    <div>
+      🍿 Popcorn Regular<br>
+      <span class="harga">Rp35.000</span>
+    </div>
+    <div class="counter">
+      <button onclick="ubah('popcorn',-1)">−</button>
+      <b id="jumlahPopcorn">0</b>
+      <button onclick="ubah('popcorn',1)">+</button>
+    </div>
+  </div>
+
+  <hr>
+
+  <div class="row">
+    <div>
+      🥤 Minuman Regular<br>
+      <span class="harga">Rp20.000</span>
+    </div>
+    <div class="counter">
+      <button onclick="ubah('minuman',-1)">−</button>
+      <b id="jumlahMinuman">0</b>
+      <button onclick="ubah('minuman',1)">+</button>
+    </div>
+  </div>
+
+  <div class="row total">
+    Total F&B
+    <b id="totalFnb">Rp0</b>
+  </div>
+  <small>Harga F&B sementara, konfirmasi ke admin.</small>
+</section>
+
+</div>
+
+<section class="card">
+  <div class="total">
+    Total Pembayaran (Tiket + F&B)
+    <h2 id="totalBayar">Rp0</h2>
+    <span id="hemat">Kamu hemat Rp0 💗</span>
+  </div>
+
+  <br>
+
+  <button class="btn" onclick="order()">
+    💬 Pesan via WhatsApp
+  </button>
+</section>
+
+<section class="card" id="promo">
+  <h2>🎁 Promo B1G1</h2>
+  <p>Buy 1 Get 1 untuk bioskop dan jadwal yang memenuhi ketentuan promo.</p>
+
+  <a class="btn" href="https://wa.me/62895329351557?text=Halo%20kak%2C%20mau%20cek%20promo%20B1G1%20CGV">
+    Cek Promo B1G1
+  </a>
+</section>
+
+<section class="card">
+  <h2>💗 Cara Order</h2>
+  <p>1. Cek jadwal film CGV.</p>
+  <p>2. Isi data film dan harga tiket.</p>
+  <p>3. Tambahkan F&B jika mau.</p>
+  <p>4. Klik Pesan via WhatsApp.</p>
+  <p>5. Tunggu konfirmasi admin sebelum pembayaran.</p>
+</section>
+
+<p style="text-align:center">
+  Witystore 🎀 • Happy Watching!
+</p>
+
+</main>
+
+<script>
+let tiket = 2;
+let popcorn = 0;
+let minuman = 0;
+
+const hargaPopcorn = 35000;
+const hargaMinuman = 20000;
+
+const el = id => document.getElementById(id);
+
+function rupiah(n) {
+  return "Rp" + n.toLocaleString("id-ID");
+}
+
+function ubah(jenis, angka) {
+  if(jenis === "tiket")
+    tiket = Math.max(1,tiket + angka);
+
+  if(jenis === "popcorn")
+    popcorn = Math.max(0,popcorn + angka);
+
+  if(jenis === "minuman")
+    minuman = Math.max(0,minuman + angka);
+
+  hitung();
+}
+
+function hitung() {
+  const harga = Math.max(0,Number(el("harga").value)||0);
+  const normal = harga * tiket;
+  const diskon = Math.round(Math.floor(tiket/2)*2*harga*0.15);
+  const totalTiket = normal - diskon;
+  const fnb = popcorn*hargaPopcorn + minuman*hargaMinuman;
+  const total = totalTiket + fnb;
+
+  el("jumlahTiket").textContent = tiket;
+  el("jumlahPopcorn").textContent = popcorn;
+  el("jumlahMinuman").textContent = minuman;
+
+  el("normal").textContent = rupiah(normal);
+  el("potongan").textContent = "- " + rupiah(diskon);
+  el("totalTiket").textContent = rupiah(totalTiket);
+  el("totalFnb").textContent = rupiah(fnb);
+  el("totalBayar").textContent = rupiah(total);
+  el("hemat").textContent = "Kamu hemat " + rupiah(diskon) + " 💗";
+
+  return {normal,diskon,fnb,total};
+}
+
+function order() {
+  const film = el("film").value.trim();
+  const lokasi = el("lokasi").value.trim();
+  const tanggal = el("tanggal").value;
+  const jam = el("jam").value;
+  const harga = Number(el("harga").value);
+
+  if(!film || !lokasi || !tanggal || !jam || harga <= 0 || !Number.isFinite(harga)) {
+    alert("Lengkapi data film, lokasi, tanggal, jam dan harga tiket dulu yaa!");
+    return;
+  }
+
+  const h = hitung();
+
+  const pesan =
+`Halo kak, aku mau pesan tiket CGV 🎬
+
+🎞️ Film: ${film}
+📍 Bioskop: ${lokasi}
+📅 Tanggal: ${tanggal}
+⏰ Jam: ${jam}
+🎟️ Jumlah tiket: ${tiket}
+
+Harga normal: ${rupiah(h.normal)}
+Diskon: ${rupiah(h.diskon)}
+
+🍿 Popcorn: ${popcorn}
+🥤 Minuman: ${minuman}
+Total F&B: ${rupiah(h.fnb)}
+
+💰 Estimasi total: ${rupiah(h.total)}
+
+Mohon konfirmasi ketersediaannya ya kak 💗`;
+
+  window.location.href =
+  "https://wa.me/62895329351557?text=" +
+  encodeURIComponent(pesan);
+}
+
+hitung();
+</script>
+
+</body>
+</html>
