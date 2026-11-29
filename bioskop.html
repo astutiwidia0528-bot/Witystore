@@ -703,6 +703,309 @@ function order() {
 
 tampilkan();
 hitung();
+  const fotoFnb = [
+  "IMG_3631.jpeg",
+  "IMG_3622.jpeg",
+  "IMG_3622.jpeg",
+  "IMG_3639.jpeg",
+  "IMG_3630.jpeg",
+  "IMG_3627.jpeg",
+  "IMG_3636.jpeg",
+  "IMG_3637.jpeg",
+  "IMG_3628.jpeg",
+  "IMG_3629.jpeg",
+  "IMG_3638.jpeg",
+  "IMG_3632.jpeg",
+  "IMG_3635.jpeg",
+  "IMG_3633.jpeg",
+  "IMG_3626.jpeg",
+  "IMG_3634.jpeg",
+  "IMG_3625.jpeg",
+  "IMG_3624.jpeg"
+];
+
+document.head.insertAdjacentHTML("beforeend", `
+<style>
+
+#daftarFnb {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+}
+
+.fnbBaru {
+  background:#fff7ff;
+  border:2px solid white;
+  border-radius:18px;
+  padding:10px;
+  text-align:center;
+  box-shadow:0 3px 8px #d9b5ea70;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+
+.fnbBaru img {
+  width:100%;
+  aspect-ratio:1/1;
+  object-fit:contain;
+  border-radius:12px;
+}
+
+.fnbBaru h3 {
+  font-size:15px;
+  margin:8px 0 5px;
+}
+
+.fnbBaru .harga {
+  font-size:17px;
+  margin-bottom:8px;
+}
+
+.fnbBaru .btn {
+  margin-top:auto;
+  padding:8px !important;
+  font-size:12px !important;
+  border-radius:20px;
+}
+
+#popupFnb {
+  position:fixed;
+  inset:0;
+  background:#35104b88;
+  z-index:99999;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:18px;
+}
+
+.isiPopup {
+  background:#fff0fc;
+  border:2px solid white;
+  border-radius:24px;
+  padding:18px;
+  width:100%;
+  max-width:380px;
+  max-height:85dvh;
+  overflow-y:auto;
+  box-shadow:0 8px 30px #78249b55;
+}
+
+.isiPopup img {
+  width:120px;
+  height:120px;
+  object-fit:contain;
+  display:block;
+  margin:auto;
+  border-radius:15px;
+}
+
+.isiPopup select {
+  font-size:16px !important;
+  height:42px;
+}
+
+.tutupPopup {
+  float:right;
+  border:0;
+  background:#efd2fa;
+  color:#812ba5;
+  border-radius:50%;
+  width:32px;
+  height:32px;
+  font-size:22px;
+}
+
+</style>
+`);
+
+document.body.insertAdjacentHTML("beforeend", `
+<div id="popupFnb">
+  <div class="isiPopup"
+       role="dialog"
+       aria-modal="true"
+       aria-label="Pilih produk F&B">
+    <div id="isiPopupFnb"></div>
+  </div>
+</div>
+`);
+
+let jumlahPopup = 0;
+let produkPopup = 0;
+
+tampilkan = function() {
+
+  document.getElementById("daftarFnb").innerHTML =
+  produk.map((p,i)=>{
+
+    if(p.kat !== kategoriAktif) return "";
+
+    return `
+    <div class="fnbBaru">
+
+      <img src="${fotoFnb[i]}"
+           alt="${p.nama}"
+           loading="lazy"
+           onerror="this.onerror=null;this.src='IMG_3579.png'">
+
+      <h3>${p.nama}</h3>
+
+      <div class="harga">
+        ${rp(p.harga)}
+      </div>
+
+      ${p.qty>0
+        ? `<small style="margin-bottom:8px;">
+        Dipilih: ${p.qty}
+        </small>`
+        : ""}
+
+      <button class="btn"
+        onclick="bukaPopupFnb(${i})">
+
+        ${p.kat==="Minuman"
+          ? "Pilih Minuman"
+          : "Pilih Paket"}
+
+      </button>
+
+    </div>`;
+
+  }).join("");
+
+};
+
+function opsiPopup(key,opsi,nilai,judul) {
+
+  return `
+  <label>${judul}</label>
+  <select id="${key}">
+    ${opsi.map(o=>`
+      <option ${o===nilai?"selected":""}>
+        ${o}
+      </option>
+    `).join("")}
+  </select>`;
+
+}
+
+function bukaPopupFnb(i) {
+
+  produkPopup = i;
+
+  const p = produk[i];
+
+  jumlahPopup = p.qty || 1;
+
+  document.getElementById("isiPopupFnb").innerHTML = `
+
+  <button class="tutupPopup"
+    onclick="tutupFnb()">×</button>
+
+  <img src="${fotoFnb[i]}"
+       alt="${p.nama}"
+       onerror="this.onerror=null;this.src='IMG_3579.png'">
+
+  <h2 style="text-align:center;margin-top:10px;">
+    ${p.nama}
+  </h2>
+
+  <h2 class="harga" style="text-align:center;">
+    ${rp(p.harga)}
+  </h2>
+
+  <p style="font-size:12px;text-align:center;">
+    ${p.isi || "Minuman ukuran medium"}
+    ${i===2 ? "<br>Foto ilustrasi Medium Sweet" : ""}
+  </p>
+
+  ${p.rasa
+    ? opsiPopup("rasaPopup",p.rasa,p.pilihan,"Rasa Popcorn")
+    : ""}
+
+  ${p.rasa
+    ? opsiPopup("minumPopup1",minuman,p.minum1,"Minuman 1")
+    : ""}
+
+  ${p.rasa
+    ? opsiPopup("minumPopup2",minuman,p.minum2,"Minuman 2")
+    : ""}
+
+  <label>Jumlah pesanan</label>
+
+  <div class="counter">
+    <button onclick="ubahPopup(-1)">−</button>
+    <span id="qtyPopup">${jumlahPopup}</span>
+    <button onclick="ubahPopup(1)">+</button>
+  </div>
+
+  <div class="total" style="margin:14px 0;">
+    Total
+    <h2 id="hargaPopup">
+      ${rp(p.harga*jumlahPopup)}
+    </h2>
+  </div>
+
+  <button class="btn" onclick="simpanPopup()">
+    💗 Simpan Pesanan
+  </button>
+
+  `;
+
+  document.getElementById("popupFnb").style.display="flex";
+
+  document.body.style.overflow="hidden";
+
+}
+
+function ubahPopup(n) {
+
+  jumlahPopup = Math.max(0,jumlahPopup+n);
+
+  document.getElementById("qtyPopup").textContent =
+    jumlahPopup;
+
+  document.getElementById("hargaPopup").textContent =
+    rp(produk[produkPopup].harga*jumlahPopup);
+
+}
+
+function simpanPopup() {
+
+  const p = produk[produkPopup];
+
+  p.qty = jumlahPopup;
+
+  if(p.rasa) {
+
+    p.pilihan =
+      document.getElementById("rasaPopup").value;
+
+    p.minum1 =
+      document.getElementById("minumPopup1").value;
+
+    p.minum2 =
+      document.getElementById("minumPopup2").value;
+
+  }
+
+  tutupFnb();
+  tampilkan();
+  hitung();
+
+}
+
+function tutupFnb() {
+
+  document.getElementById("popupFnb").style.display="none";
+
+  document.body.style.overflow="";
+
+}
+
+tampilkan();
+hitung();
 </script>
 
 </body>
