@@ -19,109 +19,119 @@ html {
 
 body {
   margin: 0;
-  font-family: 'Quicksand', sans-serif;
-  font-weight: 600;
-  color: #70209b;
-  background: linear-gradient(135deg,#ffe4f5,#edcfff,#ffe6f5);
+  background: linear-gradient(135deg,#ffe4f3,#eee0ff,#ffe4f3);
   background-attachment: fixed;
+  color: #812ba5;
+  font-family: 'Quicksand',sans-serif;
+  font-weight: 600;
 }
 
 main {
-  max-width: 850px;
+  max-width: 800px;
   margin: auto;
-  padding: 10px;
+  padding: 12px;
 }
 
 h1,h2,h3 {
   font-family: 'Fredoka',sans-serif;
-  font-weight: 600;
-  margin: 0 0 10px;
+  margin: 0 0 12px;
 }
 
 h2 {
-  font-size: 19px;
-}
-
-p {
-  font-size: 12px;
-  line-height: 1.5;
-  margin: 6px 0;
+  font-size: 22px;
 }
 
 header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 5px 2px 12px;
+  padding: 16px 8px;
+}
+
+header h1 {
+  font-size: 27px;
+  margin: 0;
 }
 
 header a {
-  width: 36px;
-  height: 36px;
-  background: #fff0ff;
-  border: 1px solid white;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
   text-decoration: none;
-  color: #9626bb;
-  font-size: 22px;
-  box-shadow: 0 3px 7px #b366d52a;
-}
-
-.brand {
-  background: #fff0ff;
-  border-radius: 30px;
-  padding: 6px 18px;
-  font-family: 'Fredoka',sans-serif;
-  font-size: 20px;
-  font-weight: 600;
-  box-shadow: 0 3px 7px #b366d52a;
+  font-size: 23px;
 }
 
 .banner {
   width: 100%;
   display: block;
-  border-radius: 20px;
   border: 2px solid white;
+  border-radius: 22px;
 }
 
 .menu {
   display: grid;
   grid-template-columns: repeat(4,minmax(0,1fr));
-  gap: 6px;
-  margin: 10px 0;
+  gap: 8px;
+  margin: 14px 0;
 }
 
 .menu a {
-  text-align: center;
-  text-decoration: none;
-  background: linear-gradient(135deg,#fffaff,#f6dffb);
-  color: #70209b;
+  background: #fff5fc;
   border: 2px solid white;
-  border-radius: 17px;
-  padding: 4px 2px 9px;
+  border-radius: 18px;
+  padding: 10px 3px;
+  text-align: center;
+  color: #812ba5;
+  text-decoration: none;
   font-family: 'Fredoka',sans-serif;
-  font-size: 12px;
   font-weight: 600;
-  box-shadow: 0 4px 8px #b260d32b;
+  font-size: 12px;
+  box-shadow: 0 4px 10px #dba8e650;
 }
 
 .menu img {
-  display: block;
   width: 100%;
   height: 58px;
   object-fit: contain;
+  display: block;
+  margin-bottom: 5px;
 }
 
 .card {
-  background: linear-gradient(140deg,#fffaff,#fae9fc);
+  background: #fff8fce8;
   border: 2px solid white;
-  border-radius: 19px;
-  padding: 12px;
-  margin-bottom: 10px;
-  box-shadow: 0 4px 10px #c46bd32c;
+  border-radius: 22px;
+  padding: 16px;
+  margin-bottom: 12px;
+  box-shadow: 0 5px 15px #d9a9e650;
+}
+
+label {
+  display: block;
+  font-size: 13px;
+  margin: 10px 0 5px;
+  font-weight: 700;
+}
+
+input,select {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  height: 43px;
+  border: 1px solid #dfb6ee;
+  border-radius: 12px;
+  padding: 8px;
+  background: #fffaff;
+  color: #812ba5;
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.dua {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 10px;
+}
+
+.dua > div {
+  min-width: 0;
 }
 
 .btn {
@@ -129,190 +139,139 @@ header a {
   width: 100%;
   border: none;
   border-radius: 15px;
-  background: linear-gradient(100deg,#d587dd,#ab4cc8);
+  padding: 13px;
+  background: linear-gradient(100deg,#d98bdc,#a348c4);
   color: white;
   text-align: center;
   text-decoration: none;
-  padding: 11px 6px;
   font-family: 'Fredoka',sans-serif;
-  font-weight: 500;
-  font-size: 15px;
-  cursor: pointer;
-}
-
-input {
-  width: 100%;
-  min-width: 0;
-  padding: 9px 7px;
-  border: 1px solid #e1b8ef;
-  border-radius: 10px;
-  background: #fffaff;
-  font-family: inherit;
-  color: #70209b;
   font-size: 16px;
-  outline: none;
-}
-
-label {
-  font-size: 12px;
-  font-weight: 700;
-  display: block;
-  margin-bottom: 5px;
-}
-
-.field {
-  margin-bottom: 9px;
-}
-
-.dua {
-  display: grid;
-  grid-template-columns: minmax(0,1fr) minmax(0,1fr);
-  gap: 8px;
-}
-
-.dua .card {
-  min-width: 0;
-}
-
-.row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 5px;
-  margin: 9px 0;
-  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
 }
 
 .counter {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 6px;
-  border: 1px solid #dfb4ee;
-  border-radius: 10px;
+  border: 1px solid #dfb6ee;
+  border-radius: 12px;
   background: white;
+  overflow: hidden;
+  min-width: 100px;
 }
 
 .counter button {
   border: none;
-  border-radius: 9px;
-  background: #f1d5fa;
-  color: #a231c9;
-  font-size: 21px;
-  width: 26px;
-  height: 27px;
+  background: #efd4fa;
+  color: #9837b9;
+  font-size: 22px;
+  width: 33px;
+  height: 33px;
   cursor: pointer;
 }
 
-.counter b {
-  min-width: 15px;
-  text-align: center;
+.counter span {
+  padding: 0 10px;
+  font-weight: 700;
+}
+
+.rincian {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 10px 0;
+  font-size: 14px;
 }
 
 .harga {
-  color: #c51078;
+  color: #c51576;
   font-weight: 700;
 }
 
 .total {
-  background: linear-gradient(90deg,#fbd5f4,#f8d9fb);
-  padding: 10px;
-  border-radius: 12px;
+  background: linear-gradient(120deg,#ffe0f3,#efd4fa);
+  padding: 14px;
+  border-radius: 15px;
 }
 
-hr {
-  border: none;
-  border-top: 1px solid #ead1f1;
+.total h2 {
+  color: #c51576;
+  margin: 6px 0;
+  font-size: 29px;
 }
 
-.fnb-item {
-  background: #fff7ff;
-  border: 1px solid #eed1f7;
-  border-radius: 13px;
-  padding: 8px;
-  margin: 8px 0;
-  box-shadow: 0 3px 6px #ba65d316;
+.kategori {
+  display: flex;
+  gap: 7px;
+  overflow-x: auto;
+  margin-bottom: 14px;
 }
 
-.fnb-item img {
-  width: 65px;
-  height: 65px;
-  object-fit: contain;
-  display: block;
-  margin: auto;
+.kategori button {
+  flex-shrink: 0;
+  border: 1px solid #e4b5ef;
+  border-radius: 20px;
+  padding: 9px 13px;
+  background: #fff0fa;
+  color: #812ba5;
+  font-family: inherit;
+  font-weight: 700;
 }
 
-.fnb-item h3 {
-  font-size: 14px;
-  margin: 4px 0;
-  text-align: center;
+.kategori button.aktif {
+  background: #b65ace;
+  color: white;
 }
 
-.fnb-item .harga {
-  display: block;
-  text-align: center;
-  font-size: 13px;
-  margin-bottom: 7px;
-}
-
-.fnb-item .counter {
-  max-width: 100px;
-  margin: auto;
-}
-
-.checkout {
-  display: grid;
-  grid-template-columns: 1.3fr 1fr;
+.produk {
+  display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
+  padding: 12px 8px;
+  border: 1px solid #eacdf3;
+  border-radius: 16px;
+  background: #fffaff;
+  margin-bottom: 10px;
 }
 
-.checkout h2 {
-  color: #c51078;
-  font-size: 24px;
-  margin: 5px 0;
+.produk .ikon {
+  width: 42px;
+  flex-shrink: 0;
+  text-align: center;
+  font-size: 28px;
 }
 
-.checkout .btn {
-  padding: 15px 5px;
+.info {
+  flex: 1;
+  min-width: 0;
+}
+
+.info h3 {
+  font-size: 15px;
+  margin-bottom: 4px;
+}
+
+.info p {
+  font-size: 11px;
+  margin: 4px 0;
+}
+
+.info select {
+  height: 34px;
+  font-size: 11px;
+  margin-top: 5px;
 }
 
 small {
-  font-size: 10px;
-  line-height: 1.5;
+  font-size: 11px;
 }
 
-.footer {
+footer {
   text-align: center;
-  font-size: 12px;
-  padding: 10px;
+  padding: 18px 0 28px;
+  font-size: 13px;
 }
-
-@media(max-width:350px) {
-  .dua {
-    grid-template-columns: 1fr;
-  }
-}
-
-@media(min-width:650px) {
-  .fnb-item img {
-    width: 90px;
-    height: 90px;
-  }
-
-  .menu img {
-    height: 80px;
-  }
-
-  h2 {
-    font-size: 22px;
-  }
-
-  .row,p,label {
-    font-size: 15px;
-  }
-}
-
 </style>
 </head>
 
@@ -320,356 +279,326 @@ small {
 <main>
 
 <header>
-  <a href="index.html" aria-label="Kembali">←</a>
-  <div class="brand">Witystore 🎀</div>
-  <a href="index.html" aria-label="Home">⌂</a>
+  <a href="index.html">⬅️</a>
+  <h1>Witystore 🎀</h1>
+  <a href="index.html">🏠</a>
 </header>
 
-<img class="banner"
-src="IMG_3571.png"
-alt="Tiket Bioskop CGV Witystore Diskon 15%">
+<img class="banner" src="IMG_3571.png" alt="Tiket Bioskop CGV">
 
 <div class="menu">
-
   <a href="#jadwal">
     <img src="IMG_3578.png" alt="">
     Jadwal Film
   </a>
-
   <a href="#tiket">
     <img src="D9BC8745-DA69-4A64-80A6-B32841CA9E80.png" alt="">
     Pesan Tiket
   </a>
-
   <a href="#fnb">
     <img src="IMG_3579.png" alt="">
     F&B
   </a>
-
   <a href="#promo">
     <img src="IMG_3580.png" alt="">
     Promo B1G1
   </a>
-
 </div>
 
 <section class="card" id="jadwal">
+  <h2>📅 Cek Jadwal Bioskop</h2>
+  <p>Cek film, lokasi, harga dan jam tayang terbaru.</p>
+  <a class="btn" href="https://www.cgv.id/" target="_blank" rel="noopener">
+    🔍 Cek Jadwal Film
+  </a>
+</section>
 
-<h2>📅 Cek Jadwal & Lokasi Bioskop</h2>
+<section class="card" id="tiket">
+  <h2>🎬 Detail Pesanan</h2>
 
-<p>Cek film, lokasi, harga & jam tayang terbaru.</p>
+  <label>Judul Film</label>
+  <input id="film" placeholder="Masukkan judul film">
 
-<a class="btn"
-href="https://www.cgv.id/"
-target="_blank"
-rel="noopener noreferrer"
-style="margin-top:10px;">
-🔍 Cek Jadwal Film
-</a>
+  <label>Lokasi Bioskop</label>
+  <input id="lokasi" placeholder="Nama bioskop CGV">
 
+  <div class="dua">
+    <div>
+      <label>Tanggal</label>
+      <input type="date" id="tanggal">
+    </div>
+    <div>
+      <label>Jam Tayang</label>
+      <input type="time" id="jam">
+    </div>
+  </div>
 </section>
 
 <section class="card">
+  <h2>🧮 Hitung Harga Tiket</h2>
 
-<h2>🎬 Detail Pesanan</h2>
+  <div class="dua">
+    <div>
+      <label>Harga normal / tiket</label>
+      <input type="number" id="hargaTiket" min="0" placeholder="50000" oninput="hitung()">
+    </div>
+    <div>
+      <label>Jumlah tiket</label>
+      <div class="counter">
+        <button onclick="ubahTiket(-1)">−</button>
+        <span id="jumlahTiket">2</span>
+        <button onclick="ubahTiket(1)">+</button>
+      </div>
+    </div>
+  </div>
 
-<div class="field">
-<label>Judul Film</label>
-<input id="film" placeholder="Masukkan judul film">
-</div>
+  <div class="rincian">
+    <span>Harga normal</span>
+    <b id="normal">Rp0</b>
+  </div>
 
-<div class="field">
-<label>Lokasi Bioskop</label>
-<input id="lokasi" placeholder="Nama bioskop CGV">
-</div>
+  <div class="rincian">
+    <span>Diskon 15%</span>
+    <b class="harga" id="diskon">- Rp0</b>
+  </div>
 
-<div class="dua">
+  <div class="total">
+    Total tiket
+    <h2 id="totalTiket">Rp0</h2>
+  </div>
 
-<div class="field">
-<label>Tanggal</label>
-<input id="tanggal" type="date">
-</div>
-
-<div class="field">
-<label>Jam Tayang</label>
-<input id="jam" type="time">
-</div>
-
-</div>
-
-</section>
-
-<div class="dua">
-
-<section class="card" id="tiket">
-
-<h2>🧮 Hitung Harga Tiket</h2>
-
-<label>Harga normal per tiket</label>
-
-<input id="harga"
-type="number"
-min="1"
-step="1"
-placeholder="50000"
-oninput="hitung()">
-
-<label style="margin-top:12px;">Jumlah tiket</label>
-
-<div class="counter">
-<button onclick="ubah('tiket',-1)">−</button>
-<b id="jumlahTiket">2</b>
-<button onclick="ubah('tiket',1)">+</button>
-</div>
-
-<hr>
-
-<div class="row">
-Harga normal
-<b id="normal">Rp0</b>
-</div>
-
-<div class="row">
-Diskon 15%
-<b class="harga" id="potongan">Rp0</b>
-</div>
-
-<div class="total">
-<small>Total tiket</small>
-<h3 class="harga" id="totalTiket"
-style="margin:5px 0 0;">Rp0</h3>
-</div>
-
-<p style="font-size:10px;">
-✔ Diskon berlaku setiap pembelian 2 tiket.
-</p>
-
+  <p><small>💗 Diskon 15% berlaku untuk setiap pasangan 2 tiket.</small></p>
 </section>
 
 <section class="card" id="fnb">
+  <h2>🍿 Pilih F&B</h2>
+  <p>Tambahkan camilan favoritmu! (Opsional)</p>
 
-<h2>🍿 Pilih F&B</h2>
-<small>Opsional</small>
+  <div class="kategori">
+    <button class="aktif" onclick="filter('Combo Duo',this)">Combo Duo</button>
+    <button onclick="filter('Paket Hemat',this)">Paket Hemat</button>
+    <button onclick="filter('Minuman',this)">Minuman</button>
+  </div>
 
-<div class="fnb-item">
+  <div id="daftarFnb"></div>
 
-<div style="font-size:40px;text-align:center;">🍿</div>
+  <div class="rincian">
+    <b>Total F&B</b>
+    <b class="harga" id="totalFnb">Rp0</b>
+  </div>
 
-<h3>Popcorn Regular</h3>
-<span class="harga">Rp35.000</span>
-
-<div class="counter">
-<button onclick="ubah('popcorn',-1)">−</button>
-<b id="jumlahPopcorn">0</b>
-<button onclick="ubah('popcorn',1)">+</button>
-</div>
-
-</div>
-
-<div class="fnb-item">
-
-<div style="font-size:40px;text-align:center;">🥤</div>
-
-<h3>Minuman Regular</h3>
-<span class="harga">Rp20.000</span>
-
-<div class="counter">
-<button onclick="ubah('minuman',-1)">−</button>
-<b id="jumlahMinuman">0</b>
-<button onclick="ubah('minuman',1)">+</button>
-</div>
-
-</div>
-
-<div class="row">
-Total F&B
-<b class="harga" id="totalFnb">Rp0</b>
-</div>
-
-<small>Harga sementara, konfirmasi admin.</small>
-
-</section>
-
-</div>
-
-<section class="card checkout">
-
-<div class="total">
-<strong style="font-size:14px;">
-Total Pembayaran
-</strong>
-<small style="display:block;">Tiket + F&B</small>
-<h2 id="totalBayar">Rp0</h2>
-<small id="hemat">Kamu hemat Rp0 💗</small>
-</div>
-
-<button class="btn" onclick="order()">
-💬 Pesan via WhatsApp
-</button>
-
-</section>
-
-<div class="dua">
-
-<section class="card" id="promo">
-
-<img src="IMG_3580.png"
-style="width:55px;display:block;margin:auto;"
-alt="">
-
-<h2 style="text-align:center;">Promo B1G1</h2>
-
-<p>Cek lokasi CGV yang sedang mengikuti promo Buy 1 Get 1.</p>
-
-<a class="btn"
-style="font-size:12px;margin-top:8px;"
-href="https://wa.me/62895329351557?text=Halo%20kak%2C%20mau%20cek%20promo%20B1G1%20CGV">
-Cek Promo ›
-</a>
-
+  <small>Harga dan ketersediaan dikonfirmasi admin.</small>
 </section>
 
 <section class="card">
-
-<h2>💗 Cara Order</h2>
-
-<p>① Cek jadwal film CGV.</p>
-<p>② Isi detail pesanan dan jumlah tiket.</p>
-<p>③ Tambahkan F&B jika mau.</p>
-<p>④ Pesan via WhatsApp.</p>
-<p>⑤ Tunggu konfirmasi admin sebelum pembayaran.</p>
-
+  <div class="total">
+    Total Pembayaran
+    <br>
+    <small>Tiket + F&B</small>
+    <h2 id="totalBayar">Rp0</h2>
+    <small id="hemat">Hemat Rp0 💗</small>
+  </div>
+  <br>
+  <button class="btn" onclick="order()">
+    💬 Pesan via WhatsApp
+  </button>
 </section>
 
-</div>
+<section class="card" id="promo">
+  <h2>🎁 Promo B1G1</h2>
+  <p>Cek film dan lokasi CGV yang mengikuti promo Buy 1 Get 1.</p>
+  <a class="btn" href="https://wa.me/62895329351557?text=Halo%20kak%2C%20mau%20tanya%20promo%20CGV%20B1G1">
+    Cek Promo B1G1
+  </a>
+</section>
 
-<div class="footer">
-Witystore 🎀 • Happy Watching!
-</div>
+<section class="card">
+  <h2>💗 Cara Order</h2>
+  <p>① Cek jadwal film CGV.</p>
+  <p>② Isi detail pesanan dan jumlah tiket.</p>
+  <p>③ Tambahkan F&B jika mau.</p>
+  <p>④ Pesan melalui WhatsApp.</p>
+  <p>⑤ Tunggu konfirmasi admin sebelum pembayaran.</p>
+</section>
+
+<footer>Witystore 🎀 • Happy Watching!</footer>
 
 </main>
 
 <script>
+const minuman = [
+  "Jasmine","Coca Cola","Cola Zero",
+  "Sjora","Fanta","Sprite",
+  "Nescafe Cappuccino","Frestea Lemon",
+  "Frestea Lemongrass","Frestea Blackcurrant",
+  "Mizone","Mineral Water"
+];
+
+const produk = [
+  {nama:"Medium Salty",harga:63000,kat:"Combo Duo",isi:"1 popcorn medium + 2 minuman medium",rasa:["Salty"]},
+  {nama:"Medium Sweet",harga:71000,kat:"Combo Duo",isi:"1 popcorn medium + 2 minuman medium",rasa:["Coklat","Caramel","Shake BBQ","Shake Cheese"]},
+  {nama:"Medium Shake Milo",harga:78000,kat:"Combo Duo",isi:"1 popcorn medium + 2 minuman medium",rasa:["Shake Milo"]},
+  {nama:"Large Salty",harga:83000,kat:"Combo Duo",isi:"1 popcorn large + 2 minuman medium",rasa:["Salty"]},
+  {nama:"Large Sweet",harga:86000,kat:"Combo Duo",isi:"1 popcorn large + 2 minuman medium",rasa:["Coklat","Caramel","Mix"]},
+
+  {nama:"Paket A",harga:36000,kat:"Paket Hemat",isi:"Small Salty Popcorn + Medium Fanta"},
+  {nama:"Paket B",harga:36000,kat:"Paket Hemat",isi:"Small Salty Popcorn + Medium Coca Cola"},
+  {nama:"Paket C",harga:36000,kat:"Paket Hemat",isi:"Small Salty Popcorn + Medium Jasmine"},
+  {nama:"Paket D",harga:36000,kat:"Paket Hemat",isi:"Small Salty Popcorn + Medium Frestea Lemon"},
+  {nama:"Paket E",harga:36000,kat:"Paket Hemat",isi:"Small Salty Popcorn + Medium Sjora"},
+  {nama:"Paket F",harga:36000,kat:"Paket Hemat",isi:"Small Salty Popcorn + Medium Sprite"},
+
+  {nama:"Medium Coca Cola",harga:26000,kat:"Minuman"},
+  {nama:"Medium Sprite",harga:26000,kat:"Minuman"},
+  {nama:"Medium Fanta",harga:26000,kat:"Minuman"},
+  {nama:"Medium Sjora",harga:26000,kat:"Minuman"},
+  {nama:"Medium Jasmine",harga:26000,kat:"Minuman"},
+  {nama:"Medium Frestea Lemon",harga:26000,kat:"Minuman"},
+  {nama:"Medium Cola Zero",harga:26000,kat:"Minuman"}
+];
 
 let tiket = 2;
-let popcorn = 0;
-let minuman = 0;
+let kategoriAktif = "Combo Duo";
 
-const hargaPopcorn = 35000;
-const hargaMinuman = 20000;
+produk.forEach(p => {
+  p.qty = 0;
+  p.pilihan = p.rasa ? p.rasa[0] : "";
+  p.minum1 = minuman[0];
+  p.minum2 = minuman[0];
+});
 
-const el = id => document.getElementById(id);
-
-function rupiah(n) {
+function rp(n) {
   return "Rp" + n.toLocaleString("id-ID");
 }
 
-function ubah(jenis,angka) {
+function filter(kategori,btn) {
+  kategoriAktif = kategori;
+  document.querySelectorAll(".kategori button").forEach(b => {
+    b.classList.remove("aktif");
+  });
+  btn.classList.add("aktif");
+  tampilkan();
+}
 
-  if(jenis === "tiket") {
-    tiket = Math.max(1,tiket + angka);
-  }
+function pilihan(i,key,opsi,judul) {
+  return `<label>${judul}</label>
+  <select onchange="produk[${i}].${key}=this.value">
+  ${opsi.map(o => `<option ${produk[i][key]===o?"selected":""}>${o}</option>`).join("")}
+  </select>`;
+}
 
-  if(jenis === "popcorn") {
-    popcorn = Math.max(0,popcorn + angka);
-  }
+function tampilkan() {
+  document.getElementById("daftarFnb").innerHTML =
+  produk.map((p,i) => {
+    if(p.kat !== kategoriAktif) return "";
 
-  if(jenis === "minuman") {
-    minuman = Math.max(0,minuman + angka);
-  }
+    return `
+    <div class="produk">
+      <div class="ikon">${p.kat==="Minuman"?"🥤":"🍿"}</div>
+      <div class="info">
+        <h3>${p.nama}</h3>
+        <b class="harga">${rp(p.harga)}</b>
+        <p>${p.isi || ""}</p>
+        ${p.rasa ? pilihan(i,"pilihan",p.rasa,"Rasa popcorn") : ""}
+        ${p.rasa ? pilihan(i,"minum1",minuman,"Minuman 1") : ""}
+        ${p.rasa ? pilihan(i,"minum2",minuman,"Minuman 2") : ""}
+      </div>
+      <div class="counter">
+        <button onclick="ubahFnb(${i},-1)">−</button>
+        <span>${p.qty}</span>
+        <button onclick="ubahFnb(${i},1)">+</button>
+      </div>
+    </div>`;
+  }).join("");
+}
 
+function ubahTiket(n) {
+  tiket = Math.max(0,tiket+n);
+  document.getElementById("jumlahTiket").textContent = tiket;
+  hitung();
+}
+
+function ubahFnb(i,n) {
+  produk[i].qty = Math.max(0,produk[i].qty+n);
+  tampilkan();
   hitung();
 }
 
 function hitung() {
-
-  const harga = Math.max(0,Number(el("harga").value)||0);
-
-  const normal = harga * tiket;
-
-  const diskon = Math.round(
-    Math.floor(tiket/2)*2*harga*0.15
-  );
-
+  const harga = Math.max(0,Number(document.getElementById("hargaTiket").value)||0);
+  const normal = harga*tiket;
+  const diskon = Math.round(Math.floor(tiket/2)*2*harga*0.15);
   const totalTiket = normal-diskon;
-
-  const fnb =
-    popcorn*hargaPopcorn +
-    minuman*hargaMinuman;
-
+  const fnb = produk.reduce((a,p)=>a+p.harga*p.qty,0);
   const total = totalTiket+fnb;
 
-  el("jumlahTiket").textContent=tiket;
-  el("jumlahPopcorn").textContent=popcorn;
-  el("jumlahMinuman").textContent=minuman;
+  document.getElementById("normal").textContent = rp(normal);
+  document.getElementById("diskon").textContent = "- "+rp(diskon);
+  document.getElementById("totalTiket").textContent = rp(totalTiket);
+  document.getElementById("totalFnb").textContent = rp(fnb);
+  document.getElementById("totalBayar").textContent = rp(total);
+  document.getElementById("hemat").textContent = "Hemat "+rp(diskon)+" 💗";
 
-  el("normal").textContent=rupiah(normal);
-
-  el("potongan").textContent=
-    "- "+rupiah(diskon);
-
-  el("totalTiket").textContent=
-    rupiah(totalTiket);
-
-  el("totalFnb").textContent=
-    rupiah(fnb);
-
-  el("totalBayar").textContent=
-    rupiah(total);
-
-  el("hemat").textContent=
-    "Hemat "+rupiah(diskon)+" 💗";
-
-  return {normal,diskon,fnb,total};
+  return {normal,diskon,totalTiket,fnb,total};
 }
 
 function order() {
+  const film = document.getElementById("film").value.trim();
+  const lokasi = document.getElementById("lokasi").value.trim();
+  const tanggal = document.getElementById("tanggal").value;
+  const jam = document.getElementById("jam").value;
+  const harga = Number(document.getElementById("hargaTiket").value);
 
-  const film=el("film").value.trim();
-  const lokasi=el("lokasi").value.trim();
-  const tanggal=el("tanggal").value;
-  const jam=el("jam").value;
-  const harga=Number(el("harga").value);
+  const t = hitung();
 
-  if(!film || !lokasi || !tanggal || !jam ||
-     !Number.isFinite(harga) || harga<=0 ||
-     !Number.isInteger(harga)) {
-
-    alert("Lengkapi detail film, lokasi, tanggal, jam dan harga tiket dulu yaa!");
-
+  if(tiket===0 && t.fnb===0) {
+    alert("Pilih pesanan terlebih dahulu ya kak!");
     return;
   }
 
-  const h=hitung();
+  if(!lokasi || (tiket>0 && (!film || !tanggal || !jam || harga<=0))) {
+    alert("Lengkapi detail pesanan dulu ya kak!");
+    return;
+  }
 
-  const pesan=
-`Halo kak, aku mau pesan tiket CGV 🎬
+  let pesan = "Halo kak, aku mau order CGV 🎀\n\n";
+  pesan += "Lokasi: "+lokasi+"\n";
 
-🎞️ Film: ${film}
-📍 Bioskop: ${lokasi}
-📅 Tanggal: ${tanggal}
-⏰ Jam tayang: ${jam}
-🎟️ Jumlah tiket: ${tiket}
+  if(tiket>0) {
+    pesan += "Film: "+film+"\n";
+    pesan += "Tanggal: "+tanggal+"\n";
+    pesan += "Jam tayang: "+jam+"\n";
+    pesan += "Jumlah tiket: "+tiket+"\n";
+    pesan += "Harga normal: "+rp(t.normal)+"\n";
+    pesan += "Diskon: "+rp(t.diskon)+"\n";
+    pesan += "Total tiket: "+rp(t.totalTiket)+"\n";
+  }
 
-Harga normal: ${rupiah(h.normal)}
-Diskon: ${rupiah(h.diskon)}
+  pesan += "\n🍿 PESANAN F&B\n";
 
-🍿 Popcorn: ${popcorn}
-🥤 Minuman: ${minuman}
-Total F&B: ${rupiah(h.fnb)}
+  const dipilih = produk.filter(p=>p.qty>0);
 
-💰 Estimasi total: ${rupiah(h.total)}
+  if(!dipilih.length) pesan += "Tidak ada\n";
 
-Mohon konfirmasi ketersediaannya yaa kak 💗`;
+  dipilih.forEach(p=>{
+    pesan += p.nama+" x"+p.qty+" = "+rp(p.harga*p.qty)+"\n";
+    if(p.isi) pesan += p.isi+"\n";
+    if(p.rasa) {
+      pesan += "Rasa: "+p.pilihan+"\n";
+      pesan += "Minuman: "+p.minum1+" & "+p.minum2+"\n";
+    }
+  });
 
-  window.location.href=
-    "https://wa.me/62895329351557?text="+
-    encodeURIComponent(pesan);
+  pesan += "\nTotal F&B: "+rp(t.fnb);
+  pesan += "\n💰 Total pembayaran: "+rp(t.total);
+  pesan += "\n\nMohon cek ketersediaannya ya kak.";
 
+  window.location.href = "https://wa.me/62895329351557?text="+encodeURIComponent(pesan);
 }
 
+tampilkan();
 hitung();
-
 </script>
+
 </body>
 </html>
