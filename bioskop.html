@@ -4,211 +4,315 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tiket Bioskop - Witystore</title>
+<title>Bioskop CGV - Witystore</title>
+
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Quicksand:wght@400;500;600;700&display=swap');
 
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  background: linear-gradient(135deg,#ffe5f5,#ecd4ff);
-  color: #812ba5;
-  font-family: 'Quicksand',sans-serif;
-  font-weight: 600;
-}
-
-main {
-  max-width: 850px;
-  margin: auto;
-  padding: 12px;
-}
-
-h1,h2,h3 {
-  font-family: 'Fredoka',sans-serif;
-  margin: 8px 0;
-}
-
-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 12px;
-}
-
-header a {
-  text-decoration: none;
-  font-size: 24px;
-}
-
-.banner {
-  text-align: center;
-  padding: 25px 10px;
-  border-radius: 25px;
-  background: linear-gradient(135deg,#f9c7ee,#dcb0fa);
-  border: 2px solid white;
-}
-
-.banner h1 {
-  font-size: 34px;
-}
-
-.banner strong {
-  color: #dc398c;
-  font-size: 32px;
-}
-
-.ilustrasi {
-  font-size: 60px;
-}
-
-.diskon {
-  background: linear-gradient(90deg,#e779b8,#bd4acb);
-  color: white;
-  border-radius: 30px;
-  padding: 12px;
-  margin: 12px auto;
-  max-width: 320px;
-}
-
-.menu {
-  display: grid;
-  grid-template-columns: repeat(4,1fr);
-  gap: 7px;
-  margin: 12px 0;
-}
-
-.menu a {
-  background: #fff5ff;
-  padding: 12px 3px;
-  text-align: center;
-  border-radius: 17px;
-  text-decoration: none;
-  color: #812ba5;
-  font-size: 12px;
-  box-shadow: 0 4px 8px #b45ed525;
-}
-
-.menu span {
-  display: block;
-  font-size: 28px;
-}
-
-.card {
-  background: #fff7ff;
-  border: 2px solid white;
-  border-radius: 22px;
-  padding: 16px;
-  margin-bottom: 12px;
-  box-shadow: 0 5px 12px #b45ed520;
-}
-
-input, select {
-  width: 100%;
-  padding: 12px;
-  margin: 6px 0 12px;
-  border: 1px solid #deb5ed;
-  border-radius: 12px;
-  background: white;
-  color: #70258d;
-  font: inherit;
-  font-size: 16px;
-}
-
-.btn {
-  display: block;
-  width: 100%;
-  background: linear-gradient(90deg,#db87c7,#a66bd7);
-  color: white;
-  text-align: center;
-  text-decoration: none;
-  padding: 13px;
-  border: none;
-  border-radius: 25px;
-  font: inherit;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-  margin: 12px 0;
-}
-
-.counter {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.counter button {
-  background: #f0d4fa;
-  color: #9b35c2;
-  border: 1px solid #deb5ed;
-  border-radius: 10px;
-  width: 32px;
-  height: 32px;
-  font-size: 22px;
-  cursor: pointer;
-}
-
-.harga {
-  color: #ce2989;
-  font-weight: 700;
-}
-
-.total {
-  background: #f8d5f3;
-  border-radius: 15px;
-  padding: 12px;
-}
-
-.total h2 {
-  color: #c52b87;
-  font-size: 30px;
-}
-
-.dua {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-}
-
-small {
-  font-size: 12px;
+* {
+  box-sizing: border-box;
 }
 
 html {
   scroll-behavior: smooth;
 }
 
-@media(max-width:600px) {
-  .dua {
-    grid-template-columns: 1fr;
-  }
-}.menu a {
+body {
+  margin: 0;
+  font-family: 'Quicksand', sans-serif;
+  font-weight: 600;
+  color: #70209b;
+  background: linear-gradient(135deg,#ffe4f5,#edcfff,#ffe6f5);
+  background-attachment: fixed;
+}
+
+main {
+  max-width: 850px;
+  margin: auto;
+  padding: 10px;
+}
+
+h1,h2,h3 {
+  font-family: 'Fredoka',sans-serif;
+  font-weight: 600;
+  margin: 0 0 10px;
+}
+
+h2 {
+  font-size: 19px;
+}
+
+p {
+  font-size: 12px;
+  line-height: 1.5;
+  margin: 6px 0;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 5px 2px 12px;
+}
+
+header a {
+  width: 36px;
+  height: 36px;
+  background: #fff0ff;
+  border: 1px solid white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  color: #9626bb;
+  font-size: 22px;
+  box-shadow: 0 3px 7px #b366d52a;
+}
+
+.brand {
+  background: #fff0ff;
+  border-radius: 30px;
+  padding: 6px 18px;
+  font-family: 'Fredoka',sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+  box-shadow: 0 3px 7px #b366d52a;
+}
+
+.banner {
+  width: 100%;
+  display: block;
+  border-radius: 20px;
   border: 2px solid white;
-  border-radius: 18px;
-  font-weight: 700;
-  padding: 8px 3px;
-  font-family: 'Fredoka', sans-serif;
+}
+
+.menu {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 6px;
+  margin: 10px 0;
+}
+
+.menu a {
+  text-align: center;
+  text-decoration: none;
+  background: linear-gradient(135deg,#fffaff,#f6dffb);
+  color: #70209b;
+  border: 2px solid white;
+  border-radius: 17px;
+  padding: 4px 2px 9px;
+  font-family: 'Fredoka',sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  box-shadow: 0 4px 8px #b260d32b;
 }
 
 .menu img {
-  height: 65px !important;
+  display: block;
   width: 100%;
+  height: 58px;
   object-fit: contain;
-  margin-bottom: 4px;
-}body {
-  background-color: #fff0fa;
-  background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cg opacity='.25' font-size='23'%3E%3Ctext x='15' y='35'%3E🎀%3C/text%3E%3Ctext x='100' y='80'%3E💗%3C/text%3E%3Ctext x='40' y='135'%3E✨%3C/text%3E%3C/g%3E%3C/svg%3E"),
-    linear-gradient(135deg,#ffe4f3,#eee0ff);
-  background-repeat: repeat;
-  background-attachment: fixed;}
+}
+
+.card {
+  background: linear-gradient(140deg,#fffaff,#fae9fc);
+  border: 2px solid white;
+  border-radius: 19px;
+  padding: 12px;
+  margin-bottom: 10px;
+  box-shadow: 0 4px 10px #c46bd32c;
+}
+
+.btn {
+  display: block;
+  width: 100%;
+  border: none;
+  border-radius: 15px;
+  background: linear-gradient(100deg,#d587dd,#ab4cc8);
+  color: white;
+  text-align: center;
+  text-decoration: none;
+  padding: 11px 6px;
+  font-family: 'Fredoka',sans-serif;
+  font-weight: 500;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+input {
+  width: 100%;
+  min-width: 0;
+  padding: 9px 7px;
+  border: 1px solid #e1b8ef;
+  border-radius: 10px;
+  background: #fffaff;
+  font-family: inherit;
+  color: #70209b;
+  font-size: 16px;
+  outline: none;
+}
+
+label {
+  font-size: 12px;
+  font-weight: 700;
+  display: block;
+  margin-bottom: 5px;
+}
+
+.field {
+  margin-bottom: 9px;
+}
+
+.dua {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+  gap: 8px;
+}
+
+.dua .card {
+  min-width: 0;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 5px;
+  margin: 9px 0;
+  font-size: 12px;
+}
+
+.counter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  border: 1px solid #dfb4ee;
+  border-radius: 10px;
+  background: white;
+}
+
+.counter button {
+  border: none;
+  border-radius: 9px;
+  background: #f1d5fa;
+  color: #a231c9;
+  font-size: 21px;
+  width: 26px;
+  height: 27px;
+  cursor: pointer;
+}
+
+.counter b {
+  min-width: 15px;
+  text-align: center;
+}
+
+.harga {
+  color: #c51078;
+  font-weight: 700;
+}
+
+.total {
+  background: linear-gradient(90deg,#fbd5f4,#f8d9fb);
+  padding: 10px;
+  border-radius: 12px;
+}
+
+hr {
+  border: none;
+  border-top: 1px solid #ead1f1;
+}
+
+.fnb-item {
+  background: #fff7ff;
+  border: 1px solid #eed1f7;
+  border-radius: 13px;
+  padding: 8px;
+  margin: 8px 0;
+  box-shadow: 0 3px 6px #ba65d316;
+}
+
+.fnb-item img {
+  width: 65px;
+  height: 65px;
+  object-fit: contain;
+  display: block;
+  margin: auto;
+}
+
+.fnb-item h3 {
+  font-size: 14px;
+  margin: 4px 0;
+  text-align: center;
+}
+
+.fnb-item .harga {
+  display: block;
+  text-align: center;
+  font-size: 13px;
+  margin-bottom: 7px;
+}
+
+.fnb-item .counter {
+  max-width: 100px;
+  margin: auto;
+}
+
+.checkout {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  align-items: center;
+  gap: 8px;
+}
+
+.checkout h2 {
+  color: #c51078;
+  font-size: 24px;
+  margin: 5px 0;
+}
+
+.checkout .btn {
+  padding: 15px 5px;
+}
+
+small {
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.footer {
+  text-align: center;
+  font-size: 12px;
+  padding: 10px;
+}
+
+@media(max-width:350px) {
+  .dua {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media(min-width:650px) {
+  .fnb-item img {
+    width: 90px;
+    height: 90px;
+  }
+
+  .menu img {
+    height: 80px;
+  }
+
+  h2 {
+    font-size: 22px;
+  }
+
+  .row,p,label {
+    font-size: 15px;
+  }
+}
+
 </style>
 </head>
 
@@ -216,175 +320,237 @@ html {
 <main>
 
 <header>
-  <a href="index.html">⬅️</a>
-  <h2>Witystore 🎀</h2>
-  <a href="index.html">🏠</a>
+  <a href="index.html" aria-label="Kembali">←</a>
+  <div class="brand">Witystore 🎀</div>
+  <a href="index.html" aria-label="Home">⌂</a>
 </header>
 
-<img src="IMG_3571.png"
-alt="Tiket Bioskop CGV Witystore"
-style="width:100%; height:auto; display:block; border-radius:22px; border:2px solid white;">
+<img class="banner"
+src="IMG_3571.png"
+alt="Tiket Bioskop CGV Witystore Diskon 15%">
 
 <div class="menu">
 
   <a href="#jadwal">
-    <img src="IMG_3578.png" style="width:100%; height:55px; object-fit:contain; display:block;" alt="">
+    <img src="IMG_3578.png" alt="">
     Jadwal Film
   </a>
 
   <a href="#tiket">
-    <img src="D9BC8745-DA69-4A64-80A6-B32841CA9E80.png" style="width:100%; height:55px; object-fit:contain; display:block;" alt="">
+    <img src="D9BC8745-DA69-4A64-80A6-B32841CA9E80.png" alt="">
     Pesan Tiket
   </a>
 
   <a href="#fnb">
-    <img src="IMG_3579.png" style="width:100%; height:55px; object-fit:contain; display:block;" alt="">
+    <img src="IMG_3579.png" alt="">
     F&B
   </a>
 
   <a href="#promo">
-    <img src="IMG_3580.png" style="width:100%; height:55px; object-fit:contain; display:block;" alt="">
+    <img src="IMG_3580.png" alt="">
     Promo B1G1
   </a>
 
 </div>
 
 <section class="card" id="jadwal">
-  <h2>📅 Cek Jadwal Bioskop</h2>
-  <p>Cek film, lokasi, harga dan jam tayang melalui website resmi CGV.</p>
 
-  <a class="btn" href="https://www.cgv.id/" target="_blank" rel="noopener noreferrer">
-    🔍 Cek Jadwal Film CGV
-  </a>
+<h2>📅 Cek Jadwal & Lokasi Bioskop</h2>
+
+<p>Cek film, lokasi, harga & jam tayang terbaru.</p>
+
+<a class="btn"
+href="https://www.cgv.id/"
+target="_blank"
+rel="noopener noreferrer"
+style="margin-top:10px;">
+🔍 Cek Jadwal Film
+</a>
+
+</section>
+
+<section class="card">
+
+<h2>🎬 Detail Pesanan</h2>
+
+<div class="field">
+<label>Judul Film</label>
+<input id="film" placeholder="Masukkan judul film">
+</div>
+
+<div class="field">
+<label>Lokasi Bioskop</label>
+<input id="lokasi" placeholder="Nama bioskop CGV">
+</div>
+
+<div class="dua">
+
+<div class="field">
+<label>Tanggal</label>
+<input id="tanggal" type="date">
+</div>
+
+<div class="field">
+<label>Jam Tayang</label>
+<input id="jam" type="time">
+</div>
+
+</div>
+
 </section>
 
 <div class="dua">
 
 <section class="card" id="tiket">
-  <h2>🎟️ Pesan Tiket</h2>
 
-  <label>Judul Film</label>
-  <input id="film" placeholder="Nama film">
+<h2>🧮 Hitung Harga Tiket</h2>
 
-  <label>Lokasi Bioskop</label>
-  <input id="lokasi" placeholder="Nama CGV">
+<label>Harga normal per tiket</label>
 
-  <label>Tanggal</label>
-  <input id="tanggal" type="date">
+<input id="harga"
+type="number"
+min="1"
+step="1"
+placeholder="50000"
+oninput="hitung()">
 
-  <label>Jam Tayang</label>
-  <input id="jam" type="time">
+<label style="margin-top:12px;">Jumlah tiket</label>
 
-  <label>Harga normal per tiket</label>
-  <input id="harga" type="number" min="0" placeholder="Contoh: 50000" oninput="hitung()">
+<div class="counter">
+<button onclick="ubah('tiket',-1)">−</button>
+<b id="jumlahTiket">2</b>
+<button onclick="ubah('tiket',1)">+</button>
+</div>
 
-  <div class="row">
-    Jumlah tiket
-    <div class="counter">
-      <button onclick="ubah('tiket',-1)">−</button>
-      <b id="jumlahTiket">2</b>
-      <button onclick="ubah('tiket',1)">+</button>
-    </div>
-  </div>
+<hr>
 
-  <hr>
+<div class="row">
+Harga normal
+<b id="normal">Rp0</b>
+</div>
 
-  <div class="row">
-    Harga normal
-    <span id="normal">Rp0</span>
-  </div>
+<div class="row">
+Diskon 15%
+<b class="harga" id="potongan">Rp0</b>
+</div>
 
-  <div class="row">
-    Diskon 15%
-    <span class="harga" id="potongan">Rp0</span>
-  </div>
+<div class="total">
+<small>Total tiket</small>
+<h3 class="harga" id="totalTiket"
+style="margin:5px 0 0;">Rp0</h3>
+</div>
 
-  <div class="row total">
-    Total tiket
-    <b class="harga" id="totalTiket">Rp0</b>
-  </div>
+<p style="font-size:10px;">
+✔ Diskon berlaku setiap pembelian 2 tiket.
+</p>
 
-  <small>✔ Diskon berlaku setiap pembelian 2 tiket.</small>
 </section>
 
 <section class="card" id="fnb">
-  <h2>🍿 Pilih F&B</h2>
-  <p>Opsional</p>
 
-  <div class="row">
-    <div>
-      🍿 Popcorn Regular<br>
-      <span class="harga">Rp35.000</span>
-    </div>
-    <div class="counter">
-      <button onclick="ubah('popcorn',-1)">−</button>
-      <b id="jumlahPopcorn">0</b>
-      <button onclick="ubah('popcorn',1)">+</button>
-    </div>
-  </div>
+<h2>🍿 Pilih F&B</h2>
+<small>Opsional</small>
 
-  <hr>
+<div class="fnb-item">
 
-  <div class="row">
-    <div>
-      🥤 Minuman Regular<br>
-      <span class="harga">Rp20.000</span>
-    </div>
-    <div class="counter">
-      <button onclick="ubah('minuman',-1)">−</button>
-      <b id="jumlahMinuman">0</b>
-      <button onclick="ubah('minuman',1)">+</button>
-    </div>
-  </div>
+<div style="font-size:40px;text-align:center;">🍿</div>
 
-  <div class="row total">
-    Total F&B
-    <b id="totalFnb">Rp0</b>
-  </div>
-  <small>Harga F&B sementara, konfirmasi ke admin.</small>
+<h3>Popcorn Regular</h3>
+<span class="harga">Rp35.000</span>
+
+<div class="counter">
+<button onclick="ubah('popcorn',-1)">−</button>
+<b id="jumlahPopcorn">0</b>
+<button onclick="ubah('popcorn',1)">+</button>
+</div>
+
+</div>
+
+<div class="fnb-item">
+
+<div style="font-size:40px;text-align:center;">🥤</div>
+
+<h3>Minuman Regular</h3>
+<span class="harga">Rp20.000</span>
+
+<div class="counter">
+<button onclick="ubah('minuman',-1)">−</button>
+<b id="jumlahMinuman">0</b>
+<button onclick="ubah('minuman',1)">+</button>
+</div>
+
+</div>
+
+<div class="row">
+Total F&B
+<b class="harga" id="totalFnb">Rp0</b>
+</div>
+
+<small>Harga sementara, konfirmasi admin.</small>
+
 </section>
 
 </div>
 
-<section class="card">
-  <div class="total">
-    Total Pembayaran (Tiket + F&B)
-    <h2 id="totalBayar">Rp0</h2>
-    <span id="hemat">Kamu hemat Rp0 💗</span>
-  </div>
+<section class="card checkout">
 
-  <br>
+<div class="total">
+<strong style="font-size:14px;">
+Total Pembayaran
+</strong>
+<small style="display:block;">Tiket + F&B</small>
+<h2 id="totalBayar">Rp0</h2>
+<small id="hemat">Kamu hemat Rp0 💗</small>
+</div>
 
-  <button class="btn" onclick="order()">
-    💬 Pesan via WhatsApp
-  </button>
+<button class="btn" onclick="order()">
+💬 Pesan via WhatsApp
+</button>
+
 </section>
+
+<div class="dua">
 
 <section class="card" id="promo">
-  <h2>🎁 Promo B1G1</h2>
-  <p>Buy 1 Get 1 untuk bioskop dan jadwal yang memenuhi ketentuan promo.</p>
 
-  <a class="btn" href="https://wa.me/62895329351557?text=Halo%20kak%2C%20mau%20cek%20promo%20B1G1%20CGV">
-    Cek Promo B1G1
-  </a>
+<img src="IMG_3580.png"
+style="width:55px;display:block;margin:auto;"
+alt="">
+
+<h2 style="text-align:center;">Promo B1G1</h2>
+
+<p>Cek lokasi CGV yang sedang mengikuti promo Buy 1 Get 1.</p>
+
+<a class="btn"
+style="font-size:12px;margin-top:8px;"
+href="https://wa.me/62895329351557?text=Halo%20kak%2C%20mau%20cek%20promo%20B1G1%20CGV">
+Cek Promo ›
+</a>
+
 </section>
 
 <section class="card">
-  <h2>💗 Cara Order</h2>
-  <p>1. Cek jadwal film CGV.</p>
-  <p>2. Isi data film dan harga tiket.</p>
-  <p>3. Tambahkan F&B jika mau.</p>
-  <p>4. Klik Pesan via WhatsApp.</p>
-  <p>5. Tunggu konfirmasi admin sebelum pembayaran.</p>
+
+<h2>💗 Cara Order</h2>
+
+<p>① Cek jadwal film CGV.</p>
+<p>② Isi detail pesanan dan jumlah tiket.</p>
+<p>③ Tambahkan F&B jika mau.</p>
+<p>④ Pesan via WhatsApp.</p>
+<p>⑤ Tunggu konfirmasi admin sebelum pembayaran.</p>
+
 </section>
 
-<p style="text-align:center">
-  Witystore 🎀 • Happy Watching!
-</p>
+</div>
+
+<div class="footer">
+Witystore 🎀 • Happy Watching!
+</div>
 
 </main>
 
 <script>
+
 let tiket = 2;
 let popcorn = 0;
 let minuman = 0;
@@ -398,62 +564,91 @@ function rupiah(n) {
   return "Rp" + n.toLocaleString("id-ID");
 }
 
-function ubah(jenis, angka) {
-  if(jenis === "tiket")
+function ubah(jenis,angka) {
+
+  if(jenis === "tiket") {
     tiket = Math.max(1,tiket + angka);
+  }
 
-  if(jenis === "popcorn")
+  if(jenis === "popcorn") {
     popcorn = Math.max(0,popcorn + angka);
+  }
 
-  if(jenis === "minuman")
+  if(jenis === "minuman") {
     minuman = Math.max(0,minuman + angka);
+  }
 
   hitung();
 }
 
 function hitung() {
+
   const harga = Math.max(0,Number(el("harga").value)||0);
+
   const normal = harga * tiket;
-  const diskon = Math.round(Math.floor(tiket/2)*2*harga*0.15);
-  const totalTiket = normal - diskon;
-  const fnb = popcorn*hargaPopcorn + minuman*hargaMinuman;
-  const total = totalTiket + fnb;
 
-  el("jumlahTiket").textContent = tiket;
-  el("jumlahPopcorn").textContent = popcorn;
-  el("jumlahMinuman").textContent = minuman;
+  const diskon = Math.round(
+    Math.floor(tiket/2)*2*harga*0.15
+  );
 
-  el("normal").textContent = rupiah(normal);
-  el("potongan").textContent = "- " + rupiah(diskon);
-  el("totalTiket").textContent = rupiah(totalTiket);
-  el("totalFnb").textContent = rupiah(fnb);
-  el("totalBayar").textContent = rupiah(total);
-  el("hemat").textContent = "Kamu hemat " + rupiah(diskon) + " 💗";
+  const totalTiket = normal-diskon;
+
+  const fnb =
+    popcorn*hargaPopcorn +
+    minuman*hargaMinuman;
+
+  const total = totalTiket+fnb;
+
+  el("jumlahTiket").textContent=tiket;
+  el("jumlahPopcorn").textContent=popcorn;
+  el("jumlahMinuman").textContent=minuman;
+
+  el("normal").textContent=rupiah(normal);
+
+  el("potongan").textContent=
+    "- "+rupiah(diskon);
+
+  el("totalTiket").textContent=
+    rupiah(totalTiket);
+
+  el("totalFnb").textContent=
+    rupiah(fnb);
+
+  el("totalBayar").textContent=
+    rupiah(total);
+
+  el("hemat").textContent=
+    "Hemat "+rupiah(diskon)+" 💗";
 
   return {normal,diskon,fnb,total};
 }
 
 function order() {
-  const film = el("film").value.trim();
-  const lokasi = el("lokasi").value.trim();
-  const tanggal = el("tanggal").value;
-  const jam = el("jam").value;
-  const harga = Number(el("harga").value);
 
-  if(!film || !lokasi || !tanggal || !jam || harga <= 0 || !Number.isFinite(harga)) {
-    alert("Lengkapi data film, lokasi, tanggal, jam dan harga tiket dulu yaa!");
+  const film=el("film").value.trim();
+  const lokasi=el("lokasi").value.trim();
+  const tanggal=el("tanggal").value;
+  const jam=el("jam").value;
+  const harga=Number(el("harga").value);
+
+  if(!film || !lokasi || !tanggal || !jam ||
+     !Number.isFinite(harga) || harga<=0 ||
+     !Number.isInteger(harga)) {
+
+    alert("Lengkapi detail film, lokasi, tanggal, jam dan harga tiket dulu yaa!");
+
     return;
   }
 
-  const h = hitung();
+  const h=hitung();
 
-  const pesan =
+  const pesan=
 `Halo kak, aku mau pesan tiket CGV 🎬
 
 🎞️ Film: ${film}
 📍 Bioskop: ${lokasi}
 📅 Tanggal: ${tanggal}
-⏰ Jam: ${jam}
+⏰ Jam tayang: ${jam}
 🎟️ Jumlah tiket: ${tiket}
 
 Harga normal: ${rupiah(h.normal)}
@@ -465,15 +660,16 @@ Total F&B: ${rupiah(h.fnb)}
 
 💰 Estimasi total: ${rupiah(h.total)}
 
-Mohon konfirmasi ketersediaannya ya kak 💗`;
+Mohon konfirmasi ketersediaannya yaa kak 💗`;
 
-  window.location.href =
-  "https://wa.me/62895329351557?text=" +
-  encodeURIComponent(pesan);
+  window.location.href=
+    "https://wa.me/62895329351557?text="+
+    encodeURIComponent(pesan);
+
 }
 
 hitung();
-</script>
 
+</script>
 </body>
 </html>
