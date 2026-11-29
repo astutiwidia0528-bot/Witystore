@@ -1011,7 +1011,8 @@ fotoFnb.splice(2, 1);
 
 tampilkan();
 hitung();
-  #daftarFnb .fnbBaru {
+document.head.insertAdjacentHTML("beforeend", `<style>
+#daftarFnb .fnbBaru {
   padding: 8px !important;
 }
 
@@ -1031,7 +1032,7 @@ hitung();
 #daftarFnb .fnbBaru .harga {
   font-size: 16px !important;
   margin-bottom: 6px;
-}
+}</style>`);
 </script>
 
 </body>
