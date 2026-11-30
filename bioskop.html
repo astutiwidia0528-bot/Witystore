@@ -1135,6 +1135,31 @@ document.head.insertAdjacentHTML("beforeend", `<style>
 
 </style>
 `);
+  document.head.insertAdjacentHTML("beforeend", `
+<style>
+
+#isiPopupFnb > label:has(+ #rasaPopup) {
+  grid-column:1/-1;
+  grid-row:5;
+}
+
+#rasaPopup {
+  grid-column:1/-1;
+  grid-row:6;
+}
+
+#isiPopupFnb > label:has(+ #minumPopup1),
+#isiPopupFnb > label:has(+ #minumPopup2) {
+  grid-row:7;
+}
+
+#minumPopup1,
+#minumPopup2 {
+  grid-row:8;
+}
+
+</style>
+`);
 </script>
 
 </body>
