@@ -1249,16 +1249,19 @@ function bukaPopupProduk(nama, isi){
 
 #daftarPromo {
   display: grid;
-  gap: 15px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
 }
 
 .kartuPromo {
   background: #fff8fd;
   border: 2px solid #e5c2f8;
-  border-radius: 24px;
-  padding: 16px;
+  border-radius: 16px;
+  padding: 10px;
   text-align: center;
-  box-shadow: 0 5px 12px #d8a6fa60;
+  box-shadow: 0 3px 8px #d8a6fa60;
+  min-width: 0;
+  font-size: 12px;
 }
 
 .kartuPromo img {
