@@ -1240,429 +1240,438 @@ function bukaPopupProduk(nama, isi){
   popup.scrollTop = 0;
 }
 </script>
-  <style>
+
+<style>
 #halamanPromo[hidden] {
-  display: none !important;
+  display:none !important;
 }
 
 #halamanPromo {
-  padding: 12px;
-  color: #94649f;
-  font-family: 'Fredoka', sans-serif;
+  padding:0;
+  color:#94649f;
+}
+
+#halamanPromo h2 {
+  font-size:24px;
+  margin:12px 0 5px;
+}
+
+#halamanPromo > p {
+  font-size:12px;
+  margin:5px 0 15px;
 }
 
 #daftarPromo {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
 }
 
 .kartuPromo {
-  background: #fff8fd;
-  border: 2px solid #e5c2f8;
-  border-radius: 16px;
-  padding: 10px;
-  text-align: center;
-  box-shadow: 0 3px 8px #d8a6fa60;
-  min-width: 0;
-  font-size: 12px;
+  position:relative;
+  background:linear-gradient(160deg,#ffffff,#fff0fa);
+  border:1.5px solid #e4bdf6;
+  border-radius:18px;
+  padding:12px 8px 9px;
+  text-align:center;
+  min-width:0;
+  box-shadow:0 3px 8px #d8a6fa50;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
 }
 
 .kartuPromo img {
-  width: 55px;
-  height: 55px;
-  object-fit: contain;
-  border-radius: 12px;
-  margin-bottom: 4px;
+  width:48px;
+  height:48px;
+  object-fit:contain;
+  border-radius:12px;
+  margin:8px auto 4px;
 }
 
 .kartuPromo h3 {
-  color: #a45bb8;
-  font-size: 14px;
-  margin: 5px 0;
-  line-height: 1.3;
+  color:#873bb0;
+  font-size:14px;
+  line-height:1.3;
+  margin:5px 0;
 }
 
-.kartuPromo p {
-  font-size: 11px;
-  margin: 5px 0;
-}
-
-.kartuPromo button {
-  font-size: 11px !important;
-  padding: 9px 5px !important;
-  border-radius: 20px;
-}
-
-.labelPromo {
-  display: none !important;
-}
-
-.hargaNormalPromo {
-  text-decoration: line-through;
-  color: #ac9aaf;
-  font-size: 11px;
-  margin: 3px 0;
-}
-
-.hargaDiskonPromo {
-  color: #d54d9c;
-  font-size: 20px;
-  font-weight: bold;
-  margin: 4px 0;
-}
-
-.orderPromo {
-  display: block;
-  background: linear-gradient(90deg,#ed8ab9,#ad79df);
-  color: white;
-  padding: 10px 5px;
-  border-radius: 20px;
-  text-decoration: none;
-  font-size: 12px;
-  font-weight: bold;
-  margin-top: 6px;
-}#countdownUtama {
-  text-align: center;
-  background: #fff0fa;
-  border: 2px solid #e5c2f8;
-  border-radius: 18px;
-  padding: 10px;
-  margin-bottom: 12px;
-  color: #a45bb8;
-}
-
-#countdownUtama:empty {
-  display: none;
-}
-
-#countdownUtama p {
-  font-size: 12px;
-  margin: 0 0 8px;
-}
-
-.timerPromoUtama {
-  display: flex;
-  justify-content: center;
-  gap: 6px;
-}
-
-.timerPromoUtama span {
-  background: #ead5fa;
-  padding: 7px 10px;
-  border-radius: 10px;
-  font-size: 13px;
-  font-weight: bold;
-}
-
-#daftarPromo .timerPromo {
-  display: none !important;
-}
-</style>
-
-<script>
-async function muatPromo(){
-  const daftar = document.getElementById("daftarPromo");
-  daftar.textContent = "Memuat promo...";
-
-  try {
-    const respon = await fetch(
-      url + "/rest/v1/promo?select=*&aktif=eq.true&order=created_at.desc",
-      {
-        headers: {
-          apikey: key
-        }
-      }
-    );
-
-    if(!respon.ok){
-      throw new Error("Gagal memuat promo");
-    }
-
-    const semua = await respon.json();
-
-    const promo = semua.filter(p =>
-      !p.tanggal_berakhir ||
-      new Date(p.tanggal_berakhir) > new Date()
-    );
-
-    daftar.replaceChildren();
-
-    if(!promo.length){
-      daftar.textContent = "Belum ada promo saat ini. Nantikan promo berikutnya ya kak! 🎀";
-      return;
-    }
-
-    const rupiah = n =>
-      "Rp" + Number(n).toLocaleString("id-ID");
-
-    promo.forEach(p => {
-      const kartu = document.createElement("div");
-      kartu.className = "kartuPromo";
-
-      if(p.gambar_promo){
-        const gambar = document.createElement("img");
-        gambar.src = p.gambar_promo;
-        gambar.alt = p.judul;
-        gambar.onerror = () => gambar.remove();
-        kartu.append(gambar);
-      }
-
-      const label = document.createElement("div");
-      label.className = "labelPromo";
-      label.textContent = "🎁 SPECIAL PROMO";
-
-      const judul = document.createElement("h3");
-      judul.textContent = p.judul;
-
-      const deskripsi = document.createElement("p");
-      deskripsi.textContent = p.deskripsi;
-
-      const normal = document.createElement("div");
-      normal.className = "hargaNormalPromo";
-      normal.textContent = p.harga_normal
-        ? rupiah(p.harga_normal) : "";
-
-      const harga = document.createElement("div");
-      harga.className = "hargaDiskonPromo";
-      harga.textContent = rupiah(p.harga_promo);
-
-      const hemat = document.createElement("p");
-      hemat.style.color = "#d54d9c";
-      hemat.textContent = p.harga_normal > p.harga_promo
-        ? "Hemat " + rupiah(p.harga_normal - p.harga_promo)
-        : "";
-
-      const berlaku = document.createElement("p");
-      berlaku.style.fontSize = "11px";
-      berlaku.textContent = p.tanggal_berakhir
-        ? "Berlaku sampai " + new Date(p.tanggal_berakhir).toLocaleString("id-ID", {
-          timeZone: "Asia/Jakarta",
-          dateStyle: "medium",
-          timeStyle: "short"
-        }) + " WIB"
-        : "";
-
-      const order = document.createElement("a");
-      order.className = "orderPromo";
-      order.textContent = "🛍️ Ambil Promo";
-      order.target = "_blank";
-      order.rel = "noopener noreferrer";
-
-      order.href = "https://wa.me/62895329351557?text=" +
-        encodeURIComponent(
-          "Halo kak, aku mau ambil promo ini.\n\n📲 " +
-          p.judul + "\n" + p.deskripsi +
-          "\n💰 " + rupiah(p.harga_promo) +
-          "\n\nMasih ada stoknya, kak?"
-        );
-
-      kartu.append(label, judul, deskripsi, normal,
-        harga, hemat, berlaku, order);
-
-      daftar.append(kartu);
-    });
-
-  } catch(e){
-    daftar.textContent = "Promo gagal dimuat. Coba lagi ya kak.";
-  }
-}
-</script>
-  <style>
-.timerPromo {
-  display: flex;
-  justify-content: center;
-  gap: 4px;
-  margin: 6px 0 12px;
-}
-
-.timerPromo span {
-  background: #ead9f8;
-  color: #9455b0;
-  padding: 4px 7px;
-  border-radius: 7px;
-  font-size: 11px;
-  font-weight: bold;
-}
-
-.judulTimerPromo {
-  font-size: 11px;
-  color: #94649f;
-  margin: 5px 0;
+.durasiPromo {
+  background:#efdefa;
+  color:#9455b0;
+  border-radius:20px;
+  font-size:10px;
+  padding:3px 10px;
+  margin:0 0 7px;
 }
 
 .diskonPromo {
-  display: inline-block;
-  background: #ead5fa;
-  color: #a14eb7;
-  border-radius: 20px;
-  padding: 6px 10px;
-  font-size: 12px;
-  margin-left: 5px;
+  position:absolute;
+  top:7px;
+  right:7px;
+  background:#ffd7eb;
+  color:#d04491;
+  padding:4px 7px;
+  border-radius:8px;
+  font-size:10px;
+  font-weight:bold;
+}
+
+.hargaNormalPromo {
+  color:#ac9aaf;
+  text-decoration:line-through;
+  font-size:11px;
+}
+
+.hargaDiskonPromo {
+  color:#d54d9c;
+  font-size:22px;
+  font-weight:700;
+  margin:2px 0;
+}
+
+.hematPromo {
+  color:#a45bb8;
+  font-size:10px;
+  margin:2px 0 8px;
+}
+
+.orderPromo {
+  display:block;
+  width:100%;
+  background:linear-gradient(90deg,#ed85b9,#a879df);
+  color:white;
+  padding:9px 4px;
+  border-radius:12px;
+  text-decoration:none;
+  font-size:11px;
+  font-weight:bold;
+  margin-top:auto;
+}
+
+#countdownUtama {
+  background:linear-gradient(135deg,#fce1f3,#e9d5ff);
+  border:2px solid white;
+  border-radius:18px;
+  padding:12px;
+  text-align:center;
+  margin-bottom:12px;
+}
+
+#countdownUtama:empty {
+  display:none;
+}
+
+#countdownUtama p {
+  font-size:12px;
+  margin:0 0 8px;
+}
+
+.timerPromoUtama {
+  display:flex;
+  justify-content:center;
+  gap:7px;
+}
+
+.timerPromoUtama div {
+  background:#fff8fd;
+  border-radius:10px;
+  padding:6px;
+  min-width:45px;
+}
+
+.timerPromoUtama strong {
+  display:block;
+  font-size:20px;
+  color:#944dbb;
+}
+
+.timerPromoUtama small {
+  font-size:9px;
 }
 
 .menuBawah button.promoAktif {
-  position: relative;
+  position:relative;
 }
 
 .menuBawah button.promoAktif::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 62%;
-  width: 9px;
-  height: 9px;
-  background: #ff4545;
-  border: 2px solid white;
-  border-radius: 50%;
+  content:"";
+  position:absolute;
+  top:0;
+  left:62%;
+  width:9px;
+  height:9px;
+  background:#ff4545;
+  border:2px solid white;
+  border-radius:50%;
 }
 </style>
 
 <script>
-let waktuPromoAktif = [];
+let promoAktifData = [];
+let promoRequest = 0;
 
-const muatPromoAsli = muatPromo;
+function logoAplikasiPromo(nama){
+  const domain = {
+    netflix:"netflix.com",
+    viu:"viu.com",
+    wetv:"wetv.vip",
+    canva:"canva.com",
+    youtube:"youtube.com",
+    capcut:"capcut.com",
+    spotify:"spotify.com",
+    disney:"disneyplus.com",
+    prime:"primevideo.com",
+    vidio:"vidio.com",
+    iqiyi:"iq.com",
+    vsco:"vsco.co"
+  };
 
-muatPromo = async function(){
-  await muatPromoAsli();
+  const teks = String(nama || "").toLowerCase();
 
-  document.querySelectorAll(".kartuPromo").forEach(kartu => {
-    const normal = kartu.querySelector(".hargaNormalPromo");
-    const harga = kartu.querySelector(".hargaDiskonPromo");
-    const label = kartu.querySelector(".labelPromo");
+  const aplikasi = Object.keys(domain).find(
+    k => teks.includes(k)
+  );
 
-    if(normal && harga && label){
-      const awal = Number(normal.textContent.replace(/\D/g,""));
-      const akhir = Number(harga.textContent.replace(/\D/g,""));
+  return aplikasi
+    ? "https://www.google.com/s2/favicons?domain=" +
+      domain[aplikasi] + "&sz=128"
+    : "";
+}
 
-      if(awal > akhir && akhir > 0){
-        const diskon = document.createElement("span");
-        diskon.className = "diskonPromo";
-        diskon.textContent = "-" +
-          Math.round((awal-akhir)/awal*100) + "%";
-        label.after(diskon);
-      }
-    }
-  });
+function rupiahPromo(n){
+  return "Rp" + Number(n).toLocaleString("id-ID");
+}
 
-  await cekPromoAktif(true);
-};
+function buatElemenPromo(tag,kelas,isi){
+  const el = document.createElement(tag);
+  el.className = kelas;
+  el.textContent = isi;
+  return el;
+}
 
-async function cekPromoAktif(pasangTimer = false){
+async function muatPromo(){
+  return cekPromoAktif(true);
+}
+
+async function cekPromoAktif(tampilkan = false){
+  const daftar = document.getElementById("daftarPromo");
+  const request = ++promoRequest;
+
+  if(tampilkan){
+    daftar.textContent = "Memuat promo...";
+  }
+
   try {
     const respon = await fetch(
       url + "/rest/v1/promo?select=*&aktif=eq.true&order=created_at.desc",
       {headers:{apikey:key}}
     );
 
-    if(!respon.ok) return;
+    if(!respon.ok) throw new Error("API error");
 
     const semua = await respon.json();
 
-    const promo = semua.filter(p =>
+    if(request !== promoRequest) return;
+
+    promoAktifData = semua.filter(p =>
       !p.tanggal_berakhir ||
-      new Date(p.tanggal_berakhir) > new Date()
+      new Date(p.tanggal_berakhir).getTime() > Date.now()
     );
 
-    waktuPromoAktif = promo.map(p =>
-      p.tanggal_berakhir
-        ? new Date(p.tanggal_berakhir).getTime()
-        : Infinity
-    );
+    tampilkanPromoBaru();
+    updateTimerPromo();
 
-    const menu = document.querySelector(
-      '.menuBawah button[onclick*="halamanPromo"]'
-    );
-
-    if(menu){
-      menu.classList.toggle("promoAktif", promo.length > 0);
-    }
-
-    if(pasangTimer){
-      const kartu = document.querySelectorAll(".kartuPromo");
-
-      kartu.forEach((el,i) => {
-        const p = promo[i];
-        if(!p || !p.tanggal_berakhir) return;
-
-        const judul = document.createElement("div");
-        judul.className = "judulTimerPromo";
-        judul.textContent = "⏳ Promo berakhir dalam";
-
-        const timer = document.createElement("div");
-        timer.className = "timerPromo";
-        timer.dataset.akhir = new Date(p.tanggal_berakhir).getTime();
-
-        const order = el.querySelector(".orderPromo");
-
-        if(order){
-          order.before(timer);
-        }
-      });
-      updateTimerPromo();
-    }
   }catch(e){
-    console.log("Gagal cek promo",e);
+    if(request !== promoRequest) return;
+
+    if(tampilkan){
+      daftar.textContent = "Promo gagal dimuat. Coba lagi ya kak.";
+      document.getElementById("countdownUtama").replaceChildren();
+    }
   }
 }
 
-function updateTimerPromo(){
-  document.querySelectorAll(".timerPromo").forEach(timer => {
-    const sisa = Number(timer.dataset.akhir) - Date.now();
+function tampilkanPromoBaru(){
+  const daftar = document.getElementById("daftarPromo");
+  daftar.replaceChildren();
 
-    if(sisa <= 0){
-      timer.closest(".kartuPromo").remove();
-      return;
+  if(!promoAktifData.length){
+    daftar.textContent = "Belum ada promo saat ini 🎀";
+    return;
+  }
+
+  const tanggalUnik = new Set(
+    promoAktifData.map(p => p.tanggal_berakhir
+      ? new Date(p.tanggal_berakhir).getTime()
+      : Infinity)
+  );
+
+  promoAktifData.forEach(p => {
+    const kartu = document.createElement("div");
+    kartu.className = "kartuPromo";
+
+    const nama = String(p.judul || "");
+    const normal = Number(p.harga_normal);
+    const harga = Number(p.harga_promo);
+
+    const fallback = logoAplikasiPromo(nama);
+    const sumber = p.gambar_promo || fallback;
+
+    if(sumber){
+      const gambar = document.createElement("img");
+      gambar.src = sumber;
+      gambar.alt = nama;
+      gambar.onerror = () => {
+        gambar.onerror = () => gambar.remove();
+        if(fallback && sumber !== fallback){
+          gambar.src = fallback;
+        }else{
+          gambar.remove();
+        }
+      };
+      kartu.append(gambar);
     }
 
-    const total = Math.floor(sisa/1000);
-    const hari = Math.floor(total/86400);
-    const jam = Math.floor(total%86400/3600);
-    const menit = Math.floor(total%3600/60);
-    const detik = total%60;
+    if(normal > harga && harga >= 0){
+      kartu.append(buatElemenPromo(
+        "span","diskonPromo",
+        "-" + Math.round((normal-harga)/normal*100) + "%"
+      ));
+    }
 
-    const angka = n => String(n).padStart(2,"0");
+    const durasi = nama.match(
+      /\(?(\d+\s*(?:hari|minggu|bulan|tahun))\)?\s*$/i
+    );
 
-    timer.innerHTML =
-      "<span>"+angka(hari)+"h</span>"+
-      "<span>"+angka(jam)+"j</span>"+
-      "<span>"+angka(menit)+"m</span>"+
-      "<span>"+angka(detik)+"d</span>";
+    const judul = durasi
+      ? nama.slice(0,durasi.index).trim()
+      : nama;
+
+    kartu.append(buatElemenPromo("h3","",judul));
+
+    if(durasi){
+      kartu.append(buatElemenPromo(
+        "div","durasiPromo",durasi[1]
+      ));
+    }
+
+    if(normal > harga){
+      kartu.append(buatElemenPromo(
+        "div","hargaNormalPromo",rupiahPromo(normal)
+      ));
+    }
+
+    kartu.append(buatElemenPromo(
+      "div","hargaDiskonPromo",rupiahPromo(harga)
+    ));
+
+    if(normal > harga){
+      kartu.append(buatElemenPromo(
+        "div","hematPromo",
+        "Hemat " + rupiahPromo(normal-harga)
+      ));
+    }
+
+    if(tanggalUnik.size > 1){
+      const berlaku = p.tanggal_berakhir
+        ? "Sampai " + new Date(p.tanggal_berakhir)
+          .toLocaleString("id-ID",{
+            timeZone:"Asia/Jakarta",
+            dateStyle:"medium",
+            timeStyle:"short"
+          }) + " WIB"
+        : "Tanpa batas waktu";
+
+      kartu.append(buatElemenPromo(
+        "div","hematPromo",berlaku
+      ));
+    }
+
+    const order = document.createElement("a");
+    order.className = "orderPromo";
+    order.textContent = "🛍️ Ambil Promo";
+    order.target = "_blank";
+    order.rel = "noopener noreferrer";
+
+    order.href = "https://wa.me/62895329351557?text=" +
+      encodeURIComponent(
+        "Halo kak, aku mau ambil promo ini.\n\n" +
+        nama + "\n" +
+        (p.deskripsi || "") + "\n" +
+        "Harga: " + rupiahPromo(harga) +
+        "\n\nMasih ada stoknya, kak?"
+      );
+
+    kartu.append(order);
+    daftar.append(kartu);
   });
+}
+
+function updateTimerPromo(){
+  const sekarang = Date.now();
+  const jumlahAwal = promoAktifData.length;
+
+  promoAktifData = promoAktifData.filter(p =>
+    !p.tanggal_berakhir ||
+    new Date(p.tanggal_berakhir).getTime() > sekarang
+  );
+
+  if(jumlahAwal !== promoAktifData.length){
+    tampilkanPromoBaru();
+  }
 
   const menu = document.querySelector(
     '.menuBawah button[onclick*="halamanPromo"]'
   );
 
   if(menu){
-    menu.classList.toggle("promoAktif",
-      waktuPromoAktif.some(t => t > Date.now()));
+    menu.classList.toggle(
+      "promoAktif",promoAktifData.length > 0
+    );
   }
-const utama = document.getElementById("countdownUtama");
-const timers = [...document.querySelectorAll("#daftarPromo .timerPromo")];
 
-if (utama) {
-  const aktif = timers.filter(t =>
-    Number(t.dataset.akhir) > Date.now()
-  );
+  const utama = document.getElementById("countdownUtama");
 
-  aktif.sort((a, b) =>
-    Number(a.dataset.akhir) - Number(b.dataset.akhir)
-  );
+  const waktu = promoAktifData
+    .filter(p => p.tanggal_berakhir)
+    .map(p => new Date(p.tanggal_berakhir).getTime());
 
-  utama.innerHTML = aktif.length
-    ? '<p>⏳ Promo berakhir dalam</p>' +
-      '<div class="timerPromoUtama">' +
-      aktif[0].innerHTML + '</div>'
-    : '';
+  if(!waktu.length){
+    utama.replaceChildren();
+    return;
+  }
 
-  timers.forEach(t => t.style.display = "none");
-}}
+  const total = Math.max(0,Math.floor(
+    (Math.min(...waktu)-sekarang)/1000
+  ));
+
+  const hari = Math.floor(total/86400);
+  const jam = Math.floor(total%86400/3600);
+  const menit = Math.floor(total%3600/60);
+  const detik = total%60;
+
+  const angka = n => String(n).padStart(2,"0");
+
+  const sama = waktu.length === promoAktifData.length &&
+    new Set(waktu).size === 1;
+
+  utama.innerHTML =
+    "<p>⏳ " + (sama ? "Promo berakhir dalam" :
+    "Promo terdekat berakhir dalam") + "</p>" +
+    '<div class="timerPromoUtama">' +
+    "<div><strong>"+angka(hari)+"</strong><small>HARI</small></div>" +
+    "<div><strong>"+angka(jam)+"</strong><small>JAM</small></div>" +
+    "<div><strong>"+angka(menit)+"</strong><small>MENIT</small></div>" +
+    "<div><strong>"+angka(detik)+"</strong><small>DETIK</small></div>" +
+    "</div>";
+}
 
 cekPromoAktif();
 setInterval(updateTimerPromo,1000);
 setInterval(cekPromoAktif,60000);
 </script>
+
   <style>
 @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Quicksand:wght@400;500;600;700&display=swap');
 
