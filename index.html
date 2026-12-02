@@ -832,11 +832,15 @@ box-shadow:0 3px 10px #d8a6fa;">
 
 <section id="halamanPromo" hidden>
   <h2 style="text-align:center;">
-    🎁 Promo Spesial Witystore
+    🎀 DESEMBER SALE 🎀
   </h2>
+
   <p style="text-align:center;">
-    Belanja lebih hemat dengan promo terbatas! 💗
+    Promo spesial akhir tahun! 💗
   </p>
+
+  <div id="countdownUtama"></div>
+
   <div id="daftarPromo"></div>
 </section>
 
@@ -1318,6 +1322,41 @@ function bukaPopupProduk(nama, isi){
   font-size: 12px;
   font-weight: bold;
   margin-top: 6px;
+}#countdownUtama {
+  text-align: center;
+  background: #fff0fa;
+  border: 2px solid #e5c2f8;
+  border-radius: 18px;
+  padding: 10px;
+  margin-bottom: 12px;
+  color: #a45bb8;
+}
+
+#countdownUtama:empty {
+  display: none;
+}
+
+#countdownUtama p {
+  font-size: 12px;
+  margin: 0 0 8px;
+}
+
+.timerPromoUtama {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+}
+
+.timerPromoUtama span {
+  background: #ead5fa;
+  padding: 7px 10px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+#daftarPromo .timerPromo {
+  display: none !important;
 }
 </style>
 
@@ -1557,7 +1596,7 @@ async function cekPromoAktif(pasangTimer = false){
         const order = el.querySelector(".orderPromo");
 
         if(order){
-          order.before(judul,timer);
+          order.before(timer);
         }
       });
       updateTimerPromo();
@@ -1599,7 +1638,26 @@ function updateTimerPromo(){
     menu.classList.toggle("promoAktif",
       waktuPromoAktif.some(t => t > Date.now()));
   }
-}
+const utama = document.getElementById("countdownUtama");
+const timers = [...document.querySelectorAll("#daftarPromo .timerPromo")];
+
+if (utama) {
+  const aktif = timers.filter(t =>
+    Number(t.dataset.akhir) > Date.now()
+  );
+
+  aktif.sort((a, b) =>
+    Number(a.dataset.akhir) - Number(b.dataset.akhir)
+  );
+
+  utama.innerHTML = aktif.length
+    ? '<p>⏳ Promo berakhir dalam</p>' +
+      '<div class="timerPromoUtama">' +
+      aktif[0].innerHTML + '</div>'
+    : '';
+
+  timers.forEach(t => t.style.display = "none");
+}}
 
 cekPromoAktif();
 setInterval(updateTimerPromo,1000);
