@@ -1980,6 +1980,23 @@ body::before {
   animation: none !important;
   z-index: -1 !important;
 }
+    /* FIX BACKGROUND DAN MASKOT */
+
+body::before {
+  background-image:
+    url("D3ADE2BE-441D-4637-B7D7-E666BC4E7A5F.png") !important;
+  background-size: 100px auto !important;
+  background-repeat: repeat !important;
+  opacity: 0.08 !important;
+}
+
+.wityBannerBaru img {
+  width: 100px !important;
+  height: 120px !important;
+  object-fit: cover !important;
+  object-position: center bottom !important;
+  border-radius: 20px !important;
+}
 </style>
   
 <script>
@@ -1987,7 +2004,7 @@ body::before {
 
 document.addEventListener('DOMContentLoaded',()=>{
 
-  const chibi = 'chibi-witystore.png';
+ const chibi = 'D3ADE2BE-441D-4637-B7D7-E666BC4E7A5F.png';
 
   document.querySelectorAll('img').forEach(img=>{
 
