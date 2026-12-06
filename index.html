@@ -1997,6 +1997,94 @@ body::before {
   object-position: center bottom !important;
   border-radius: 20px !important;
 }
+    
+/* WITYSTORE KAWAII RIBBON GLITTER */
+
+body {
+  background: linear-gradient(
+    135deg,
+    #ffe3f3,
+    #ead8ff,
+    #ffe6f5
+  ) !important;
+  background-attachment: fixed !important;
+  isolation: isolate;
+}
+
+/* MOTIF PITA, LOVE DAN GLITTER */
+
+body::before {
+  content: "" !important;
+  position: fixed !important;
+  inset: 0 !important;
+
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='130' height='130'%3E%3Ctext x='10' y='30' font-size='26'%3E🎀%3C/text%3E%3Ctext x='85' y='90' font-size='22'%3E💗%3C/text%3E%3Ctext x='90' y='30' font-size='18' fill='%23ffffff'%3E✦%3C/text%3E%3Ctext x='20' y='105' font-size='19' fill='%23c38be8'%3E✧%3C/text%3E%3C/svg%3E") !important;
+
+  background-size: 130px 130px !important;
+  background-repeat: repeat !important;
+  background-position: center !important;
+
+  opacity: 0.35 !important;
+  pointer-events: none !important;
+  animation: none !important;
+  z-index: -1 !important;
+}
+
+/* GLITTER LEMBUT */
+
+body::after {
+  content: "✦" !important;
+  position: fixed !important;
+  top: 15% !important;
+  left: 8% !important;
+  bottom: auto !important;
+  color: white !important;
+  font-size: 20px !important;
+
+  text-shadow:
+    90px 80px white,
+    230px 40px #d5a5f5,
+    50px 250px white,
+    260px 320px #edb1d7,
+    130px 450px white;
+
+  pointer-events: none !important;
+  animation: ribbonGlitter 4s infinite ease-in-out;
+}
+
+@keyframes ribbonGlitter {
+  0%,100% { opacity: .2; }
+  50% { opacity: .8; }
+}
+
+/* KATALOG SOFT GLOW */
+
+.menuKategori .bubbleKategori {
+  border: 2px solid white !important;
+  box-shadow:
+    0 4px 12px #c38be840,
+    inset 0 0 8px #ffffff50 !important;
+}
+
+/* CHIBI POPUP BULAT */
+
+img[src="D3ADE2BE-441D-4637-B7D7-E666BC4E7A5F.png"] {
+  width: 95px !important;
+  height: 95px !important;
+  object-fit: cover !important;
+  object-position: center bottom !important;
+  border-radius: 50% !important;
+  border: 3px solid white !important;
+}
+
+/* ANIMASI RINGAN */
+
+@media(prefers-reduced-motion:reduce){
+  body::after {
+    animation: none !important;
+  }
+}
+
 </style>
   
 <script>
@@ -2012,7 +2100,7 @@ document.addEventListener('DOMContentLoaded',()=>{
 
     if(src.includes('banner-witystore.png')){
 
-      if(img.closest('header')){
+      if(img.closest('header'))return; {
 
         const banner = document.createElement('div');
 
