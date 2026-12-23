@@ -12,7 +12,7 @@
 <div class="panel"><div class="row"><h2>Member &amp; stempel</h2><button id="refresh" class="secondary">Muat ulang</button></div><input id="search" type="search" placeholder="Cari nama atau nomor WhatsApp"><div id="memberList"></div></div>
 </section>
 <dialog id="memberDialog"><div class="row"><h2 id="dialogTitle">Kelola member</h2><button class="secondary" id="closeDialog" type="button">×</button></div><p id="dialogBalance" class="stamp"></p><p id="dialogStatus" role="status"></p>
-<section class="panel"><h3>Kode rahasia customer</h3><p class="muted">Kirim pribadi lewat WhatsApp, jangan diposting.</p><p id="memberCode" class="code"></p><div class="actions"><button id="copyCode" class="secondary" type="button">Salin kode</button><a id="sendCode" class="button" target="_blank" rel="noopener noreferrer">Kirim ke WA</a></div><button id="rotateCode" class="danger" style="margin-top:8px" type="button">Ganti kode rahasia</button></section>
+<section class="panel"><h3>Kode rahasia customer</h3><p class="muted">Kirim pribadi lewat WhatsApp, jangan diposting.</p><p id="memberCode" class="code"></p><div class="actions"><button id="copyCode" class="secondary" type="button">Salin kode</button><a id="sendCode" class="button" target="_blank" rel="noopener noreferrer">Kirim ke WA</a></div><a id="sendOnlyCode" class="button secondary" style="margin-top:8px;width:100%" target="_blank" rel="noopener noreferrer">Kirim kode saja ke WA</a><button id="rotateCode" class="danger" style="margin-top:8px" type="button">Ganti kode rahasia</button></section>
 <section class="panel"><h3>Tambah 1 stempel</h3><form id="earnForm" class="form"><label for="orderRef">Referensi transaksi unik</label><input id="orderRef" maxlength="100" required placeholder="Nomor invoice / order"><label for="amount">Total transaksi lunas (Rp)</label><input id="amount" type="number" inputmode="numeric" min="20000" step="1" required><button id="earnBtn" type="submit">Konfirmasi lunas &amp; tambah stempel</button></form><p class="muted">Minimal Rp20.000 dan hanya sekali per referensi.</p></section>
 <section class="panel"><h3>Tukar 5 stempel</h3><form id="redeemForm" class="form"><label for="reward">Hadiah</label><select id="reward"><option>VIU 1 bulan</option><option>Voucher Rp3.000</option></select><button id="redeemBtn" type="submit">Proses hadiah &amp; kurangi stempel</button></form><p class="muted">Voucher dipakai pada pembelian berikutnya minimal Rp25.000, tidak digabung dengan promo.</p><p class="warning">Pastikan hadiah sudah siap diberikan. Klik hanya sekali setelah konfirmasi customer.</p></section>
 </dialog>
@@ -55,7 +55,7 @@ $('loginForm').onsubmit=async e=>{e.preventDefault();$('loginBtn').disabled=true
  try{const {error}=await client.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error)throw error;$('password').value='';await checkSession();}
  catch(err){notify(errorMsg(err));}finally{$('loginBtn').disabled=false;}
 };
-$('logout').onclick=async()=>{if($('memberDialog').open)$('memberDialog').close();await client.auth.signOut();members=[];selectedId=null;$('admin').hidden=true;$('login').hidden=false;$('logout').hidden=true;$('memberList').replaceChildren();$('search').value='';$('memberCode').textContent='';$('sendCode').removeAttribute('href');notify('Sudah keluar.')};
+$('logout').onclick=async()=>{if($('memberDialog').open)$('memberDialog').close();await client.auth.signOut();members=[];selectedId=null;$('admin').hidden=true;$('login').hidden=false;$('logout').hidden=true;$('memberList').replaceChildren();$('search').value='';$('memberCode').textContent='';$('sendCode').removeAttribute('href');$('sendOnlyCode').removeAttribute('href');notify('Sudah keluar.')};
 $('refresh').onclick=async()=>{try{await reload();notify('Data terbaru dimuat.')}catch(e){notify(errorMsg(e))}};
 $('search').oninput=render;
 $('createForm').onsubmit=async e=>{e.preventDefault();const phone=waNumber($('phone').value);if(!/^[0-9]{8,16}$/.test(phone)){notify('Nomor WhatsApp tidak valid.');return}
@@ -68,8 +68,9 @@ function refreshDialog(){
  const m=selected();if(!m)return;
  $('dialogTitle').textContent=m.display_name;$('dialogBalance').textContent=m.stamps+' stempel tersedia';
  $('memberCode').textContent='WITY-'+m.code;$('redeemBtn').disabled=busy||m.stamps<5;
- const msg='Halo '+m.display_name+'! Ini kode rahasia WityBestie Rewards kamu: WITY-'+m.code+'\nCek stempel melalui menu WityBestie Rewards di https://astutiwidia0528-bot.github.io/Witystore/\nJangan bagikan kode ini ke orang lain yaa ♡';
+ const msg='Hii '+m.display_name+'! 💜 Selamat datang di WityBestie Rewards!\n\nKode member kamu:\nWITY-'+m.code+'\n\nCek stempel di sini:\nhttps://astutiwidia0528-bot.github.io/Witystore/?rewards=1\n\nSalin seluruh pesan ini, lalu klik Tempel di halaman Rewards. Jangan bagikan kode ke orang lain yaa ♡';
  $('sendCode').href='https://wa.me/'+m.whatsapp+'?text='+encodeURIComponent(msg);
+ $('sendOnlyCode').href='https://wa.me/'+m.whatsapp+'?text='+encodeURIComponent('WITY-'+m.code);
 }
 function openMember(id){selectedId=id;$('earnForm').reset();notify('','dialogStatus');refreshDialog();if(!$('memberDialog').open)$('memberDialog').showModal()}
 $('closeDialog').onclick=()=>{if(!busy)$('memberDialog').close()};
