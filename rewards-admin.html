@@ -2,7 +2,7 @@
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><title>WityBestie Rewards Admin</title>
 <style>
 :root{font-family:system-ui,sans-serif;--ink:#30253e;--muted:#786b83;--accent:#7752ab;--soft:#f1e7fb;--border:#e8dfef;background:#f9f6fc;color:var(--ink)}*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;min-height:100vh}main{max-width:720px;margin:auto;padding:16px}header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px}h1{font-size:22px;margin:0}h2{font-size:17px;margin:0 0 10px}h3{font-size:15px;margin:0 0 5px}p{margin:5px 0;font-size:13px}small,.muted{color:var(--muted)}.panel{background:white;border:1px solid var(--border);border-radius:16px;padding:14px;margin-bottom:12px}.login{max-width:440px;margin:25px auto}.form{display:grid;gap:8px}label{font-weight:650;font-size:12px}input,select{font:inherit;width:100%;border:1px solid var(--border);border-radius:9px;padding:10px;background:white;color:var(--ink);min-width:0}button,a.button{font:inherit;font-size:13px;font-weight:750;display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:9px;background:var(--accent);color:white;padding:10px 12px;text-decoration:none;cursor:pointer}button:disabled{opacity:.45;cursor:default}.secondary{background:var(--soft)!important;color:var(--accent)!important}.danger{background:#fbe4e8!important;color:#a53c54!important}.row{display:flex;align-items:center;justify-content:space-between;gap:7px;flex-wrap:wrap}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.stats>div{background:var(--soft);padding:12px;border-radius:11px}.stats strong{display:block;font-size:25px;color:var(--accent)}.member{border:1px solid var(--border);border-radius:11px;padding:10px;margin-top:7px}.member .phone{font-size:12px;color:var(--muted)}.stamp{color:var(--accent);font-weight:800}.memberActions{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}.memberActions button,.memberActions a{font-size:11px;padding:7px 9px}dialog{border:1px solid var(--border);border-radius:16px;width:min(calc(100% - 22px),440px);max-height:90vh;padding:15px;color:var(--ink)}dialog::backdrop{background:#24193388}#status,#dialogStatus{color:var(--muted);font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere}.warning{background:#fff0dc;border-radius:9px;padding:8px;color:#855d35}.titleBrand{color:var(--accent)}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.code{font-family:monospace;font-size:12px;word-break:break-all;padding:8px;background:var(--soft);border-radius:7px}.memberActions .button{background:#187b49}.actions{display:flex;gap:7px;flex-wrap:wrap}.actions>*{flex:1}
-.redeemFeedback{border-radius:9px;padding:10px;font-size:13px;white-space:pre-line;line-height:1.5;background:var(--soft);color:var(--ink)}.redeemFeedback[data-kind="success"]{background:#e5f5eb;color:#216240}.redeemFeedback[data-kind="error"]{background:#fbe4e8;color:#a53c54}.redeemConfirm{border:1px solid var(--border);border-radius:10px;padding:10px;background:#f9f6fc}.redeemConfirm p{margin:0 0 8px}.confirmWA{background:#187b49!important;width:100%}</style></head><body><main>
+.redeemFeedback{border-radius:9px;padding:10px;font-size:13px;white-space:pre-line;line-height:1.5;background:var(--soft);color:var(--ink)}.redeemFeedback[data-kind="success"]{background:#e5f5eb;color:#216240}.redeemFeedback[data-kind="error"]{background:#fbe4e8;color:#a53c54}.redeemConfirm{border:1px solid var(--border);border-radius:10px;padding:10px;background:#f9f6fc}.redeemConfirm p{margin:0 0 8px}.confirmWA{background:#187b49!important;width:100%}.historyPanel summary{cursor:pointer;font-weight:750;color:var(--accent)}.historyStats{font-size:12px;color:var(--muted);margin:9px 0}.historyFilter{display:flex;gap:5px;margin:8px 0}.historyFilter button{font-size:11px;padding:6px 9px;flex:1}.historyFilter button[aria-pressed="true"]{background:var(--accent)!important;color:white!important}.historyList{max-height:270px;overflow:auto}.historyRow{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid var(--border);padding:8px 0;font-size:12px}.historyRow small{display:block;margin-top:3px;overflow-wrap:anywhere}.historyRow b{font-size:14px;color:#288254;white-space:nowrap}.historyRow.redeemed b{color:#a53c54}.historyRow:last-child{border-bottom:0}</style></head><body><main>
 <header><div><h1 class="titleBrand">WityBestie Rewards</h1><small>Panel admin Minty</small></div><button id="logout" class="secondary" hidden>Keluar</button></header>
 <section id="login" class="panel login"><h2>Login admin</h2><form id="loginForm" class="form"><label for="email">Email admin</label><input id="email" type="email" autocomplete="username" required><label for="password">Kata sandi</label><input id="password" type="password" autocomplete="current-password" required><button id="loginBtn" type="submit">Masuk</button></form><p class="muted">Akun harus terdaftar sebagai admin Rewards di Supabase.</p></section>
 <p id="status" role="status"></p>
@@ -15,6 +15,7 @@
 <section class="panel"><h3>Kode rahasia customer</h3><p class="muted">Kirim pribadi lewat WhatsApp, jangan diposting.</p><p id="memberCode" class="code"></p><div class="actions"><button id="copyCode" class="secondary" type="button">Salin kode</button><a id="sendCode" class="button" target="_blank" rel="noopener noreferrer">Kirim ke WA</a></div><a id="sendOnlyCode" class="button secondary" style="margin-top:8px;width:100%" target="_blank" rel="noopener noreferrer">Kirim kode saja ke WA</a><button id="rotateCode" class="danger" style="margin-top:8px" type="button">Ganti kode rahasia</button></section>
 <section class="panel"><h3>Tambah 1 stempel</h3><form id="earnForm" class="form"><label for="orderRef">Referensi transaksi unik</label><input id="orderRef" maxlength="100" required placeholder="Nomor invoice / order"><label for="amount">Total transaksi lunas (Rp)</label><input id="amount" type="number" inputmode="numeric" min="20000" step="1" required><button id="earnBtn" type="submit">Konfirmasi lunas &amp; tambah stempel</button></form><p class="muted">Minimal Rp20.000 dan hanya sekali per referensi.</p></section>
 <section class="panel"><h3>Tukar 5 stempel</h3><form id="redeemForm" class="form"><label for="reward">Hadiah</label><select id="reward"><option>VIU 1 bulan</option><option>Voucher Rp3.000</option></select><button id="redeemBtn" type="submit">Proses hadiah &amp; kurangi stempel</button><div id="redeemConfirm" class="redeemConfirm" hidden><p id="redeemConfirmText"></p><div class="actions"><button id="redeemCancel" class="secondary" type="button">Batal</button><button id="redeemYes" type="button">Ya, proses</button></div></div><div id="redeemFeedback" class="redeemFeedback" role="status" aria-live="polite" hidden></div><a id="redeemWA" class="button confirmWA" target="_blank" rel="noopener noreferrer" hidden>Kirim konfirmasi ke WA</a></form><p class="muted">Voucher dipakai pada pembelian berikutnya minimal Rp25.000, tidak digabung dengan promo.</p><p class="warning">Pastikan hadiah sudah siap diberikan. Klik hanya sekali setelah konfirmasi customer.</p></section>
+<details id="adminHistory" class="panel historyPanel"><summary>Riwayat stempel &amp; hadiah</summary><p id="historyStats" class="historyStats"></p><div class="historyFilter" id="historyFilter"><button type="button" class="secondary" data-history="all" aria-pressed="true">Semua</button><button type="button" class="secondary" data-history="earn" aria-pressed="false">Stempel</button><button type="button" class="secondary" data-history="redeem" aria-pressed="false">Hadiah</button></div><div id="historyList" class="historyList" role="status"></div><small>50 aktivitas terbaru · WIB</small></details>
 </dialog>
 </main>
 <script type="module">
@@ -22,6 +23,7 @@ import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 const client=createClient('https://fbrvxonpoqvijrwhjmnt.supabase.co','sb_publishable_3xHe531NObIFctWC9L5ERg_hkarVUCy',{auth:{storage:sessionStorage,persistSession:true,autoRefreshToken:true}});
 const $=id=>document.getElementById(id);
 let members=[],selectedId=null,busy=false,pendingRedeem=null,redeemNeedsRefresh=false;
+let historyRequest=0,historyRows=[],historyMode='all',historyReady=false;
 const notify=(msg,where='status')=>{$(where).textContent=msg||''};
 async function rpc(name,args={}){const {data,error}=await client.rpc(name,args);if(error)throw error;return data}
 function node(tag,text,cls){const n=document.createElement(tag);n.textContent=text;if(cls)n.className=cls;return n}
@@ -44,7 +46,7 @@ function render(){
 async function reload(){
  const data=await rpc('wity_rewards_admin_list');if(!Array.isArray(data))throw Error('Data admin tidak valid');
  members=data;redeemNeedsRefresh=false;render();
- if(selectedId&&$('memberDialog').open)refreshDialog();
+ if(selectedId&&$('memberDialog').open){refreshDialog();if($('adminHistory').open)loadAdminHistory();}
 }
 async function checkSession(){
  const {data:{session}}=await client.auth.getSession();if(!session)return;
@@ -72,10 +74,10 @@ function refreshDialog(){
  $('sendCode').href='https://wa.me/'+m.whatsapp+'?text='+encodeURIComponent(msg);
  $('sendOnlyCode').href='https://wa.me/'+m.whatsapp+'?text='+encodeURIComponent('WITY-'+m.code);
 }
-function openMember(id){resetRedeem();selectedId=id;$('earnForm').reset();notify('','dialogStatus');refreshDialog();if(!$('memberDialog').open)$('memberDialog').showModal()}
+function openMember(id){resetRedeem();resetHistory();selectedId=id;$('earnForm').reset();notify('','dialogStatus');refreshDialog();if(!$('memberDialog').open)$('memberDialog').showModal()}
 $('closeDialog').onclick=()=>{if(!busy)$('memberDialog').close()};
 $('memberDialog').addEventListener('cancel',e=>{if(busy)e.preventDefault()});
-$('memberDialog').addEventListener('close',()=>{selectedId=null;resetRedeem();$('memberCode').textContent='';$('sendCode').removeAttribute('href');$('sendOnlyCode').removeAttribute('href')});
+$('memberDialog').addEventListener('close',()=>{selectedId=null;resetRedeem();resetHistory();$('memberCode').textContent='';$('sendCode').removeAttribute('href');$('sendOnlyCode').removeAttribute('href')});
 $('copyCode').onclick=async()=>{try{await navigator.clipboard.writeText($('memberCode').textContent);notify('Kode disalin.','dialogStatus')}catch{notify('Tekan lama kode untuk menyalinnya.','dialogStatus')}};
 async function mutate(name,args,success){
  if(busy)return;busy=true;$('earnBtn').disabled=true;$('redeemBtn').disabled=true;$('rotateCode').disabled=true;$('closeDialog').disabled=true;notify('Memproses...','dialogStatus');
@@ -85,6 +87,45 @@ async function mutate(name,args,success){
 }
 $('rotateCode').onclick=()=>{const m=selected();if(m&&confirm('Kode lama tidak akan berlaku. Buat kode baru?'))mutate('wity_rewards_admin_rotate',{p_member:m.id},'Kode baru dibuat. Kirim kode baru ke customer.')};
 $('earnForm').onsubmit=async e=>{e.preventDefault();const m=selected(),amount=Number($('amount').value),ref=$('orderRef').value.trim();if(!m||amount<20000||!Number.isSafeInteger(amount)||!ref)return;if(!confirm('Transaksi sudah lunas dan memenuhi syarat?'))return;await mutate('wity_rewards_admin_earn',{p_member:m.id,p_amount:amount,p_reference:ref},'Stempel ditambahkan.');};
+function resetHistory(){
+ historyRequest++;historyRows=[];historyReady=false;historyMode='all';
+ $('adminHistory').open=false;$('historyStats').textContent='';$('historyList').replaceChildren();
+ for(const b of $('historyFilter').querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.history==='all'));
+}
+function renderAdminHistory(){
+ if(!historyReady)return;
+ const list=$('historyList');list.replaceChildren();
+ const rows=historyRows.filter(r=>historyMode==='all'||(historyMode==='earn'?r.delta===1:r.delta===-5));
+ if(!rows.length){list.textContent='Belum ada aktivitas.';return;}
+ const format=new Intl.DateTimeFormat('id-ID',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',timeZone:'Asia/Jakarta'});
+ const money=new Intl.NumberFormat('id-ID');
+ for(const r of rows){
+  if(r.delta!==1&&r.delta!==-5)continue;
+  const entry=node('div','','historyRow'+(r.delta===-5?' redeemed':''));
+  const desc=node('div','');
+  desc.append(node('strong',r.delta===1?'Stempel masuk':('Klaim '+(r.reward||'hadiah'))));
+  const dt=new Date(r.created_at);let detail=Number.isFinite(dt.getTime())?format.format(dt):'';
+  if(r.delta===1)detail+=' · Rp'+money.format(r.amount)+' · '+String(r.reference||'');
+  desc.append(node('small',detail));entry.append(desc,node('b',r.delta===1?'+1':'−5'));list.append(entry);
+ }
+}
+async function loadAdminHistory(){
+ const id=selectedId,version=++historyRequest;if(!id||!$('adminHistory').open)return;
+ historyReady=false;$('historyStats').textContent='';$('historyList').textContent='Memuat riwayat...';
+ try{
+  const result=await rpc('wity_rewards_admin_history',{p_member:id});
+  if(version!==historyRequest||id!==selectedId)return;
+  if(!Array.isArray(result?.history))throw Error('Riwayat tidak valid');
+  $('historyStats').textContent=result.earned+' terkumpul · '+result.redeemed+' hadiah diklaim';
+  historyRows=result.history;historyReady=true;renderAdminHistory();
+ }catch(e){if(version===historyRequest&&id===selectedId)$('historyList').textContent='Riwayat belum tersedia. Pastikan SQL riwayat sudah dijalankan.';}
+}
+$('adminHistory').addEventListener('toggle',()=>{if($('adminHistory').open)loadAdminHistory();else historyRequest++;});
+for(const b of $('historyFilter').querySelectorAll('button'))b.onclick=()=>{
+ historyMode=b.dataset.history;
+ for(const other of $('historyFilter').querySelectorAll('button'))other.setAttribute('aria-pressed',String(other===b));
+ renderAdminHistory();
+};
 function resetRedeem(){
  pendingRedeem=null;$('redeemConfirm').hidden=true;$('redeemFeedback').hidden=true;
  $('redeemWA').hidden=true;$('redeemWA').removeAttribute('href');
