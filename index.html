@@ -351,6 +351,7 @@ body.hasCart{padding-bottom:75px}.cartStrip{width:min(calc(100% - 16px),650px);p
 #infoDialog .menuLiveStatus.online{color:#30875b}
 :root[data-theme="dark"] #infoDialog .menuLiveStatus.online{color:#7ed5a4}
 #infoDialog .dashboardHead .closeSheet{align-self:flex-start;position:relative;margin-left:0}
+#infoDialog .dashboardHead .closeSheet:focus-visible{outline:1px solid var(--accent);outline-offset:2px}
 #infoDialog .menuDashGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
 #infoDialog .menuDashTile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-width:0;min-height:65px;padding:9px 3px;border-radius:12px;border:1px solid var(--border);color:var(--accentStrong);background:var(--soft);font-size:11px;font-weight:750;line-height:1.2;text-align:center;overflow-wrap:break-word}
 #infoDialog .menuDashTile svg{width:22px;height:22px;flex:0 0 22px}
@@ -426,21 +427,23 @@ body.hasCart{padding-bottom:75px}.cartStrip{width:min(calc(100% - 16px),650px);p
 #rewardOutput #rewardNext{padding:0;background:transparent;margin:4px 0 0}
 #rewardOutput .rewardClaim{margin-top:10px}
 #rewardOutput>.rewardHistory{border:1px solid var(--border);border-radius:10px;padding:9px 10px;background:var(--surface);margin-top:7px}
-#daftarTestimoni{gap:8px;align-items:stretch}
-#daftarTestimoni .reviewCard{display:flex;flex-direction:column;align-items:stretch;gap:7px;flex:0 0 min(76%,260px);padding:10px;min-height:0;border-radius:13px;box-shadow:none}
-:root[data-theme="light"] #daftarTestimoni .reviewCard:nth-child(4n+1){background:#f2e9fa;border-color:#e5d7f0}
-:root[data-theme="light"] #daftarTestimoni .reviewCard:nth-child(4n+2){background:#fbe7ef;border-color:#f1dce8}
-:root[data-theme="light"] #daftarTestimoni .reviewCard:nth-child(4n+3){background:#e6effc;border-color:#d7e3f4}
-:root[data-theme="light"] #daftarTestimoni .reviewCard:nth-child(4n+4){background:#e5f4e9;border-color:#d8e9dc}
-#daftarTestimoni .reviewBody{flex:1;gap:6px}
+#daftarTestimoni{gap:8px;align-items:flex-start}
+#daftarTestimoni .reviewColumn{display:flex;flex-direction:column;gap:7px;flex:0 0 min(88%,294px);min-width:0;scroll-snap-align:start}
+#daftarTestimoni .reviewColumn .reviewCard{width:100%;flex:none;scroll-snap-align:none}
+#daftarTestimoni .reviewCard{display:flex;flex-direction:row;align-items:center;gap:8px;flex:0 0 min(88%,294px);padding:9px;min-height:0;border-radius:12px;box-shadow:none}
+:root[data-theme="light"] #daftarTestimoni .reviewCard[data-review-tone="1"]{background:#f2e9fa;border-color:#e5d7f0}
+:root[data-theme="light"] #daftarTestimoni .reviewCard[data-review-tone="2"]{background:#fbe7ef;border-color:#f1dce8}
+:root[data-theme="light"] #daftarTestimoni .reviewCard[data-review-tone="3"]{background:#e6effc;border-color:#d7e3f4}
+:root[data-theme="light"] #daftarTestimoni .reviewCard[data-review-tone="4"]{background:#e5f4e9;border-color:#d8e9dc}
+#daftarTestimoni .reviewBody{flex:1;min-width:0;gap:6px;align-content:start}
 #daftarTestimoni .reviewHead{gap:7px}
 #daftarTestimoni .reviewAvatar{width:29px;height:29px;font-size:13px;background:var(--surface)}
 #daftarTestimoni .reviewName strong{font-size:12px}
 #daftarTestimoni .reviewStars{font-size:11px;letter-spacing:.6px}
 #daftarTestimoni .reviewContent{font-size:12px}
-#daftarTestimoni .reviewCard .reviewMedia{width:100%;flex:0 0 auto;padding:4px;gap:2px;margin:0;margin-top:auto;border-radius:9px;background:var(--surface)}
-#daftarTestimoni .reviewPhoto{width:100%;height:72px;aspect-ratio:auto;object-fit:contain}
-#daftarTestimoni .reviewMedia span{font-size:10px}
+#daftarTestimoni .reviewCard .reviewMedia{width:78px;flex:0 0 78px;min-width:0;padding:3px;gap:2px;margin:0;border-radius:8px;background:var(--surface)}
+#daftarTestimoni .reviewPhoto{width:100%;height:68px;aspect-ratio:auto;object-fit:cover;object-position:center top}
+#daftarTestimoni .reviewMedia span{font-size:9px;line-height:1.2;white-space:nowrap}
 .cuteLoading{display:grid;justify-items:center;gap:4px;text-align:center;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:15px 8px;margin:5px 0;width:100%;grid-column:1/-1;flex:0 0 100%;color:var(--accentStrong)}
 .cuteLoading strong{font-size:13px}
 .cuteLoading small{font-size:11px;color:var(--muted);line-height:1.35}
@@ -1500,8 +1503,8 @@ function updateReviewArrows(){
  next.disabled=daftar.scrollLeft>=overflow-2;
 }
 function scrollReview(direction){
- const card=daftar.querySelector(".reviewCard");
- daftar.scrollBy({left:direction*((card?.getBoundingClientRect().width||daftar.clientWidth)+10),behavior:"smooth"});
+ const card=daftar.querySelector(".reviewColumn");
+ daftar.scrollBy({left:direction*((card?.getBoundingClientRect().width||daftar.clientWidth)+8),behavior:"smooth"});
 }
 prev.onclick=()=>scrollReview(-1);
 next.onclick=()=>scrollReview(1);
@@ -1531,9 +1534,16 @@ async function muatTestimoni() {
       return;
     }
 
-    for (const t of data) {
+    let reviewColumn=null;
+    for (const [index,t] of data.entries()) {
+      if(index%2===0){
+        reviewColumn=document.createElement("div");
+        reviewColumn.className="reviewColumn";
+        daftar.append(reviewColumn);
+      }
       const kotak = document.createElement("div");
       kotak.className = "reviewCard";
+      kotak.dataset.reviewTone=String(index%4+1);
 
       const reviewHead = document.createElement("div");reviewHead.className="reviewHead";
       const avatar=document.createElement("span");avatar.className="reviewAvatar";avatar.textContent=String(t.username||"P").trim().charAt(0).toUpperCase();
@@ -1545,7 +1555,7 @@ async function muatTestimoni() {
       reviewName.append(nama,bintang);reviewHead.append(avatar,reviewName);
       const ulasan = document.createElement("p");ulasan.className="reviewContent";ulasan.textContent=t.content||"";
       const reviewBody=document.createElement("div");reviewBody.className="reviewBody";reviewBody.append(reviewHead,ulasan);kotak.append(reviewBody);
-      daftar.append(kotak);
+      reviewColumn.append(kotak);
 
       if (t.photo_url) {
         const { data: foto } = await client.storage
