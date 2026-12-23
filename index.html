@@ -277,27 +277,38 @@ body.hasCart{padding-bottom:75px}.cartStrip{width:min(calc(100% - 16px),650px);p
 
 
 /* WityBundle */
-.filterBar{grid-template-columns:repeat(6,minmax(0,1fr))}
-.filterBar button{font-size:clamp(9px,2.8vw,12px)}
-@media(max-width:375px){.filterBar{display:flex;overflow:auto;scrollbar-width:none}.filterBar button{flex:0 0 auto;white-space:nowrap;padding-inline:9px;font-size:11px}}
-.bundleHeading{display:flex;justify-content:space-between;align-items:center;gap:7px;margin:16px 0 10px}
+/* Scrollable pastel category capsules */
+.filterBar{display:flex;flex-wrap:nowrap;gap:6px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;scroll-snap-type:x proximity;padding:8px 0 5px;min-width:0;-webkit-overflow-scrolling:touch}
+.filterBar::-webkit-scrollbar{display:none}
+.filterBar button{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;gap:5px;white-space:nowrap;min-height:35px;min-width:0;padding:7px 11px;border-radius:999px;font-size:11px;line-height:1.25;font-weight:750;color:var(--accentStrong);background:var(--surface2);scroll-snap-align:start}
+.filterBar button svg{width:15px;height:15px;flex:0 0 15px}
+:root[data-theme="light"] .filterBar button[data-filter="all"]{background:#eee4fa;border-color:#e4d7f3}
+:root[data-theme="light"] .filterBar button[data-filter="promo"]{background:#fbe3ed;border-color:#f0d5e1}
+:root[data-theme="light"] .filterBar button[data-filter="bundle"]{background:#fff0cc;border-color:#f1e2bc}
+:root[data-theme="light"] .filterBar button[data-filter="stream"]{background:#dfecfc;border-color:#d1e0f3}
+:root[data-theme="light"] .filterBar button[data-filter="creative"]{background:#ddf2e6;border-color:#cde7d8}
+:root[data-theme="light"] .filterBar button[data-filter="other"]{background:#ede2fa;border-color:#e3d5f4}
+:root[data-theme] .filterBar button[aria-pressed="true"]{background:var(--accentStrong);border-color:var(--accentStrong);color:var(--surface)}
+:root[data-theme="dark"] .filterBar button[aria-pressed="true"]{color:#241937}
+.filterBar button:focus-visible{outline-offset:-3px}
+.bundleHeading{display:grid;gap:3px;margin:14px 0 8px;padding:14px 15px;border:1px solid var(--border);border-radius:14px;background:linear-gradient(115deg,var(--soft),var(--pink))}.bundleHeading h2,.bundleHeading .bundleTagline{color:var(--accentStrong)}.bundleHeading .bundleTagline{font-size:13px;font-weight:800;margin:2px 0 0}.bundleToolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 10px}.bundleToolbar .bundleNote{margin:0;flex:1;min-width:0}@media(max-width:340px){.bundleToolbar{flex-wrap:wrap}.bundleToolbar .bundleNote{flex-basis:100%}}
 .bundleHeading h2{font-size:21px;margin:0;line-height:1.2}
 .bundleHeading p{margin:2px 0 0;font-size:11px;color:var(--muted)}
 .bundleShareBtn{flex:none;padding:8px 9px;border:1px solid var(--border);border-radius:9px;background:var(--soft);color:var(--accentStrong);font-size:11px;font-weight:800}
-.bundleGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 16px}
-.bundleCard{display:flex;flex-direction:column;gap:6px;text-align:left;min-width:0;padding:11px;border:1px solid var(--border);border-radius:13px;background:var(--surface2);color:var(--ink)}
+.bundleGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:0 0 14px}
+.bundleCard{display:flex;flex-direction:column;align-items:stretch;gap:5px;text-align:left;min-width:0;padding:9px;border:1px solid var(--border);border-radius:13px;background:var(--surface2);color:var(--ink)}
 :root[data-theme="light"] .bundleCard:nth-child(4n+1){background:#fbe7ef;border-color:#f1dce8}
 :root[data-theme="light"] .bundleCard:nth-child(4n+2){background:#e6effc;border-color:#d7e3f4}
 :root[data-theme="light"] .bundleCard:nth-child(4n+3){background:#e5f4e9;border-color:#d8e9dc}
 :root[data-theme="light"] .bundleCard:nth-child(4n+4){background:#fff2d6;border-color:#f1e6c9}
-.bundleLogos{display:flex;align-items:center;gap:5px;flex-wrap:nowrap}
-.bundleLogos .logoTile{width:31px;height:31px;flex:0 0 31px;border-radius:7px;margin:0;display:grid;place-items:center}
+.bundleLogos{display:flex;align-items:center;justify-content:center;gap:4px;flex-wrap:nowrap;min-width:0}
+.bundleLogos .logoTile{width:clamp(23px,7.2vw,28px);height:clamp(23px,7.2vw,28px);flex:0 0 clamp(23px,7.2vw,28px);border-radius:6px;margin:0;display:grid;place-items:center}
 .bundleLogos .logoTile img{width:100%;height:100%;border-radius:inherit;object-fit:cover}
 .bundleLogos .bundlePlus{font-size:11px;color:var(--accentStrong);font-weight:700}
-.bundleName{font-size:14px;line-height:1.2;font-weight:800}
-.bundleContent{font-size:11px;color:var(--muted);line-height:1.4;overflow-wrap:anywhere}
-.bundlePrice{font:800 19px/1.2 Outfit,system-ui;color:var(--accentStrong);margin-top:auto;padding-top:2px}
-.bundleChoose{font-size:11px;color:var(--accentStrong);font-weight:750;background:var(--surface);padding:6px;border-radius:6px;text-align:center}
+.bundleName{font-size:13px;line-height:1.2;font-weight:800;overflow-wrap:break-word}
+.bundleContent{display:grid;gap:3px;font-size:11px;color:var(--muted);line-height:1.25;min-width:0}.bundleAppRow{display:flex;align-items:baseline;justify-content:space-between;gap:4px;min-width:0}.bundleAppName{min-width:0;overflow-wrap:break-word}.bundleDuration{white-space:nowrap;font-size:10px;font-weight:600;text-align:right}
+.bundlePrice{font:800 17px/1.15 Outfit,system-ui;color:var(--accentStrong);margin-top:auto;padding-top:4px;white-space:nowrap}
+.bundleChoose{font-size:11px;color:var(--accentStrong);font-weight:750;background:var(--surface);padding:5px 4px;border-radius:7px;text-align:center;line-height:1.4}
 .bundleNote{color:var(--muted);font-size:11px;line-height:1.4;margin:0 0 10px}
 #bundleShareFallback{border:1px solid var(--border);border-radius:10px;padding:9px;font-size:12px;margin-bottom:10px;background:var(--surface)}
 #bundleShareText{width:100%;min-height:100px;margin-top:6px;font:inherit;color:var(--ink);background:var(--surface2);border:1px solid var(--border);border-radius:7px;padding:7px;resize:vertical}
@@ -340,10 +351,10 @@ body.hasCart{padding-bottom:75px}.cartStrip{width:min(calc(100% - 16px),650px);p
 </section>
 <div class="storeBenefits" aria-label="Keunggulan Witystore"><div><span class="benefitIcon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg></span><strong>Full Garansi</strong></div><div><span class="benefitIcon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 10-12h-7l1-8z"/></svg></span><strong>Proses Cepat</strong></div><div><span class="benefitIcon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="15" rx="3"/><path d="M3 8h18M15 13h6v4h-6a2 2 0 0 1 0-4Z"/></svg></span><strong>Harga Hemat</strong></div></div>
 <div class="searchWrap"><span aria-hidden="true">⌕</span><input id="cari" type="search" placeholder="Cari aplikasi atau paket..." aria-label="Cari aplikasi"></div>
-<div class="filterBar" role="group" aria-label="Kategori aplikasi"><button data-filter="all" aria-pressed="true">Semua</button><button data-filter="promo" aria-pressed="false">Promo</button><button data-filter="bundle" aria-pressed="false">Bundling</button><button data-filter="stream" aria-pressed="false">Streaming</button><button data-filter="creative" aria-pressed="false">Kreatif</button><button data-filter="other" aria-pressed="false">Lainnya</button></div>
+<div class="filterBar" role="group" aria-label="Kategori aplikasi"><button data-filter="all" aria-pressed="true"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>Semua</span></button><button data-filter="promo" aria-pressed="false"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v9h14v-9M12 8v13M12 8H7.5A2.5 2.5 0 1 1 10 5.5L12 8ZM12 8h4.5A2.5 2.5 0 1 0 14 5.5L12 8Z"/></svg><span>Promo</span></button><button data-filter="bundle" aria-pressed="false"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5v9l-9 5-9-5V8l9-5ZM3 8l9 5 9-5M12 13v9M7.5 5.5l9 5"/></svg><span>Bundling</span></button><button data-filter="stream" aria-pressed="false"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4Z"/></svg><span>Streaming</span></button><button data-filter="creative" aria-pressed="false"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18h1a2 2 0 0 0 1-3.7 1.5 1.5 0 0 1 .9-2.8H17a4 4 0 0 0 4-4c0-4.3-4-7.5-9-7.5Z"/><circle cx="7.5" cy="10" r=".7"/><circle cx="12" cy="7" r=".7"/><circle cx="16.5" cy="9" r=".7"/></svg><span>Kreatif</span></button><button data-filter="other" aria-pressed="false"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg><span>Lainnya</span></button></div>
 <p id="sharedNotice" role="status" hidden></p><section id="halamanKatalog"><div class="sectionHeader"><h2>Katalog aplikasi</h2><span id="catalogCount"></span></div><div id="produk" aria-live="polite">Memuat aplikasi...</div></section>
 <section id="halamanPromo" hidden><div class="sectionHeader"><h2>Promo Witystore</h2></div><div id="countdownUtama"></div><div id="daftarPromo" aria-live="polite"></div></section>
-<section id="halamanBundle" hidden><div class="bundleHeading"><div><h2>WityBundle 🎀</h2><p>Paket aplikasi dalam satu pesanan</p></div><button type="button" class="bundleShareBtn" id="shareAllBundles">Bagikan pricelist ↗</button></div><p class="bundleNote">Harga dan ketersediaan dikonfirmasi oleh Minty sebelum pembayaran.</p><div id="bundleShareFallback" hidden><label for="bundleShareText">Salin semua harga dan link:</label><textarea id="bundleShareText" readonly rows="5"></textarea><button type="button" class="bundleShareBtn" id="copyAllBundles">Salin pricelist</button><a id="bundleShareWA" target="_blank" rel="noopener noreferrer">Bagikan ke WhatsApp ↗</a><p id="bundleShareStatus" role="status"></p></div><div id="daftarBundle"></div></section>
+<section id="halamanBundle" hidden><div class="bundleHeading"><h2>WityBundle 🎀</h2><p class="bundleTagline">Makin banyak, makin hemat!</p><p>Pilih kombinasi aplikasi favoritmu dengan harga lebih hemat.</p></div><div class="bundleToolbar"><p class="bundleNote">Harga dan ketersediaan dikonfirmasi oleh Minty sebelum pembayaran.</p><button type="button" class="bundleShareBtn" id="shareAllBundles">Bagikan pricelist ↗</button></div><div id="bundleShareFallback" hidden><label for="bundleShareText">Salin semua harga dan link:</label><textarea id="bundleShareText" readonly rows="5"></textarea><button type="button" class="bundleShareBtn" id="copyAllBundles">Salin pricelist</button><a id="bundleShareWA" target="_blank" rel="noopener noreferrer">Bagikan ke WhatsApp ↗</a><p id="bundleShareStatus" role="status"></p></div><div id="daftarBundle"></div></section>
 <section id="testimoni" class="reviews"><div class="sectionHeader"><h2>Ulasan pelanggan</h2><div id="reviewControls" class="reviewControls" hidden><button type="button" id="reviewPrev" aria-label="Ulasan sebelumnya">‹</button><button type="button" id="reviewNext" aria-label="Ulasan berikutnya">›</button></div></div><div id="daftarTestimoni" tabindex="0" aria-label="Geser untuk membaca ulasan pelanggan">Memuat testimoni...</div></section>
 <section class="helpBox"><div><h2>Butuh bantuan?</h2><p>Chat admin Minty untuk informasi paket dan garansi.</p></div><a href="https://wa.me/62895329351557" target="_blank" rel="noopener">Chat admin ↗</a></section>
 <footer><strong>WITYSTORE</strong><span>AMAN • CEPAT • TERPERCAYA</span><small>© Witystore. Pembayaran dikonfirmasi melalui WhatsApp.</small></footer>
@@ -877,7 +888,13 @@ function tampilkanBundle(){
   list.append(el('h3','sectionTitle',title));
   for(const p of items){
    const card=el('button','bundleCard');card.type='button';
-   card.append(bundleLogos(p),el('strong','bundleName',p.name),el('span','bundleContent',p.desc),el('strong','bundlePrice',rupiah(p.price)),el('span','bundleChoose','Pilih paket ›'));
+   const contents=el('span','bundleContent');
+   for(const app of p.apps){
+    const row=el('span','bundleAppRow');
+    row.append(el('span','bundleAppName',app[0]),el('span','bundleDuration',app[1]));
+    contents.append(row);
+   }
+   card.append(bundleLogos(p),el('strong','bundleName',p.name),contents,el('strong','bundlePrice',rupiah(p.price)),el('span','bundleChoose','Pilih paket ›'));
    card.onclick=()=>bukaPaket(p.name,[p],'');
    grid.append(card);count++;
   }
