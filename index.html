@@ -54,10 +54,36 @@ body.hasCart{padding-bottom:75px}.cartStrip{width:min(calc(100% - 16px),650px);p
 @media(min-width:600px){.appGrid{gap:10px}.appTile{min-height:123px;padding:10px}.appTile .logoTile,.appTile .logoTile img{width:43px;height:43px}.appName{font-size:13px}.appPrice{font-size:12px}.homeOffer{flex-basis:135px}}
 @media(max-width:340px){.appGrid{gap:5px}.appTile{padding:7px 4px}.appName{font-size:11px}.appPrice{font-size:10px}}
 
+
+/* Announcement, scheduled availability, real discounts and refreshed package sheet */
+.noticeBar{display:flex;align-items:center;background:var(--soft);color:var(--accentStrong);border:1px solid var(--border);border-radius:9px;margin:9px 0 6px;padding:5px 9px;gap:7px;min-height:31px;overflow:hidden}.noticeIcon{font-size:15px;flex:none}.noticeArrow{font-size:15px;flex:none}.noticeBar button{flex:1;min-width:0;overflow:hidden;display:flex;align-items:center;gap:28px;border:0;background:none;padding:0;color:inherit;font-size:11px;font-weight:700;text-align:left;white-space:nowrap}.noticeBar button span{display:block;flex:none;animation:announcementScroll 17s linear infinite}.noticeBar button:hover span,.noticeBar button:focus-visible span{animation-play-state:paused}@keyframes announcementScroll{from{transform:translateX(0)}to{transform:translateX(calc(-100% - 28px))}}
+.adminHours{display:flex;align-items:center;gap:6px;min-height:33px;padding:7px 9px;border-radius:9px;border:1px solid var(--border);background:var(--surface);font-size:11px;color:var(--muted)}.adminDot{width:8px;height:8px;border-radius:50%;background:#a07983;flex:none}.adminDot.online{background:#27a76b;box-shadow:0 0 0 3px #27a76b20}.adminHours strong{font-weight:800;color:var(--ink);white-space:nowrap}.hoursTime{margin-left:auto;white-space:nowrap;font-size:10px}.hoursChat{font-weight:800;color:var(--accentStrong);border-left:1px solid var(--border);padding-left:6px;white-space:nowrap}
+.homeOffer{position:relative;min-height:92px;gap:3px;padding:8px 9px;flex-basis:125px}.homeOffer .offerTitle{font-size:11px;line-height:1.25}.homeOffer .offerDiscount{align-self:flex-start;background:#ffdce7;color:#9e315d;font-size:9px;line-height:1;padding:3px 5px;font-weight:800;border-radius:5px}.homeOffer .offerOldPrice{font-size:10px;line-height:1.15;text-decoration:line-through;color:var(--muted)}.homeOffer strong{font-size:16px;margin-top:auto}
+#wityPopupProduk[open]{display:flex;flex-direction:column;overflow:hidden;background:var(--surface);padding:11px;max-height:87dvh}
+#wityPopupProduk .sheetHead{position:static;flex:none;margin:-11px -11px 8px;padding:12px;background:linear-gradient(110deg,var(--soft),var(--surface));border-bottom:1px solid var(--border)}
+#wityPopupProduk .sheetHead h2{font-size:17px}.sheetHead p{color:var(--muted)}
+#wityPopupProduk .sheetHead .logoTile,#wityPopupProduk .sheetHead .logoTile img{width:38px;height:38px;border-radius:9px}.sheetHead #packageIcon .logoTile{background:var(--surface);border:1px solid var(--border)}
+#wityIsiProduk{flex:1 1 auto;min-height:0;overflow:auto;scrollbar-width:thin;padding:1px 2px 2px;gap:6px}
+.packageOption{position:relative;min-height:49px;padding:8px 8px;gap:8px;border-radius:10px;background:var(--surface);border-color:var(--border)}
+.packageOption:has(input:checked){background:var(--soft);border-color:var(--accent);box-shadow:inset 3px 0 var(--accent)}
+.packageOption input{appearance:none;display:grid;place-content:center;width:17px;height:17px;flex:none;border:1.5px solid var(--muted);border-radius:50%;background:var(--surface);margin:0}
+.packageOption input:checked{background:var(--accentStrong);border-color:var(--accentStrong)}
+.packageOption input:checked:before{content:"✓";font:bold 11px/1 system-ui;color:white}:root[data-theme=dark] .packageOption input:checked:before{color:#23172e}
+.packageText .durationName{font-family:Outfit,system-ui,sans-serif;font-size:14px;font-weight:700;line-height:1.15}.packageText .planBase{font-size:10px;color:var(--muted);margin-top:2px;line-height:1.25}.packageText .planDesc{font-size:10px;color:var(--muted);line-height:1.3;margin-top:1px}
+.priceBox{flex:none;display:flex;flex-direction:column;gap:2px;align-items:flex-end;text-align:right}.priceBox .packagePrice{font-size:13px;font-weight:800;color:var(--accentStrong);line-height:1.2}.oldPrice{font-size:10px;color:var(--muted);text-decoration:line-through}.discountMini{font-size:9px;border-radius:5px;padding:2px 4px;color:#9e315d;background:#ffdce7;font-weight:700}
+.orderFoot{flex:none;padding-top:6px;border-top:1px solid var(--border);margin-top:7px}.orderFoot .quantityLine{margin:2px 0 6px;font-size:12px}
+.orderSummary{display:flex;align-items:center;justify-content:space-between;font-size:11px;color:var(--muted);padding:4px 0 7px}.orderSummary strong{font:800 20px/1.2 Outfit,system-ui;color:var(--accentStrong)}
+#wityPopupProduk #orderWA{font-weight:800;min-height:41px;border-radius:10px;font-size:13px;background:#16814e!important;color:white!important}
+@media(max-width:550px){#wityPopupProduk[open]{padding-bottom:calc(10px + env(safe-area-inset-bottom));border-radius:17px 17px 0 0}}
+@media(max-width:340px){.adminHours{gap:4px;padding-inline:6px}.hoursTime,.hoursChat{font-size:9px}.adminHours strong{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.noticeBar button span{animation:none}.noticeBar button{overflow:auto}.noticeBar button span[aria-hidden=true]{display:none}}
+
 </style></head>
 <body>
 <header class="topbar"><div class="shell topbarInner"><a class="wordmark" href="#" onclick="bukaHalaman('halamanKatalog');return false" aria-label="Witystore, beranda"><span class="brandIcon">w<span>✦</span></span><span>WITY<span class="accent">STORE</span><small>PREMIUM APP STORE</small></span></a><div class="headerActions"><button class="iconBtn" id="themeToggle" aria-label="Mode gelap">☾</button><button class="iconBtn menuBtn" id="menuToggle" aria-label="Buka menu"><i></i><i></i><i></i></button></div></div></header>
 <main class="shell">
+<div class="noticeBar"><span class="noticeIcon" aria-hidden="true">✦</span><button id="noticeButton" type="button" aria-label="Lihat informasi terbaru"><span id="noticeText">Cek penawaran terbaru di katalog Witystore!</span><span id="noticeCopy" aria-hidden="true">Cek penawaran terbaru di katalog Witystore!</span></button><span class="noticeArrow" aria-hidden="true">›</span></div>
+<a class="adminHours" href="https://wa.me/62895329351557" target="_blank" rel="noopener" title="Status berdasarkan jadwal layanan, bukan status WhatsApp langsung"><span id="adminDot" class="adminDot"></span><strong id="adminState">Jam layanan admin</strong><span class="hoursTime">08.00–22.00 WIB</span><span class="hoursChat">Chat ›</span></a>
 <section class="intro"><div><p class="introLabel">LANGGANAN DIGITAL</p><h1>Aplikasi premium,<br>harga lebih hemat.</h1><p>Pilih paket dan langsung order lewat WhatsApp.</p></div><div class="introStamp"><span>✦</span><strong>W</strong><span>♡</span></div></section>
 <div class="searchWrap"><span aria-hidden="true">⌕</span><input id="cari" type="search" placeholder="Cari aplikasi atau paket..." aria-label="Cari aplikasi"></div>
 <div class="filterBar" role="group" aria-label="Kategori aplikasi"><button data-filter="all" aria-pressed="true">Semua</button><button data-filter="promo" aria-pressed="false">Promo</button><button data-filter="stream" aria-pressed="false">Streaming</button><button data-filter="creative" aria-pressed="false">Kreatif</button><button data-filter="other" aria-pressed="false">Lainnya</button></div>
@@ -69,7 +95,7 @@ body.hasCart{padding-bottom:75px}.cartStrip{width:min(calc(100% - 16px),650px);p
 <footer><strong>WITYSTORE</strong><span>AMAN • CEPAT • TERPERCAYA</span><small>© Witystore. Pembayaran dikonfirmasi melalui WhatsApp.</small></footer>
 </main>
 
-<dialog id="wityPopupProduk" aria-labelledby="wityJudulProduk"><div class="sheetHead"><div id="packageIcon"></div><div><h2 id="wityJudulProduk"></h2><p>Pilih paket dan durasi</p></div><button class="closeSheet" aria-label="Tutup pilihan paket" onclick="this.closest('dialog').close()">×</button></div><div id="wityIsiProduk"></div><div class="quantityLine"><strong>Jumlah</strong><div class="stepper"><button id="qtyMinus" aria-label="Kurangi jumlah">−</button><output id="qtyValue">1</output><button id="qtyPlus" aria-label="Tambah jumlah">+</button></div></div><button id="orderWA" class="primaryAction waAction" disabled>Order via WhatsApp</button><p id="orderStatus" role="status" aria-live="polite"></p></dialog>
+<dialog id="wityPopupProduk" aria-labelledby="wityJudulProduk"><div class="sheetHead"><div id="packageIcon"></div><div><h2 id="wityJudulProduk"></h2><p>Pilih paket dan durasi</p></div><button class="closeSheet" aria-label="Tutup pilihan paket" onclick="this.closest('dialog').close()">×</button></div><div id="wityIsiProduk"></div><div class="orderFoot"><div class="quantityLine"><strong>Jumlah</strong><div class="stepper"><button id="qtyMinus" aria-label="Kurangi jumlah">−</button><output id="qtyValue">1</output><button id="qtyPlus" aria-label="Tambah jumlah">+</button></div></div><div class="orderSummary"><span>Total pesanan</span><strong id="orderTotal">Rp0</strong></div><button id="orderWA" class="primaryAction waAction" disabled>Order via WhatsApp ↗</button><p id="orderStatus" role="status" aria-live="polite"></p></div></dialog>
 
 <dialog id="infoDialog" aria-labelledby="menuTitle"><div class="sheetHead"><div><h2 id="menuTitle">Witystore</h2><p>Menu dan bantuan</p></div><button class="closeSheet" aria-label="Tutup menu" onclick="this.closest('dialog').close()">×</button></div><div class="menuLinks"><button onclick="this.closest('dialog').close();bukaHalaman('halamanKatalog')">Katalog aplikasi <span>›</span></button><button onclick="this.closest('dialog').close();bukaHalaman('halamanPromo')">Promo <span>›</span></button><button onclick="this.closest('dialog').close();bukaHalaman('testimoni')">Testimoni <span>›</span></button><a href="https://wa.me/62895329351557" target="_blank" rel="noopener">WhatsApp admin <span>↗</span></a></div><div class="infoCard"><h3>Metode pembayaran</h3><p>QRIS a.n. WITYSTORE<br>Mandiri a.n. WIDIASTUTI</p><small>Konfirmasi terlebih dahulu dengan admin.</small></div><div class="infoCard"><h3>Owner</h3><p>WIDIASTUTI</p></div><details class="infoCard"><summary>Cara order</summary><p>Pilih aplikasi, paket dan jumlah, lalu klik Order via WhatsApp. Pesanan diproses setelah dikonfirmasi admin.</p></details></dialog>
 <dialog id="photoDialog"><button class="closeSheet" aria-label="Tutup foto" onclick="this.closest('dialog').close()">×</button><img id="photoFull" alt="Bukti testimoni pelanggan"></dialog>
@@ -94,7 +120,7 @@ const normalItem = p => ({
  desc:String(p.deskripsi||''), price:Number(p.harga), logo:p.gambar_produk||'', category:String(p.kategori||'Lainnya'), type:'produk'
 });
 const promoItem = p => ({
- key:'promo:'+String(p.id ?? p.judul),name:String(p.judul||'Promo'),desc:String(p.deskripsi||''),price:Number(p.harga_promo),logo:p.gambar_promo||logoAplikasiPromo(p.judul),category:'Promo',type:'promo',expiry:p.tanggal_berakhir||null
+ key:'promo:'+String(p.id ?? p.judul),name:String(p.judul||'Promo'),desc:String(p.deskripsi||''),price:Number(p.harga_promo),normalPrice:Number(p.harga_normal),logo:p.gambar_promo||logoAplikasiPromo(p.judul),category:'Promo',type:'promo',expiry:p.tanggal_berakhir||null
 });
 const valid = p => Number.isFinite(p.price)&&p.price>0;
 function logoNode(name,src){
@@ -172,9 +198,20 @@ function bukaPaket(name,items,logo){
  available.forEach(p=>{
   const label=el('label','packageOption');
   const r=el('input');r.type='radio';r.name='packageChoice';r.value=p.key;
-  const details=el('div','packageText');details.append(el('strong','',p.name));
-  if(p.desc)details.append(el('small','',p.desc));
-  label.append(r,details,el('strong','packagePrice',rupiah(p.price)));
+  const details=el('div','packageText');
+  const duration=p.name.match(/\s*\((\d+\s*(?:hari|minggu|bulan|tahun))\)\s*$/i);
+  if(duration){
+   const base=p.name.slice(0,duration.index).trim();
+   details.append(el('strong','durationName',duration[1].toLowerCase().replace(/^./,c=>c.toUpperCase())));
+   details.append(el('small','planBase',base));
+  }else details.append(el('strong','durationName',p.name));
+  if(p.desc)details.append(el('small','planDesc',p.desc));
+  const priceBox=el('div','priceBox');priceBox.append(el('strong','packagePrice',rupiah(p.price)));
+  if(Number.isFinite(p.normalPrice)&&p.normalPrice>p.price){
+   priceBox.prepend(el('span','oldPrice',rupiah(p.normalPrice)));
+   priceBox.append(el('span','discountMini','−'+Math.round((p.normalPrice-p.price)/p.normalPrice*100)+'%'));
+  }
+  label.append(r,details,priceBox);
   r.onchange=()=>{chosen=p;document.getElementById('orderStatus').textContent='';updatePackage();};
   list.append(label);
   if(chosen===null){chosen=p;r.checked=true;}
@@ -188,7 +225,8 @@ function updatePackage(){
  document.getElementById('qtyPlus').disabled=qty>=99;
  const btn=document.getElementById('orderWA');
  btn.disabled=!chosen;
- btn.textContent=chosen?'Order via WhatsApp · '+rupiah(chosen.price*qty):'Pilih paket dulu';
+ document.getElementById('orderTotal').textContent=chosen?rupiah(chosen.price*qty):'Rp0';
+ btn.textContent=chosen?'Order via WhatsApp ↗':'Pilih paket dulu';
 }
 document.getElementById('qtyMinus').onclick=()=>{qty=Math.max(1,qty-1);updatePackage();};
 document.getElementById('qtyPlus').onclick=()=>{qty=Math.min(99,qty+1);updatePackage();};
@@ -226,6 +264,23 @@ document.getElementById('themeToggle').onclick=()=>{
 };
 try{if(localStorage.getItem('wityTheme')==='dark'){document.documentElement.dataset.theme='dark';document.getElementById('themeToggle').textContent='☀';document.getElementById('themeToggle').setAttribute('aria-label','Mode terang')}}catch{}
 document.getElementById('menuToggle').onclick=()=>document.getElementById('infoDialog').showModal();
+function updateAdminHours(){
+ const parts=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Jakarta',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date());
+ const hour=Number(parts.find(x=>x.type==='hour').value);
+ const minute=Number(parts.find(x=>x.type==='minute').value);
+ const open=(hour*60+minute)>=480&&(hour*60+minute)<1320;
+ document.getElementById('adminDot').classList.toggle('online',open);
+ document.getElementById('adminState').textContent=open?'Admin online':'Admin offline';
+}
+function refreshNotice(){
+ const active=promoReady&&promoAktifData.length>0;
+ const text=active?'Promo spesial Witystore! Cek penawaran terbaru di katalog yaa.':'Pesan aplikasi favoritmu langsung melalui WhatsApp admin.';
+ document.getElementById('noticeText').textContent=text;document.getElementById('noticeCopy').textContent=text;
+ document.getElementById('noticeButton').onclick=()=>active?setFilter('promo'):bukaHalaman('home');
+}
+document.getElementById('noticeButton').onclick=()=>bukaHalaman('home');
+updateAdminHours();setInterval(updateAdminHours,30000);
+
 muat();
 </script><script>
 let promoAktifData = [];
@@ -308,7 +363,7 @@ async function cekPromoAktif(tampilkan = false){
   }catch(e){
     if(request !== promoRequest) return;
 
-    promoReady = false; 
+    promoReady = false; refreshNotice(); 
     if(tampilkan){
       daftar.textContent = "Promo gagal dimuat. Coba lagi ya kak.";
       document.getElementById("countdownUtama").replaceChildren();
@@ -425,15 +480,20 @@ function tampilkanPromoBaru(){
 }
 
 function tampilkanPromoHome(){
+  refreshNotice();
   const grid = document.getElementById("homePromoGrid");
   const section = document.getElementById("homePromo");
   grid.replaceChildren();
   section.hidden = activeFilter==="promo" || !promoAktifData.length;
   promoAktifData.slice(0,4).forEach(p=>{
     const b=document.createElement("button"); b.className="homeOffer";
-    const title=document.createElement("span"); title.textContent=p.judul||"Promo";
+    const title=document.createElement("span"); title.className="offerTitle";title.textContent=p.judul||"Promo";
     const price=document.createElement("strong"); price.textContent=rupiahPromo(p.harga_promo);
-    b.append(title,price); b.onclick=()=>bukaPaket(p.judul || "Promo",[promoItem(p)],p.gambar_promo || logoAplikasiPromo(p.judul)); grid.append(b);
+    const normal=Number(p.harga_normal), now=Number(p.harga_promo);
+    if(Number.isFinite(normal)&&normal>now&&now>0){
+      b.append(buatElemenPromo("span","offerDiscount","−"+Math.round((normal-now)/normal*100)+"%"));
+      b.append(title,buatElemenPromo("span","offerOldPrice",rupiahPromo(normal)),price);
+    }else b.append(title,price); b.onclick=()=>bukaPaket(p.judul || "Promo",[promoItem(p)],p.gambar_promo || logoAplikasiPromo(p.judul)); grid.append(b);
   });
 }
 function updateTimerPromo(){
