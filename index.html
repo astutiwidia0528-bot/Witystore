@@ -316,7 +316,7 @@ body.hasCart{padding-bottom:75px}.cartStrip{width:min(calc(100% - 16px),650px);p
 .rewardInputRow{display:flex;align-items:stretch;gap:6px}.rewardInputRow input{flex:1;min-width:0}.rewardPaste{border:1px solid var(--border);border-radius:9px;background:var(--soft);color:var(--accentStrong);font-weight:750;font-size:12px;padding:8px 12px;white-space:nowrap}.rewardForm input{padding:10px;border-radius:9px;border:1px solid var(--border);background:var(--surface);color:var(--ink);width:100%;font-size:13px}
 .rewardCheck,.rewardClaim{width:100%;display:block;padding:10px;border-radius:9px;background:var(--accentStrong);color:var(--surface);border:0;text-decoration:none;text-align:center;font-weight:750;font-size:13px}
 .rewardOutput{padding:12px;margin-top:12px;background:var(--soft);border-radius:12px}
-.rewardHistory{margin-top:10px;border-top:1px solid var(--border);padding-top:10px;font-size:12px}.rewardHistory summary{font-weight:750;cursor:pointer;color:var(--accentStrong)}.rewardHistoryList{margin-top:6px;max-height:230px;overflow:auto}.rewardHistoryRow{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid var(--border)}.rewardHistoryRow small{display:block;color:var(--muted);margin-top:2px}.rewardHistoryRow b{color:var(--accentStrong);font-size:14px;white-space:nowrap}.rewardHistoryRow:last-child{border-bottom:0}.rewardOutput h3{margin:0 0 6px;font-size:17px}
+.rewardHistory{margin-top:10px;border-top:1px solid var(--border);padding-top:10px;font-size:12px}.rewardHistory summary{font-weight:750;cursor:pointer;color:var(--accentStrong)}.rewardHistoryList{margin-top:6px;max-height:230px;overflow:auto}.rewardHistoryRow{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid var(--border)}.rewardHistoryRow small{display:block;color:var(--muted);margin-top:2px}.rewardHistoryRow b{color:var(--accentStrong);font-size:14px;white-space:nowrap}.rewardHistoryRow:last-child{border-bottom:0}.reminderList{display:grid;gap:8px;margin:8px 0}.reminderCard{background:var(--surface);border:1px solid var(--border);padding:10px;border-radius:10px;display:grid;gap:5px}.reminderCard strong{font-size:13px}.reminderCard small{font-size:11px;color:var(--muted)}.reminderStatus{font-size:11px;font-weight:750;color:#32784c}.reminderStatus.soon{color:#a66a19}.reminderStatus.late{color:#a8485b}.reminderOrder{padding:7px;background:var(--soft);border-radius:8px;text-align:center;text-decoration:none;color:var(--accentStrong);font-size:12px;font-weight:700}.rewardOutput h3{margin:0 0 6px;font-size:17px}
 .rewardStamps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:12px 0}
 .rewardStamp{display:grid;place-items:center;aspect-ratio:1/1;background:var(--surface);border:1px dashed var(--accent);border-radius:50%;color:var(--accentStrong);font-size:20px}
 .rewardStamp.filled{background:var(--accentStrong);color:var(--surface);border-style:solid}
@@ -377,7 +377,7 @@ body.hasCart{padding-bottom:75px}.cartStrip{width:min(calc(100% - 16px),650px);p
 <dialog id="rewardsDialog" aria-labelledby="rewardsTitle"><div class="sheetHead"><div><h2 id="rewardsTitle">WityBestie Rewards</h2><p>Hadiah untuk pelanggan setia</p></div><button class="closeSheet" aria-label="Tutup rewards" onclick="this.closest('dialog').close()">×</button></div>
 <div class="rewardIntro"><strong>♡ Kumpulkan 5 stempel!</strong><p>Tukar dengan VIU 1 bulan atau voucher Rp3.000.</p></div>
 <form class="rewardForm" id="rewardLookup"><label for="rewardCode">Kode member rahasia</label><div class="rewardInputRow"><input id="rewardCode" placeholder="Tempel pesan dari WA" autocomplete="off" autocapitalize="off" spellcheck="false" required maxlength="4000"><button class="rewardPaste" id="rewardPaste" type="button">Tempel</button></div><small class="muted rewardPasteHint">Boleh salin seluruh pesan WA, kode terdeteksi otomatis.</small><button class="rewardCheck" id="rewardCheck" type="submit">Cek stempel saya</button></form><p id="rewardStatus" role="status" aria-live="polite"></p>
-<div id="rewardOutput" class="rewardOutput" hidden><h3 id="rewardName"></h3><div id="rewardStamps" class="rewardStamps"></div><strong id="rewardProgress"></strong><p class="rewardRules" id="rewardNext"></p><a class="rewardClaim" id="rewardClaim" target="_blank" rel="noopener noreferrer" hidden>Ajukan klaim via WhatsApp ↗</a><details id="rewardHistory" class="rewardHistory"><summary>Riwayat stempel</summary><div id="rewardHistoryList" class="rewardHistoryList"></div><small>50 aktivitas terbaru · WIB</small></details></div>
+<div id="rewardOutput" class="rewardOutput" hidden><h3 id="rewardName"></h3><div id="rewardStamps" class="rewardStamps"></div><strong id="rewardProgress"></strong><p class="rewardRules" id="rewardNext"></p><a class="rewardClaim" id="rewardClaim" target="_blank" rel="noopener noreferrer" hidden>Ajukan klaim via WhatsApp ↗</a><details id="rewardReminder" class="rewardHistory"><summary>🔔 Langganan saya</summary><div id="rewardReminderList" class="reminderList"></div><small>50 langganan terbaru · WIB</small></details><details id="rewardHistory" class="rewardHistory"><summary>Riwayat stempel</summary><div id="rewardHistoryList" class="rewardHistoryList"></div><small>50 aktivitas terbaru · WIB</small></details></div>
 <a class="rewardRegister" href="https://wa.me/62895329351557?text=Halo%20Minty%2C%20aku%20mau%20daftar%20WityBestie%20Rewards." target="_blank" rel="noopener noreferrer">Belum punya kode? Daftar ke Minty ›</a>
 <details class="rewardRules"><summary>Ketentuan rewards</summary><ul><li>1 stempel per transaksi lunas minimal Rp20.000, diverifikasi admin.</li><li>5 stempel = 1 hadiah pilihan.</li><li>Voucher digunakan pada transaksi berikutnya minimal Rp25.000, tidak digabung dengan promo lain.</li><li>Jaga kode member agar tetap rahasia.</li></ul></details></dialog>
 <dialog id="photoDialog"><button class="closeSheet" aria-label="Tutup foto" onclick="this.closest('dialog').close()">×</button><img id="photoFull" alt="Bukti testimoni pelanggan"></dialog>
@@ -942,6 +942,42 @@ document.getElementById('guideDialog').addEventListener('close',()=>{document.ge
 
 
 let rewardRequest=0;
+function resetRewardReminder(){
+ document.getElementById('rewardReminder').open=false;
+ document.getElementById('rewardReminderList').replaceChildren();
+}
+function reminderToday(){
+ const parts=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Jakarta',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
+ const get=k=>parts.find(p=>p.type===k)?.value;
+ return get('year')+'-'+get('month')+'-'+get('day');
+}
+function reminderState(expiry,today=reminderToday()){
+ const days=Math.round((Date.parse(expiry)-Date.parse(today))/86400000);
+ return !Number.isFinite(days)?null:days<0?{days,cls:'late',label:'Expired'}:days===0?{days,cls:'soon',label:'Habis hari ini'}:days<=3?{days,cls:'soon',label:'Hampir habis · '+days+' hari lagi'}:{days,cls:'',label:'Aktif · '+days+' hari lagi'};
+}
+async function loadRewardReminder(code,version){
+ const list=document.getElementById('rewardReminderList');list.textContent='Memuat langganan...';
+ try{
+  const response=await fetch(url+'/rest/v1/rpc/wity_reminder_lookup',{method:'POST',headers:{apikey:key,'Content-Type':'application/json'},body:JSON.stringify({p_code:code})});
+  if(!response.ok)throw Error('API');
+  const data=await response.json();if(version!==rewardRequest)return;
+  list.replaceChildren();
+  if(!Array.isArray(data))throw Error('Data tidak valid');
+  if(!data.length){list.textContent='Belum ada langganan. Hubungi Minty setelah order.';return;}
+  const dateFormat=new Intl.DateTimeFormat('id-ID',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
+  const today=reminderToday();
+  for(const item of data.slice(0,50)){
+   const state=reminderState(item.expiry_date,today);if(!state||typeof item.application!=='string')continue;
+   const card=document.createElement('div');card.className='reminderCard';
+   const title=document.createElement('strong');title.textContent=item.application;
+   const date=document.createElement('small');date.textContent='Masa aktif sampai '+dateFormat.format(new Date(item.expiry_date));
+   const status=document.createElement('span');status.className='reminderStatus '+state.cls;status.textContent=state.label;
+   const link=document.createElement('a');link.className='reminderOrder';link.target='_blank';link.rel='noopener noreferrer';
+   link.href='https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent('Halo Minty, mau order kembali '+item.application+' yaa ♡');
+   link.textContent='Order kembali via WhatsApp ↗';card.append(title,date,status,link);list.append(card);
+  }
+ }catch(e){if(version===rewardRequest)list.textContent='Langganan belum dapat dimuat. Coba cek lagi atau hubungi Minty.';}
+}
 function renderRewardHistory(history){
  const panel=document.getElementById('rewardHistory'),list=document.getElementById('rewardHistoryList');
  panel.open=false;list.replaceChildren();
@@ -997,7 +1033,7 @@ function openRewards(){
 document.getElementById('rewardsDialog').addEventListener('close',()=>{
  rewardRequest++;
  document.getElementById('rewardCode').value='';
- document.getElementById('rewardOutput').hidden=true;document.getElementById('rewardHistoryList').replaceChildren();document.getElementById('rewardHistory').open=false;
+ document.getElementById('rewardOutput').hidden=true;resetRewardReminder();document.getElementById('rewardHistoryList').replaceChildren();document.getElementById('rewardHistory').open=false;
  document.getElementById('rewardStatus').textContent='';
  document.getElementById('rewardCheck').disabled=false;
 });
@@ -1008,7 +1044,7 @@ document.getElementById('rewardLookup').addEventListener('submit',async(event)=>
  const output=document.getElementById('rewardOutput');
  const btn=document.getElementById('rewardCheck');
  const code=extractRewardCode(document.getElementById('rewardCode').value);
- output.hidden=true;document.getElementById('rewardHistoryList').replaceChildren();
+ output.hidden=true;resetRewardReminder();document.getElementById('rewardHistoryList').replaceChildren();
  if(!code){status.textContent='Kode member tidak valid. Salin satu pesan kode member dari Minty.';return;}
  btn.disabled=true;status.textContent='Memeriksa stempel...';
  try{
@@ -1028,7 +1064,7 @@ document.getElementById('rewardLookup').addEventListener('submit',async(event)=>
   const claim=document.getElementById('rewardClaim');claim.hidden=balance<5;
   claim.href='https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent('Halo Minty! Aku mau klaim WityBestie Rewards. 🎁\n\nNama: '+member.name+'\nStempel tersedia: '+balance+'\n\nMohon diproses yaa ♡');
   document.getElementById('rewardCode').value='';
-  output.hidden=false;status.textContent='';
+  output.hidden=false;status.textContent='';loadRewardReminder(code,version);
  }catch(e){if(version===rewardRequest)status.textContent='Rewards belum tersedia atau koneksi bermasalah. Coba lagi atau hubungi Minty.';}
  finally{if(version===rewardRequest)btn.disabled=false;}
 });
