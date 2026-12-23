@@ -16,11 +16,37 @@
 dialog{border:1px solid var(--border);border-radius:20px;background:var(--surface);color:var(--ink);padding:17px;width:min(calc(100% - 16px),480px);max-height:88dvh;box-shadow:0 20px 60px #180d3033;overflow:auto}dialog::backdrop{background:#16111d80;backdrop-filter:blur(2px)}.sheetHead{display:flex;gap:10px;align-items:center;position:sticky;top:-17px;background:var(--surface);z-index:2;margin:-17px -17px 13px;padding:17px;border-bottom:1px solid var(--border)}.sheetHead p{font-size:12px;color:var(--muted);margin:3px 0}.closeSheet{margin-left:auto;align-self:flex-start;flex:none;width:32px;height:32px;background:var(--surface2);border:1px solid var(--border);border-radius:9px;color:var(--ink);font-size:22px;line-height:1}#wityIsiProduk{display:grid;gap:8px}.packageOption{display:flex;gap:9px;align-items:center;border:1px solid var(--border);border-radius:11px;padding:11px 9px;cursor:pointer;min-width:0}.packageOption:has(input:checked){background:var(--soft);border-color:var(--accent)}.packageOption input{width:16px;height:16px;accent-color:var(--accent);flex:none;margin:0}.packageText{flex:1;min-width:0;overflow-wrap:anywhere}.packageText strong,.packageText small{display:block}.packageText strong{font-size:13px;font-weight:700}.packageText small{font-size:11px;color:var(--muted);white-space:pre-line}.packagePrice{font-size:12px;color:var(--accentStrong);flex:none}.quantityLine{display:flex;align-items:center;justify-content:space-between;margin:16px 0}.stepper{display:flex;align-items:center;border:1px solid var(--border);border-radius:8px;background:var(--surface2);overflow:hidden}.stepper button{border:0;background:none;color:var(--ink);width:33px;height:32px;font-size:18px}.stepper span,.stepper output{min-width:23px;text-align:center;font-weight:700}.primaryAction,.secondaryAction{width:100%;padding:13px;font-size:14px}.waAction{background:#16814e!important;color:white!important}.secondaryAction{border:1px solid var(--border);color:var(--ink);background:var(--surface2);border-radius:9px;margin-top:8px;font-weight:700}
 .cartLine{display:flex;align-items:flex-start;gap:8px;border-bottom:1px solid var(--border);padding:12px 0}.cartDetails{flex:1;min-width:0;overflow-wrap:anywhere}.cartDetails>strong,.cartDetails>small{display:block}.cartDetails>strong{font-size:13px;line-height:1.3}.cartDetails>small{font-size:11px;color:var(--muted);margin-top:3px}.cartDetails .unavailable{color:#c15e62}.cartControls{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:8px}.cartControls .stepper button{width:27px;height:28px}.removeItem{border:0;background:none;color:var(--accentStrong);font-size:11px;font-weight:700;padding:4px}.linePrice{font-size:13px;white-space:nowrap}.cartSummary{display:flex;align-items:center;justify-content:space-between;margin:13px 0 5px}.cartSummary strong{font-size:23px}.cartNote{font-size:11px;color:var(--muted);margin:5px 0 13px}.emptyState{padding:18px;text-align:center;background:var(--surface);border:1px solid var(--border);border-radius:12px;color:var(--muted);font-size:13px}.menuLinks{display:grid;gap:7px}.menuLinks button,.menuLinks a{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border:1px solid var(--border);border-radius:9px;background:var(--surface2);color:var(--ink);font-weight:700;text-align:left}.infoCard{background:var(--surface2);border-radius:9px;padding:12px;margin-top:10px;font-size:12px}.infoCard p{margin:5px 0}.infoCard small{color:var(--muted)}.infoCard h3,.infoCard summary{font-weight:700;font-size:14px}#photoDialog{padding:12px}#photoDialog .closeSheet{display:block;margin-bottom:9px}#photoFull{display:block;max-width:100%;max-height:75dvh;margin:auto;object-fit:contain}
 @media(min-width:600px){.shell{padding-inline:24px}.appGrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}.appTile{padding:13px;min-height:150px}.appName{font-size:14px}.appPrice{font-size:13px}.logoTile,.logoTile img{width:49px;height:49px}.intro{padding:22px 28px}.introStamp{margin-right:20px;width:105px;height:105px}#daftarPromo{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:360px){.shell{padding-inline:11px}.appTile{padding:9px 6px}.appGrid{gap:6px}.appName,.appPrice{font-size:11px}.intro{padding:15px}.introStamp{width:69px;height:69px}.headerActions{gap:4px}.iconBtn{width:31px;height:33px}.wordmark{font-size:17px}}@media(max-width:550px){#wityPopupProduk,#cartDialog{margin:auto auto 0;width:100%;max-width:100%;border-radius:20px 20px 0 0;padding-bottom:calc(17px + env(safe-area-inset-bottom))}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+/* Ultra compact catalog, package sheet, cart sheet and cart bar. */
+.shell{padding-inline:12px}
+.topbarInner{min-height:52px}.wordmark{font-size:17px;gap:6px}.wordmark small{font-size:7px;margin-top:3px}.brandIcon{width:30px;height:30px;border-radius:9px;font-size:22px}.headerActions{gap:5px}.iconBtn{width:32px;height:32px;border-radius:8px;font-size:16px}
+.intro{min-height:0;padding:10px 13px;margin:10px 0 8px;border-radius:12px;gap:9px}.introLabel{font-size:8px}.intro h1{font-size:clamp(21px,5.8vw,30px);margin:3px 0 4px}.intro p:last-child{font-size:11px;line-height:1.25}.introStamp{width:60px;height:60px;border-radius:16px}.introStamp strong{font-size:38px}
+.searchWrap span{top:2px;font-size:23px;left:11px}#cari{padding:8px 9px 8px 32px;border-radius:9px;min-height:36px}
+.filterBar{padding:7px 0 3px;gap:5px}.filterBar button{padding:6px 9px;font-size:11px;border-radius:7px}
+.sectionHeader{margin:12px 0 7px;gap:6px}.sectionHeader h2{font-size:16px}.sectionHeader span,.textBtn{font-size:10px}.textBtn{padding:4px 0}
+.catalogSection{margin-bottom:11px}.sectionTitle{font-size:12px;margin-bottom:5px}.appGrid{gap:6px}.appTile{min-height:91px;padding:6px 5px;gap:2px;align-items:center;text-align:center;border-radius:9px;box-shadow:none;justify-content:flex-start}.appTile .logoTile,.appTile .logoTile img{width:32px;height:32px;border-radius:7px}.appTile .logoTile{margin-bottom:1px}.appTile .logoTile img{padding:2px}.appName{font-size:11px;line-height:1.15}.appMeta{font-size:9px;line-height:1.1}.appPrice{font-size:10px;line-height:1.15;margin:auto 0 0}.cardAction{display:none}
+#homePromoGrid{gap:6px}.homeOffer{flex-basis:105px;min-height:58px;gap:4px;border-radius:9px;padding:7px 8px}.homeOffer span{font-size:10px;line-height:1.2;overflow-wrap:anywhere}.homeOffer strong{font-size:14px;line-height:1.2}#daftarPromo{gap:6px}.kartuPromo{padding:8px;gap:3px;border-radius:9px}.kartuPromo img{width:32px;height:32px}.kartuPromo h3{font-size:12px}.hargaDiskonPromo{font-size:16px}.hargaNormalPromo,.durasiPromo,.hematPromo{font-size:10px}.orderPromo{font-size:11px;padding:7px;min-height:32px}.diskonPromo{right:5px;top:5px;padding:2px 4px}.timerPromoUtama div{padding:4px}.timerPromoUtama strong{font-size:14px}#countdownUtama:not(:empty){padding:7px;margin-bottom:6px}
+body.hasCart{padding-bottom:75px}.cartStrip{width:min(calc(100% - 16px),650px);padding:6px 9px;border-radius:10px;gap:6px;bottom:calc(7px + env(safe-area-inset-bottom))}.cartStrip small{font-size:10px;line-height:1.15}.cartStrip strong{font-size:16px;line-height:1.25}.cartStrip button{padding:7px 10px;min-height:36px;font-size:11px;border-radius:8px;white-space:nowrap}.cartStrip button span{font-size:14px}#cartToast{bottom:calc(60px + env(safe-area-inset-bottom));padding:6px 10px;font-size:11px}
+#wityPopupProduk,#cartDialog{padding:10px;max-height:88dvh;border-radius:14px}
+#wityPopupProduk .sheetHead,#cartDialog .sheetHead{top:-10px;margin:-10px -10px 7px;padding:9px 10px;gap:6px}
+#wityPopupProduk .sheetHead h2,#cartDialog .sheetHead h2{font-size:15px;line-height:1.15;overflow-wrap:anywhere}
+#wityPopupProduk .sheetHead p,#cartDialog .sheetHead p{font-size:10px;margin:2px 0 0;line-height:1.2}
+#wityPopupProduk .sheetHead .logoTile,#wityPopupProduk .sheetHead .logoTile img{width:31px;height:31px;border-radius:7px;margin:0}
+#wityPopupProduk .closeSheet,#cartDialog .closeSheet{width:32px;height:32px;min-width:32px;font-size:18px;border-radius:7px;align-self:center}
+#wityIsiProduk{gap:5px}.packageOption{padding:7px 8px;gap:6px;border-radius:8px;min-height:39px}.packageOption input{width:14px;height:14px}.packageText strong{font-size:11px;line-height:1.25}.packageText small{font-size:10px;line-height:1.25;margin-top:2px}.packagePrice{font-size:11px}
+.quantityLine{margin:8px 0;gap:6px;font-size:12px}.stepper{border-radius:7px}.stepper button{width:32px;height:32px;font-size:15px}.stepper output,.stepper span{min-width:22px;font-size:12px}
+#wityPopupProduk .primaryAction,#cartDialog .primaryAction,#cartDialog .secondaryAction{padding:8px 10px;min-height:37px;border-radius:8px;font-size:12px}#cartDialog .secondaryAction{margin-top:5px}
+.cartLine{padding:7px 0;gap:6px}.cartLine .logoTile,.cartLine .logoTile img{width:32px;height:32px;border-radius:7px}.cartDetails>strong{font-size:11px;line-height:1.2}.cartDetails>small{font-size:10px;line-height:1.2;margin-top:2px}.cartControls{margin-top:4px;gap:5px}.cartControls .stepper button{width:28px;height:30px}.removeItem{font-size:10px;padding:5px;min-height:30px}.linePrice{font-size:11px}.cartSummary{margin:8px 0 3px;font-size:12px}.cartSummary strong{font-size:18px}.cartNote{margin:4px 0 8px;font-size:10px;line-height:1.3}
+@media(min-width:600px){.shell{padding-inline:20px}.appGrid{gap:8px}.appTile{min-height:105px;padding:7px}.appTile .logoTile,.appTile .logoTile img{width:38px;height:38px}.appName{font-size:12px}.appPrice{font-size:11px}.homeOffer{flex-basis:121px}}
+@media(max-width:550px){#wityPopupProduk,#cartDialog{border-radius:14px 14px 0 0;padding-bottom:calc(10px + env(safe-area-inset-bottom))}}
+@media(max-width:340px){.shell{padding-inline:9px}.appGrid{gap:4px}.appTile{padding-inline:3px}.appName{font-size:10px}.appPrice{font-size:9px}}
+
+#orderStatus{color:var(--muted);font-size:11px;line-height:1.3;margin-top:6px}#orderStatus:empty{display:none}
 </style></head>
 <body>
-<header class="topbar"><div class="shell topbarInner"><a class="wordmark" href="#" onclick="bukaHalaman('halamanKatalog');return false" aria-label="Witystore, beranda"><span class="brandIcon">w<span>✦</span></span><span>WITY<span class="accent">STORE</span><small>PREMIUM APP STORE</small></span></a><div class="headerActions"><button class="iconBtn" id="themeToggle" aria-label="Mode gelap">☾</button><button class="iconBtn" id="cartNav" aria-label="Keranjang">🛒<b id="cartBadge" hidden>0</b></button><button class="iconBtn menuBtn" id="menuToggle" aria-label="Buka menu"><i></i><i></i><i></i></button></div></div></header>
+<header class="topbar"><div class="shell topbarInner"><a class="wordmark" href="#" onclick="bukaHalaman('halamanKatalog');return false" aria-label="Witystore, beranda"><span class="brandIcon">w<span>✦</span></span><span>WITY<span class="accent">STORE</span><small>PREMIUM APP STORE</small></span></a><div class="headerActions"><button class="iconBtn" id="themeToggle" aria-label="Mode gelap">☾</button><button class="iconBtn menuBtn" id="menuToggle" aria-label="Buka menu"><i></i><i></i><i></i></button></div></div></header>
 <main class="shell">
-<section class="intro"><div><p class="introLabel">LANGGANAN DIGITAL</p><h1>Aplikasi premium,<br>harga lebih hemat.</h1><p>Pilih paket, masukkan ke keranjang, lalu order lewat WhatsApp.</p></div><div class="introStamp"><span>✦</span><strong>W</strong><span>♡</span></div></section>
+<section class="intro"><div><p class="introLabel">LANGGANAN DIGITAL</p><h1>Aplikasi premium,<br>harga lebih hemat.</h1><p>Pilih paket dan langsung order lewat WhatsApp.</p></div><div class="introStamp"><span>✦</span><strong>W</strong><span>♡</span></div></section>
 <div class="searchWrap"><span aria-hidden="true">⌕</span><input id="cari" type="search" placeholder="Cari aplikasi atau paket..." aria-label="Cari aplikasi"></div>
 <div class="filterBar" role="group" aria-label="Kategori aplikasi"><button data-filter="all" aria-pressed="true">Semua</button><button data-filter="promo" aria-pressed="false">Promo</button><button data-filter="stream" aria-pressed="false">Streaming</button><button data-filter="creative" aria-pressed="false">Kreatif</button><button data-filter="other" aria-pressed="false">Lainnya</button></div>
 <section id="homePromo" hidden><div class="sectionHeader"><h2>Penawaran spesial</h2><button class="textBtn" onclick="setFilter('promo')">Lihat semua ›</button></div><div id="homePromoGrid"></div></section>
@@ -30,10 +56,10 @@ dialog{border:1px solid var(--border);border-radius:20px;background:var(--surfac
 <section class="helpBox"><div><h2>Butuh bantuan?</h2><p>Chat admin Minty untuk informasi paket dan garansi.</p></div><a href="https://wa.me/62895329351557" target="_blank" rel="noopener">Chat admin ↗</a></section>
 <footer><strong>WITYSTORE</strong><span>AMAN • CEPAT • TERPERCAYA</span><small>© Witystore. Pembayaran dikonfirmasi melalui WhatsApp.</small></footer>
 </main>
-<aside class="cartStrip" id="cartStrip" hidden><div><small id="cartCount">0 item</small><strong id="cartTotal">Rp0</strong></div><button id="cartOpen" type="button">Lihat keranjang <span>›</span></button></aside><div id="cartToast" role="status" aria-live="polite"></div>
-<dialog id="wityPopupProduk" aria-labelledby="wityJudulProduk"><div class="sheetHead"><div id="packageIcon"></div><div><h2 id="wityJudulProduk"></h2><p>Pilih paket dan durasi</p></div><button class="closeSheet" aria-label="Tutup pilihan paket" onclick="this.closest('dialog').close()">×</button></div><div id="wityIsiProduk"></div><div class="quantityLine"><strong>Jumlah</strong><div class="stepper"><button id="qtyMinus" aria-label="Kurangi jumlah">−</button><output id="qtyValue">1</output><button id="qtyPlus" aria-label="Tambah jumlah">+</button></div></div><button id="addCart" class="primaryAction" disabled>Tambah ke keranjang</button></dialog>
-<dialog id="cartDialog" aria-labelledby="cartTitle"><div class="sheetHead"><div><h2 id="cartTitle">Keranjang belanja</h2><p>Periksa rincian pesanan.</p></div><button class="closeSheet" aria-label="Tutup keranjang" onclick="this.closest('dialog').close()">×</button></div><div id="cartItems"></div><div class="cartSummary"><span>Total estimasi</span><strong id="cartDialogTotal">Rp0</strong></div><p class="cartNote" id="cartNote">Pembayaran dan ketersediaan dikonfirmasi admin.</p><button id="checkoutWA" class="primaryAction waAction" disabled>Checkout via WhatsApp ↗</button><button class="secondaryAction" onclick="this.closest('dialog').close()">Lanjut belanja</button></dialog>
-<dialog id="infoDialog" aria-labelledby="menuTitle"><div class="sheetHead"><div><h2 id="menuTitle">Witystore</h2><p>Menu dan bantuan</p></div><button class="closeSheet" aria-label="Tutup menu" onclick="this.closest('dialog').close()">×</button></div><div class="menuLinks"><button onclick="this.closest('dialog').close();bukaHalaman('halamanKatalog')">Katalog aplikasi <span>›</span></button><button onclick="this.closest('dialog').close();bukaHalaman('halamanPromo')">Promo <span>›</span></button><button onclick="this.closest('dialog').close();bukaHalaman('testimoni')">Testimoni <span>›</span></button><a href="https://wa.me/62895329351557" target="_blank" rel="noopener">WhatsApp admin <span>↗</span></a></div><div class="infoCard"><h3>Metode pembayaran</h3><p>QRIS a.n. WITYSTORE<br>Mandiri a.n. WIDIASTUTI</p><small>Konfirmasi terlebih dahulu dengan admin.</small></div><div class="infoCard"><h3>Owner</h3><p>WIDIASTUTI</p></div><details class="infoCard"><summary>Cara order</summary><p>Pilih aplikasi dan paket, masukkan ke keranjang, kemudian checkout untuk membuka WhatsApp admin. Pesanan diproses setelah dikonfirmasi.</p></details></dialog>
+
+<dialog id="wityPopupProduk" aria-labelledby="wityJudulProduk"><div class="sheetHead"><div id="packageIcon"></div><div><h2 id="wityJudulProduk"></h2><p>Pilih paket dan durasi</p></div><button class="closeSheet" aria-label="Tutup pilihan paket" onclick="this.closest('dialog').close()">×</button></div><div id="wityIsiProduk"></div><div class="quantityLine"><strong>Jumlah</strong><div class="stepper"><button id="qtyMinus" aria-label="Kurangi jumlah">−</button><output id="qtyValue">1</output><button id="qtyPlus" aria-label="Tambah jumlah">+</button></div></div><button id="orderWA" class="primaryAction waAction" disabled>Order via WhatsApp</button><p id="orderStatus" role="status" aria-live="polite"></p></dialog>
+
+<dialog id="infoDialog" aria-labelledby="menuTitle"><div class="sheetHead"><div><h2 id="menuTitle">Witystore</h2><p>Menu dan bantuan</p></div><button class="closeSheet" aria-label="Tutup menu" onclick="this.closest('dialog').close()">×</button></div><div class="menuLinks"><button onclick="this.closest('dialog').close();bukaHalaman('halamanKatalog')">Katalog aplikasi <span>›</span></button><button onclick="this.closest('dialog').close();bukaHalaman('halamanPromo')">Promo <span>›</span></button><button onclick="this.closest('dialog').close();bukaHalaman('testimoni')">Testimoni <span>›</span></button><a href="https://wa.me/62895329351557" target="_blank" rel="noopener">WhatsApp admin <span>↗</span></a></div><div class="infoCard"><h3>Metode pembayaran</h3><p>QRIS a.n. WITYSTORE<br>Mandiri a.n. WIDIASTUTI</p><small>Konfirmasi terlebih dahulu dengan admin.</small></div><div class="infoCard"><h3>Owner</h3><p>WIDIASTUTI</p></div><details class="infoCard"><summary>Cara order</summary><p>Pilih aplikasi, paket dan jumlah, lalu klik Order via WhatsApp. Pesanan diproses setelah dikonfirmasi admin.</p></details></dialog>
 <dialog id="photoDialog"><button class="closeSheet" aria-label="Tutup foto" onclick="this.closest('dialog').close()">×</button><img id="photoFull" alt="Bukti testimoni pelanggan"></dialog>
 <script>
 const url = "https://fbrvxonpoqvijrwhjmnt.supabase.co";
@@ -50,8 +76,6 @@ const WA_NUMBER = '62895329351557';
 const rupiah = n => 'Rp' + Number(n).toLocaleString('id-ID');
 const el = (tag, cls, text) => {const node=document.createElement(tag); if(cls) node.className=cls;if(text!=null)node.textContent=text;return node;};
 let productReady=false,promoReady=false,chosen=null,qty=1;
-let cart=[];
-try{ const stored=JSON.parse(localStorage.getItem('wityCartV1')||'[]'); if(Array.isArray(stored))cart=stored.filter(x=>x && typeof x.key==='string' && typeof x.name==='string' && Number.isFinite(x.price)&&x.price>0&&Number.isInteger(x.qty)&&x.qty>0&&x.qty<=99); }catch{}
 const normalItem = p => ({
  key:'produk:'+String(p.id ?? [p.kategori,p.nama_produk||p.name].join('|')),
  name:String(p.nama_produk||p.name||'Paket'),
@@ -120,10 +144,10 @@ async function muat(){
   const res=await fetch(url+'/rest/v1/produk?select=*&status=eq.aktif',{headers:{apikey:key}});
   if(!res.ok)throw Error('API error');
   const rows=await res.json();if(!Array.isArray(rows))throw Error('Invalid data');
-  data=rows;productReady=true;tampilkan();renderCart();
+  data=rows;productReady=true;tampilkan();
  }catch{
   productReady=false;katalog.replaceChildren(el('p','emptyState','Gagal memuat katalog. Periksa koneksi internet lalu coba lagi.'));
-  const retry=el('button','secondaryAction','Muat ulang');retry.onclick=muat;katalog.append(retry);renderCart();
+  const retry=el('button','secondaryAction','Muat ulang');retry.onclick=muat;katalog.append(retry);
  }
 }
 function bukaPaket(name,items,logo){
@@ -131,7 +155,7 @@ function bukaPaket(name,items,logo){
  const list=document.getElementById('wityIsiProduk');
  document.getElementById('wityJudulProduk').textContent=name;
  document.getElementById('packageIcon').replaceChildren(logoNode(name,logo));
- list.replaceChildren();chosen=null;qty=1;
+ list.replaceChildren();chosen=null;qty=1;document.getElementById('orderStatus').textContent='';
  const available=items.filter(valid);
  available.forEach(p=>{
   const label=el('label','packageOption');
@@ -139,7 +163,7 @@ function bukaPaket(name,items,logo){
   const details=el('div','packageText');details.append(el('strong','',p.name));
   if(p.desc)details.append(el('small','',p.desc));
   label.append(r,details,el('strong','packagePrice',rupiah(p.price)));
-  r.onchange=()=>{chosen=p;updatePackage();};
+  r.onchange=()=>{chosen=p;document.getElementById('orderStatus').textContent='';updatePackage();};
   list.append(label);
   if(chosen===null){chosen=p;r.checked=true;}
  });
@@ -150,23 +174,12 @@ function updatePackage(){
  document.getElementById('qtyValue').textContent=qty;
  document.getElementById('qtyMinus').disabled=qty<=1;
  document.getElementById('qtyPlus').disabled=qty>=99;
- const btn=document.getElementById('addCart');
+ const btn=document.getElementById('orderWA');
  btn.disabled=!chosen;
- btn.textContent=chosen?'Tambah ke keranjang · '+rupiah(chosen.price*qty):'Pilih paket dulu';
+ btn.textContent=chosen?'Order via WhatsApp · '+rupiah(chosen.price*qty):'Pilih paket dulu';
 }
 document.getElementById('qtyMinus').onclick=()=>{qty=Math.max(1,qty-1);updatePackage();};
 document.getElementById('qtyPlus').onclick=()=>{qty=Math.min(99,qty+1);updatePackage();};
-document.getElementById('addCart').onclick=()=>{
- if(!chosen)return;
- if(chosen.expiry && Date.parse(chosen.expiry)<=Date.now()){document.getElementById('wityPopupProduk').close();notify('Promo sudah berakhir.');return;}
- const found=cart.find(x=>x.key===chosen.key);
- if(found){Object.assign(found,chosen,{qty:Math.min(99,found.qty+qty)});}
- else cart.push({...chosen,qty});
- saveCart();document.getElementById('wityPopupProduk').close();notify('Ditambahkan ke keranjang ♡');
-};
-function saveCart(){try{localStorage.setItem('wityCartV1',JSON.stringify(cart));}catch{}renderCart();}
-let toastTimeout;
-function notify(s){const t=document.getElementById('cartToast');t.textContent=s;t.classList.add('visible');clearTimeout(toastTimeout);toastTimeout=setTimeout(()=>t.classList.remove('visible'),2600);}
 function currentItem(x){
  if(x.type==='promo'){
   if(!promoReady)return null;
@@ -175,56 +188,22 @@ function currentItem(x){
  if(!productReady)return null;
  return data.map(normalItem).find(p=>p.key===x.key&&valid(p))||null;
 }
-function renderCart(){
- const list=document.getElementById('cartItems');list.replaceChildren();
- let sum=0,count=0,blocked=false,changed=false;
- cart.forEach((x,i)=>{
-  const live=currentItem(x);
-  if(live && live.price!==x.price)changed=true;
-  const price=live?.price??x.price;
-  sum+=price*x.qty;count+=x.qty;
-  const row=el('div','cartLine');
-  const details=el('div','cartDetails');details.append(el('strong','',live?.name??x.name),el('small','',rupiah(price)+' / item'));
-  if(!live){blocked=true;details.append(el('small','unavailable','Harga/ketersediaan belum terverifikasi.'));}
-  const control=el('div','cartControls');
-  const step=el('div','stepper');
-  const minus=el('button','','−');minus.setAttribute('aria-label','Kurangi '+x.name);minus.disabled=x.qty<=1;
-  minus.onclick=()=>{x.qty--;saveCart();};
-  const plus=el('button','','+');plus.setAttribute('aria-label','Tambah '+x.name);plus.disabled=x.qty>=99;
-  plus.onclick=()=>{x.qty++;saveCart();};
-  step.append(minus,el('span','',x.qty),plus);control.append(step);
-  const remove=el('button','removeItem','Hapus');remove.setAttribute('aria-label','Hapus '+x.name);remove.onclick=()=>{cart.splice(i,1);saveCart();};control.append(remove);
-  details.append(control);row.append(logoNode(x.name,live?.logo??x.logo),details,el('strong','linePrice',rupiah(price*x.qty)));list.append(row);
- });
- if(!count)list.append(el('p','emptyState','Keranjang masih kosong. Yuk pilih aplikasi!'));
- document.getElementById('cartStrip').hidden=!count;
- document.body.classList.toggle('hasCart',!!count);
- document.getElementById('cartTotal').textContent=rupiah(sum);
- document.getElementById('cartCount').textContent=count+' item';
- document.getElementById('cartBadge').hidden=!count;
- document.getElementById('cartBadge').textContent=count;
- document.getElementById('cartDialogTotal').textContent=rupiah(sum);
- document.getElementById('cartNote').textContent=blocked?'Ada paket yang belum bisa diverifikasi. Muat ulang atau hapus paket tersebut sebelum checkout.':(changed?'Harga telah diperbarui sesuai katalog. ':'')+'Pembayaran dan ketersediaan dikonfirmasi admin melalui WhatsApp.';
- document.getElementById('checkoutWA').disabled=!count||blocked;
-}
-function openCart(){renderCart();document.getElementById('cartDialog').showModal();}
-document.getElementById('cartOpen').onclick=openCart;
-document.getElementById('cartNav').onclick=openCart;
-function getCheckoutUrl(){
- const lines=['Halo kak Minty, aku mau order dari katalog Witystore.',''];
- let total=0;
- for(const [i,x] of cart.entries()){
-  const live=currentItem(x);if(!live)return null;
-  total+=live.price*x.qty;
-  lines.push((i+1)+'. '+live.name+(live.type==='promo'?' (Promo)':'')+' × '+x.qty+' — '+rupiah(live.price*x.qty));
- }
- if(!cart.length)return null;
- lines.push('','Total estimasi: '+rupiah(total),'','Mohon konfirmasi ketersediaan dan pembayaran ya kak. Terima kasih!');
+function getOrderUrl(item,jumlah){
+ const lines=['Halo kak Minty, aku mau order dari Witystore.','','Produk: '+item.name];
+ if(item.desc && item.desc!==item.name)lines.push('Detail paket: '+item.desc);
+ lines.push('Jumlah: '+jumlah,'Harga satuan: '+rupiah(item.price),'Total estimasi: '+rupiah(item.price*jumlah),'','Mohon konfirmasi ketersediaan dan pembayaran ya kak. Terima kasih!');
  return 'https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent(lines.join('\n'));
 }
-document.getElementById('checkoutWA').onclick=()=>{
- const link=getCheckoutUrl();if(!link){renderCart();return;}
- window.location.href=link;
+document.getElementById('orderWA').onclick=()=>{
+ if(!chosen)return;
+ const status=document.getElementById('orderStatus');
+ const live=currentItem(chosen);
+ if(!live){status.textContent='Paket tidak tersedia atau promo sudah berakhir. Pilih paket lainnya ya kak.';return;}
+ if(live.price!==chosen.price){
+  chosen=live;updatePackage();status.textContent='Harga sudah diperbarui. Cek total terbaru sebelum order.';return;
+ }
+ status.textContent='';
+ window.location.href=getOrderUrl(live,qty);
 };
 document.getElementById('cari').addEventListener('input',()=>{if(activeFilter==='promo')filterPromos();else if(productReady)tampilkan();});
 document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>setFilter(b.dataset.filter)));
@@ -235,7 +214,7 @@ document.getElementById('themeToggle').onclick=()=>{
 };
 try{if(localStorage.getItem('wityTheme')==='dark'){document.documentElement.dataset.theme='dark';document.getElementById('themeToggle').textContent='☀';document.getElementById('themeToggle').setAttribute('aria-label','Mode terang')}}catch{}
 document.getElementById('menuToggle').onclick=()=>document.getElementById('infoDialog').showModal();
-renderCart();muat();
+muat();
 </script><script>
 let promoAktifData = [];
 let promoRequest = 0;
@@ -310,14 +289,14 @@ async function cekPromoAktif(tampilkan = false){
 
     promoReady = true;
     tampilkanPromoBaru();
-    renderCart();
+    
     updateTimerPromo();
     filterPromos();
 
   }catch(e){
     if(request !== promoRequest) return;
 
-    promoReady = false; renderCart();
+    promoReady = false; 
     if(tampilkan){
       daftar.textContent = "Promo gagal dimuat. Coba lagi ya kak.";
       document.getElementById("countdownUtama").replaceChildren();
@@ -455,7 +434,7 @@ function updateTimerPromo(){
   );
 
   if(jumlahAwal !== promoAktifData.length){
-    tampilkanPromoBaru(); renderCart(); filterPromos();
+    tampilkanPromoBaru();  filterPromos();
   }
 
   const menu = document.querySelector(
