@@ -1009,7 +1009,7 @@ document.getElementById('rewardLookup').addEventListener('submit',async(event)=>
   document.getElementById('rewardProgress').textContent=balance+' stempel tersedia';
   document.getElementById('rewardNext').textContent=balance>=5?'Kamu bisa klaim '+Math.floor(balance/5)+' hadiah!':(5-balance)+' stempel lagi untuk hadiah pertama.';
   const claim=document.getElementById('rewardClaim');claim.hidden=balance<5;
-  claim.href='https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent('Halo Minty, aku mau klaim WityBestie Rewards. Mohon cek stempelku yaa.');
+  claim.href='https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent('Halo Minty! Aku mau klaim WityBestie Rewards. 🎁\n\nNama: '+member.name+'\nStempel tersedia: '+balance+'\n\nMohon diproses yaa ♡');
   document.getElementById('rewardCode').value='';
   output.hidden=false;status.textContent='';
  }catch(e){if(version===rewardRequest)status.textContent='Rewards belum tersedia atau koneksi bermasalah. Coba lagi atau hubungi Minty.';}

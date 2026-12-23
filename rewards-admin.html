@@ -2,7 +2,7 @@
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><title>WityBestie Rewards Admin</title>
 <style>
 :root{font-family:system-ui,sans-serif;--ink:#30253e;--muted:#786b83;--accent:#7752ab;--soft:#f1e7fb;--border:#e8dfef;background:#f9f6fc;color:var(--ink)}*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;min-height:100vh}main{max-width:720px;margin:auto;padding:16px}header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px}h1{font-size:22px;margin:0}h2{font-size:17px;margin:0 0 10px}h3{font-size:15px;margin:0 0 5px}p{margin:5px 0;font-size:13px}small,.muted{color:var(--muted)}.panel{background:white;border:1px solid var(--border);border-radius:16px;padding:14px;margin-bottom:12px}.login{max-width:440px;margin:25px auto}.form{display:grid;gap:8px}label{font-weight:650;font-size:12px}input,select{font:inherit;width:100%;border:1px solid var(--border);border-radius:9px;padding:10px;background:white;color:var(--ink);min-width:0}button,a.button{font:inherit;font-size:13px;font-weight:750;display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:9px;background:var(--accent);color:white;padding:10px 12px;text-decoration:none;cursor:pointer}button:disabled{opacity:.45;cursor:default}.secondary{background:var(--soft)!important;color:var(--accent)!important}.danger{background:#fbe4e8!important;color:#a53c54!important}.row{display:flex;align-items:center;justify-content:space-between;gap:7px;flex-wrap:wrap}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.stats>div{background:var(--soft);padding:12px;border-radius:11px}.stats strong{display:block;font-size:25px;color:var(--accent)}.member{border:1px solid var(--border);border-radius:11px;padding:10px;margin-top:7px}.member .phone{font-size:12px;color:var(--muted)}.stamp{color:var(--accent);font-weight:800}.memberActions{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}.memberActions button,.memberActions a{font-size:11px;padding:7px 9px}dialog{border:1px solid var(--border);border-radius:16px;width:min(calc(100% - 22px),440px);max-height:90vh;padding:15px;color:var(--ink)}dialog::backdrop{background:#24193388}#status,#dialogStatus{color:var(--muted);font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere}.warning{background:#fff0dc;border-radius:9px;padding:8px;color:#855d35}.titleBrand{color:var(--accent)}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.code{font-family:monospace;font-size:12px;word-break:break-all;padding:8px;background:var(--soft);border-radius:7px}.memberActions .button{background:#187b49}.actions{display:flex;gap:7px;flex-wrap:wrap}.actions>*{flex:1}
-</style></head><body><main>
+.redeemFeedback{border-radius:9px;padding:10px;font-size:13px;white-space:pre-line;line-height:1.5;background:var(--soft);color:var(--ink)}.redeemFeedback[data-kind="success"]{background:#e5f5eb;color:#216240}.redeemFeedback[data-kind="error"]{background:#fbe4e8;color:#a53c54}.redeemConfirm{border:1px solid var(--border);border-radius:10px;padding:10px;background:#f9f6fc}.redeemConfirm p{margin:0 0 8px}.confirmWA{background:#187b49!important;width:100%}</style></head><body><main>
 <header><div><h1 class="titleBrand">WityBestie Rewards</h1><small>Panel admin Minty</small></div><button id="logout" class="secondary" hidden>Keluar</button></header>
 <section id="login" class="panel login"><h2>Login admin</h2><form id="loginForm" class="form"><label for="email">Email admin</label><input id="email" type="email" autocomplete="username" required><label for="password">Kata sandi</label><input id="password" type="password" autocomplete="current-password" required><button id="loginBtn" type="submit">Masuk</button></form><p class="muted">Akun harus terdaftar sebagai admin Rewards di Supabase.</p></section>
 <p id="status" role="status"></p>
@@ -14,14 +14,14 @@
 <dialog id="memberDialog"><div class="row"><h2 id="dialogTitle">Kelola member</h2><button class="secondary" id="closeDialog" type="button">×</button></div><p id="dialogBalance" class="stamp"></p><p id="dialogStatus" role="status"></p>
 <section class="panel"><h3>Kode rahasia customer</h3><p class="muted">Kirim pribadi lewat WhatsApp, jangan diposting.</p><p id="memberCode" class="code"></p><div class="actions"><button id="copyCode" class="secondary" type="button">Salin kode</button><a id="sendCode" class="button" target="_blank" rel="noopener noreferrer">Kirim ke WA</a></div><a id="sendOnlyCode" class="button secondary" style="margin-top:8px;width:100%" target="_blank" rel="noopener noreferrer">Kirim kode saja ke WA</a><button id="rotateCode" class="danger" style="margin-top:8px" type="button">Ganti kode rahasia</button></section>
 <section class="panel"><h3>Tambah 1 stempel</h3><form id="earnForm" class="form"><label for="orderRef">Referensi transaksi unik</label><input id="orderRef" maxlength="100" required placeholder="Nomor invoice / order"><label for="amount">Total transaksi lunas (Rp)</label><input id="amount" type="number" inputmode="numeric" min="20000" step="1" required><button id="earnBtn" type="submit">Konfirmasi lunas &amp; tambah stempel</button></form><p class="muted">Minimal Rp20.000 dan hanya sekali per referensi.</p></section>
-<section class="panel"><h3>Tukar 5 stempel</h3><form id="redeemForm" class="form"><label for="reward">Hadiah</label><select id="reward"><option>VIU 1 bulan</option><option>Voucher Rp3.000</option></select><button id="redeemBtn" type="submit">Proses hadiah &amp; kurangi stempel</button></form><p class="muted">Voucher dipakai pada pembelian berikutnya minimal Rp25.000, tidak digabung dengan promo.</p><p class="warning">Pastikan hadiah sudah siap diberikan. Klik hanya sekali setelah konfirmasi customer.</p></section>
+<section class="panel"><h3>Tukar 5 stempel</h3><form id="redeemForm" class="form"><label for="reward">Hadiah</label><select id="reward"><option>VIU 1 bulan</option><option>Voucher Rp3.000</option></select><button id="redeemBtn" type="submit">Proses hadiah &amp; kurangi stempel</button><div id="redeemConfirm" class="redeemConfirm" hidden><p id="redeemConfirmText"></p><div class="actions"><button id="redeemCancel" class="secondary" type="button">Batal</button><button id="redeemYes" type="button">Ya, proses</button></div></div><div id="redeemFeedback" class="redeemFeedback" role="status" aria-live="polite" hidden></div><a id="redeemWA" class="button confirmWA" target="_blank" rel="noopener noreferrer" hidden>Kirim konfirmasi ke WA</a></form><p class="muted">Voucher dipakai pada pembelian berikutnya minimal Rp25.000, tidak digabung dengan promo.</p><p class="warning">Pastikan hadiah sudah siap diberikan. Klik hanya sekali setelah konfirmasi customer.</p></section>
 </dialog>
 </main>
 <script type="module">
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 const client=createClient('https://fbrvxonpoqvijrwhjmnt.supabase.co','sb_publishable_3xHe531NObIFctWC9L5ERg_hkarVUCy',{auth:{storage:sessionStorage,persistSession:true,autoRefreshToken:true}});
 const $=id=>document.getElementById(id);
-let members=[],selectedId=null,busy=false;
+let members=[],selectedId=null,busy=false,pendingRedeem=null,redeemNeedsRefresh=false;
 const notify=(msg,where='status')=>{$(where).textContent=msg||''};
 async function rpc(name,args={}){const {data,error}=await client.rpc(name,args);if(error)throw error;return data}
 function node(tag,text,cls){const n=document.createElement(tag);n.textContent=text;if(cls)n.className=cls;return n}
@@ -43,7 +43,7 @@ function render(){
 }
 async function reload(){
  const data=await rpc('wity_rewards_admin_list');if(!Array.isArray(data))throw Error('Data admin tidak valid');
- members=data;render();
+ members=data;redeemNeedsRefresh=false;render();
  if(selectedId&&$('memberDialog').open)refreshDialog();
 }
 async function checkSession(){
@@ -67,15 +67,15 @@ function selected(){return members.find(m=>m.id===selectedId)}
 function refreshDialog(){
  const m=selected();if(!m)return;
  $('dialogTitle').textContent=m.display_name;$('dialogBalance').textContent=m.stamps+' stempel tersedia';
- $('memberCode').textContent='WITY-'+m.code;$('redeemBtn').disabled=busy||m.stamps<5;
+ $('memberCode').textContent='WITY-'+m.code;$('redeemBtn').disabled=busy||m.stamps<5||redeemNeedsRefresh;
  const msg='Hii '+m.display_name+'! 💜 Selamat datang di WityBestie Rewards!\n\nKode member kamu:\nWITY-'+m.code+'\n\nCek stempel di sini:\nhttps://astutiwidia0528-bot.github.io/Witystore/?rewards=1\n\nSalin seluruh pesan ini, lalu klik Tempel di halaman Rewards. Jangan bagikan kode ke orang lain yaa ♡';
  $('sendCode').href='https://wa.me/'+m.whatsapp+'?text='+encodeURIComponent(msg);
  $('sendOnlyCode').href='https://wa.me/'+m.whatsapp+'?text='+encodeURIComponent('WITY-'+m.code);
 }
-function openMember(id){selectedId=id;$('earnForm').reset();notify('','dialogStatus');refreshDialog();if(!$('memberDialog').open)$('memberDialog').showModal()}
+function openMember(id){resetRedeem();selectedId=id;$('earnForm').reset();notify('','dialogStatus');refreshDialog();if(!$('memberDialog').open)$('memberDialog').showModal()}
 $('closeDialog').onclick=()=>{if(!busy)$('memberDialog').close()};
 $('memberDialog').addEventListener('cancel',e=>{if(busy)e.preventDefault()});
-$('memberDialog').addEventListener('close',()=>{selectedId=null;$('memberCode').textContent='';$('sendCode').removeAttribute('href')});
+$('memberDialog').addEventListener('close',()=>{selectedId=null;resetRedeem();$('memberCode').textContent='';$('sendCode').removeAttribute('href');$('sendOnlyCode').removeAttribute('href')});
 $('copyCode').onclick=async()=>{try{await navigator.clipboard.writeText($('memberCode').textContent);notify('Kode disalin.','dialogStatus')}catch{notify('Tekan lama kode untuk menyalinnya.','dialogStatus')}};
 async function mutate(name,args,success){
  if(busy)return;busy=true;$('earnBtn').disabled=true;$('redeemBtn').disabled=true;$('rotateCode').disabled=true;$('closeDialog').disabled=true;notify('Memproses...','dialogStatus');
@@ -85,6 +85,50 @@ async function mutate(name,args,success){
 }
 $('rotateCode').onclick=()=>{const m=selected();if(m&&confirm('Kode lama tidak akan berlaku. Buat kode baru?'))mutate('wity_rewards_admin_rotate',{p_member:m.id},'Kode baru dibuat. Kirim kode baru ke customer.')};
 $('earnForm').onsubmit=async e=>{e.preventDefault();const m=selected(),amount=Number($('amount').value),ref=$('orderRef').value.trim();if(!m||amount<20000||!Number.isSafeInteger(amount)||!ref)return;if(!confirm('Transaksi sudah lunas dan memenuhi syarat?'))return;await mutate('wity_rewards_admin_earn',{p_member:m.id,p_amount:amount,p_reference:ref},'Stempel ditambahkan.');};
-$('redeemForm').onsubmit=e=>{e.preventDefault();const m=selected(),reward=$('reward').value;if(!m||m.stamps<5)return;if(confirm('Proses '+reward+' dan kurangi 5 stempel?'))mutate('wity_rewards_admin_redeem',{p_member:m.id,p_reward:reward},'Reward dicatat dan 5 stempel dikurangi.')};
+function resetRedeem(){
+ pendingRedeem=null;$('redeemConfirm').hidden=true;$('redeemFeedback').hidden=true;
+ $('redeemWA').hidden=true;$('redeemWA').removeAttribute('href');
+}
+function showRedeemFeedback(message,kind){
+ const box=$('redeemFeedback');box.textContent=message;box.dataset.kind=kind;box.hidden=false;
+}
+$('redeemForm').onsubmit=e=>{
+ e.preventDefault();const m=selected(),reward=$('reward').value;
+ if(!m||m.stamps<5||busy||redeemNeedsRefresh)return;
+ resetRedeem();pendingRedeem={id:m.id,reward};
+ $('redeemConfirmText').textContent='Proses '+reward+' untuk '+m.display_name+' dan kurangi 5 stempel?';
+ $('redeemConfirm').hidden=false;
+};
+$('redeemCancel').onclick=()=>{pendingRedeem=null;$('redeemConfirm').hidden=true;};
+$('reward').onchange=()=>{$('redeemCancel').click();};
+$('redeemYes').onclick=async()=>{
+ const m=selected(),request=pendingRedeem;
+ if(busy||!m||!request||request.id!==m.id||m.stamps<5||redeemNeedsRefresh)return;
+ pendingRedeem=null;$('redeemConfirm').hidden=true;
+ busy=true;
+ for(const id of ['earnBtn','redeemBtn','redeemYes','rotateCode','closeDialog','reward'])$(id).disabled=true;
+ showRedeemFeedback('Memproses hadiah...','pending');
+ try{
+  const result=await rpc('wity_rewards_admin_redeem',{p_member:m.id,p_reward:request.reward});
+  // Successful RPC already committed the redemption; never retry it just to refresh the list.
+  let balance=Number.isSafeInteger(result?.stamps)&&result.stamps>=0?result.stamps:null;
+  if(balance!==null)m.stamps=balance;
+  let extra='';
+  try{await reload();balance=selected()?.stamps??balance;}
+  catch{redeemNeedsRefresh=true;extra='\nDaftar belum tersinkron. Tutup panel dan klik Muat ulang sebelum memproses lagi.';render();}
+  const message='✓ Hadiah berhasil dicatat!\nHadiah: '+request.reward+'\n5 stempel dikurangi.'+(balance!==null?'\nSisa stempel: '+balance:'')+extra;
+  showRedeemFeedback(message,'success');
+  $('redeemWA').href='https://wa.me/'+m.whatsapp+'?text='+encodeURIComponent('Hii '+m.display_name+'! 💜 Klaim WityBestie Rewards sudah diproses.\n\nHadiah: '+request.reward+'\n5 stempel telah dikurangi.'+(balance!==null?'\nSisa stempel: '+balance:'')+'\n\nTerima kasih sudah belanja di Witystore ♡');
+  $('redeemWA').hidden=false;
+ }catch(e){
+  redeemNeedsRefresh=true;
+  showRedeemFeedback('Belum bisa memastikan klaim: '+errorMsg(e)+'\nCek saldo terbaru sebelum mencoba lagi.','error');
+  try{await reload();showRedeemFeedback('Belum bisa memastikan klaim: '+errorMsg(e)+'\nSaldo terbaru: '+(selected()?.stamps??'-')+' stempel. Periksa sebelum mencoba lagi.','error');}catch{}
+ }finally{
+  busy=false;
+  for(const id of ['earnBtn','redeemYes','rotateCode','closeDialog','reward'])$(id).disabled=false;
+  refreshDialog();
+ }
+};
 await checkSession();
 </script></body></html>
