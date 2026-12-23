@@ -1,1665 +1,242 @@
-
 <!DOCTYPE html>
-<html lang="id">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Witystore</title>
-<style>@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap');
-
-.menuKategori {
-  display: grid !important;
-  grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
-  gap: 6px !important;
-  width: 100%;
-}
-
-.bubbleKategori {
-  display: flex !important;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
-  padding: 7px 2px !important;
-  border-radius: 12px !important;
-  font-family: 'Fredoka', sans-serif !important;
-  font-size: 10px !important;
-  font-weight: 600 !important;
-  min-width: 0;
-  white-space: normal !important;
-  overflow-wrap: anywhere;
-}
-
-.logoKategori {
-  width: 30px !important;
-  height: 30px !important;
-  object-fit: contain;
-  border-radius: 7px;
-}
-*{box-sizing:border-box}
-body{margin:0;background:#fff9df;font-family:Arial,sans-serif;color:#493510}
-header{background:#ffda45;padding:35px 15px;text-align:center;border-radius:0 0 35px 35px}
-h1{margin:0;font-size:36px}
-header p{font-size:12px;font-weight:bold}
-main{max-width:900px;margin:auto;padding:20px}
-input{width:100%;padding:15px;border:2px solid #ffd54f;border-radius:25px;font-size:16px}
-#produk{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:15px;margin-top:20px}
-.card{background:white;border:2px solid #ffe38a;border-radius:22px;padding:15px;box-shadow:0 4px 10px #0000000a}
-.card img{width:100%;height:130px;object-fit:contain;border-radius:15px}
-.card h3{font-size:16px}
-.card p{font-size:13px;line-height:1.5}
-.harga{font-size:20px;font-weight:bold;color:#a56b00}
-footer{text-align:center;padding:25px;font-size:12px}
-#produk{
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:10px;
-}
-.card{
-  padding:10px;
-  border-radius:15px;
-  display:flex;
-  flex-direction:column;
-}
-.card img{
-  width:65px;
-  height:65px;
-  object-fit:contain;
-  margin:0 auto;
-}
-.card h3{
-  font-size:12px;
-  margin:8px 0;
-}
-.card p{
-  font-size:10px;
-  line-height:1.3;
-  margin:5px 0;
-}
-.harga{
-  font-size:15px;
-}
-.card a{
-  font-size:10px !important;
-  padding:8px !important;
-  margin-top:auto !important;
-}</style> <style>
-body {
-  background: linear-gradient(135deg,#ffe4f3,#eee0ff);
-  color: #66358c;
-}
-header {
-  background: linear-gradient(135deg,#ffb6dc,#c9a0ff);
-  color: white;
-  border-radius: 0 0 35px 35px;
-}
-header::before {
-  content: "🎀 ✨ 🐱 ✨ 🎀";
-  display: block;
-  font-size: 35px;
-}
-h1 {
-  text-shadow: 2px 3px #a66ad8;
-}
-input {
-  border-color: #d8a5ff;
-  background: #fff5fc;
-}
-.card {
-  background: #fffaff;
-  border: 2px solid #d8a5ff;
-  border-radius: 22px;
-  box-shadow: 0 5px 10px #dcb6ef;
-}
-.card h3 {
-  color: #803ab0;
-}
-.harga {
-  color: #e044a0;
-}
-.card a {
-  background: linear-gradient(90deg,#ff79bd,#a878ed) !important;
-  border-radius: 25px !important;
-  color: white !important;
-}
-#produk h2 {
-  background: #e9ceff;
-  border-radius: 20px;
-  padding: 12px;
-  text-align: center;
-}
-footer {
-  color: #a66ad8;
-}
-header::before {
-  content: none !important;
-  display: none !important;
-} body {
-  background-color: #fff0fa;
-  background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cg opacity='.25' font-size='23'%3E%3Ctext x='15' y='35'%3E🎀%3C/text%3E%3Ctext x='100' y='80'%3E💗%3C/text%3E%3Ctext x='40' y='135'%3E✨%3C/text%3E%3C/g%3E%3C/svg%3E"),
-    linear-gradient(135deg,#ffe4f3,#eee0ff);
-  background-repeat: repeat;
-  background-attachment: fixed;}
-.menuKategori {
-  grid-column: 1 / -1;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 10px;
-}
-
-.bubbleKategori {
-  width: auto;
-  padding: 8px 12px;
-  background: #ffd4eb;
-  border: 1px solid white;
-  border-radius: 30px;
-  color: #803ab0;
-  font-size: 12px;
-  font-weight: bold;
-  cursor: pointer;
-  box-shadow: 0 2px 5px #dfb5ec;
-}
-
-.bubbleKategori:nth-child(even) {
-  background: #e8d5ff;
-}
-
-.bubbleKategori.aktif {
-  background: #a65cda;
-  color: white;
-}
-
-.chibiKategori {
-  width: 75px;
-  height: 75px;
-  object-fit: contain;
-  border-radius: 20px;
-}
-
-.bubbleKategori span:last-child {
-  margin-left: auto;
-  font-size: 24px;
-}
-
-.isiKategori {
-  grid-column: 1 / -1;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-}
-
-.isiKategori[hidden] {
-  display: none !important;
-}}
-
-#daftarTestimoni {
-  display: flex;
-  gap: 12px;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  padding: 5px 0 12px;
-}
-
-#daftarTestimoni > div {
-  flex: 0 0 170px;
-  box-sizing: border-box;
-  scroll-snap-align: start;
-  font-size: 12px;
-  padding: 12px !important;
-  margin-bottom: 0 !important;
-}
-
-#daftarTestimoni img {
-  width: 100% !important;
-  height: auto !important;
-  max-width: 100% !important;
-  object-fit: contain;
-  border-radius: 10px;
-  display: block;
-}
-
-#daftarTestimoni::-webkit-scrollbar {
-  height: 5px;
-}
-
-#daftarTestimoni::-webkit-scrollbar-thumb {
-  background: #d6a4ed;
-  border-radius: 20px;
-}
-#daftarTestimoni {
-  display: flex !important;
-  flex-direction: row !important;
-  flex-wrap: nowrap !important;
-  overflow-x: auto !important;
-  gap: 12px;
-  width: 100%;
-  align-items: stretch;
-}
-
-#daftarTestimoni > div {
-  flex: 0 0 170px !important;
-  width: 170px !important;
-  min-width: 170px !important;
-}.menuKategori .bubbleKategori {
-  width: 100% !important;
-  height: 70px !important;
-  min-height: 70px !important;
-  padding: 5px 2px !important;
-  margin: 0 !important;
-}
-
-.menuKategori .bubbleKategori span {
-  font-family: 'Fredoka', sans-serif !important;
-  font-size: 9px !important;
-  font-weight: 600 !important;
-  line-height: 1.2 !important;
-  text-align: center !important;
-  display: block !important;
-  width: 100% !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  word-break: normal !important;
-  overflow-wrap: normal !important;
-}
-
-.menuKategori .logoKategori {
-  width: 28px !important;
-  height: 28px !important;
-  flex-shrink: 0 !important;
-}#home {
-  font-family: 'Fredoka', sans-serif;
-  color: #8739aa;
-}
-
-#home h2 {
-  font-size: 20px;
-}
-
-#home p {
-  font-size: 13px;
-}
-
-.promoHome {
-  background: linear-gradient(135deg, #ffd5ec, #e6c9ff);
-  padding: 18px;
-  border-radius: 20px;
-  margin: 15px 0;
-}
-
-.promoHome h2 {
-  font-size: 24px !important;
-  margin: 10px 0;
-}
-
-.boxHome {
-  background: #fff8fd;
-  border-radius: 18px;
-  padding: 15px;
-  margin: 12px 0;
-  text-align: center;
-}
-
-.boxHome h3 {
-  margin: 0 0 10px;
-  font-size: 17px;
-}
-
-.boxHome p {
-  margin: 6px 0;
-}.menuBawah {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  background: #fff0fa;
-  border-top: 2px solid #e5baff;
-  border-radius: 20px 20px 0 0;
-  padding: 10px 4px;
-  padding-bottom: calc(10px + env(safe-area-inset-bottom));
-  box-shadow: 0 -4px 15px #d9b5e880;
-  z-index: 9999;
-}
-
-.menuBawah button,
-.menuBawah a {
-  background: transparent;
-  border: none;
-  color: #873bb0;
-  font-size: 23px;
-  text-align: center;
-  text-decoration: none;
-  cursor: pointer;
-}
-
-.menuBawah span {
-  display: block;
-  font-family: 'Fredoka', sans-serif;
-  font-size: 12px;
-  margin-top: 4px;
-}
-
-body {
-  padding-bottom: calc(90px + env(safe-area-inset-bottom));
-}#home h2 {
-  font-size: 21px !important;
-  margin: 15px 0 10px;
-}
-
-#home p {
-  font-size: 13px !important;
-  line-height: 1.5;
-}
-
-.promoHome {
-  background: linear-gradient(135deg,#f8c9ef,#d8a6fa);
-  border: 2px solid white;
-  border-radius: 22px;
-  padding: 16px;
-  box-shadow: 0 4px 10px #d8a6fa80;
-}
-
-.promoHome b {
-  display: inline-block;
-  background: #fff0a6;
-  padding: 6px 12px;
-  border-radius: 20px;
-  font-size: 13px;
-}
-
-.promoHome h2 {
-  font-size: 26px !important;
-  color: #8126ae;
-}
-
-.boxHome {
-  border: 2px solid #e4b5fa;
-  border-radius: 20px;
-  background: #fff5fc;
-  box-shadow: 0 3px 8px #d8a6fa50;
-}
-
-.boxHome h3 {
-  background: linear-gradient(90deg,#b96ce5,#9439c5);
-  color: white !important;
-  border-radius: 20px;
-  padding: 7px 15px;
-  display: inline-block;
-}#aplikasiPopuler {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 6px;
-  margin: 12px 0 20px;
-}
-
-.populerItem {
-  background: #fff5fc;
-  border: 2px solid #e4b5fa;
-  border-radius: 15px;
-  padding: 8px 2px;
-  text-align: center;
-  box-shadow: 0 3px 5px #d8a6fa60;
-  cursor: pointer;
-}
-
-.populerItem img {
-  width: 38px;
-  height: 38px;
-  object-fit: contain;
-  border-radius: 10px;
-  display: block;
-  margin: 0 auto 5px;
-}
-
-.populerItem span {
-  display: block;
-  font-size: 10px !important;
-  font-weight: 600;
-  color: #8126ae;
-}.promoHome {
-  padding: 14px !important;
-}
-
-.promoHome h2 {
-  font-size: 20px !important;
-  margin: 8px 0 !important;
-}
-
-.promoHome h3 {
-  font-size: 18px !important;
-  margin: 6px 0 !important;
-}
-
-.promoHome p {
-  font-size: 13px !important;
-  margin: 5px 0 !important;
-  line-height: 1.3 !important;
-}
-
-.promoHome b {
-  padding: 6px 12px !important;
-  font-size: 12px !important;
-}
-
-.promoHome div[style*="display:grid"] {
-  margin: 8px 0 !important;
-  gap: 6px !important;
-}
-
-.promoHome div[style*="background:#fff5fc"] {
-  padding: 8px 4px !important;
-}
-
-.promoHome strong {
-  font-size: 15px !important;
-}
-
-.promoHome button {
-  padding: 10px !important;
-  font-size: 14px !important;
-  margin: 5px 0 0 !important;
-}.promoHome div[style*="background:#fff5fc"] {
-  padding: 8px 4px !important;
-  min-height: 0 !important;
-  height: auto !important;
-}
-
-.promoHome div[style*="background:#fff5fc"] p {
-  margin: 4px 0 !important;
-  font-size: 12px !important;
-}
-
-.promoHome img[alt="Chibi Promo"] {
-  width: 36% !important;
-  height: auto !important;
-  right: -5px !important;
-  bottom: 0 !important;
-}.promoHome img[alt="Chibi Promo"] {
-  width: 45% !important;
-  max-width: none !important;
-  height: auto !important;
-  right: -5px !important;
-  bottom: 0 !important;
-}.boxHome {
-  padding: 10px !important;
-  margin: 10px 0 !important;
-}
-
-.boxHome h3 {
-  margin: 0 0 10px !important;
-  padding: 6px 15px !important;
-  font-size: 16px !important;
-}
-
-.boxHome p {
-  margin: 4px 0 !important;
-  font-size: 12px !important;
-}
-
-.boxHome div[style*="font-size:30px"] {
-  font-size: 24px !important;
-}
-
-.boxHome img,
-.boxHome div[style*="width:60px"] {
-  width: 40px !important;
-  height: 40px !important;
-}#home .boxHome {
-  padding: 8px !important;
-  margin: 8px 0 !important;
-  min-height: 0 !important;
-  height: auto !important;
-}
-
-#home .boxHome h3 {
-  margin: 0 0 6px !important;
-  padding: 5px 12px !important;
-}
-
-#home .boxHome > div {
-  margin: 0 !important;
-  padding: 0 !important;
-  gap: 6px !important;
-}
-
-#home .boxHome p {
-  margin: 2px 0 !important;
-  line-height: 1.2 !important;
-}#home .boxHome:has(img[alt="Mandiri"]) > div {
-  display: grid !important;
-  grid-template-columns: repeat(2, 1fr);
-  align-items: start !important;
-  gap: 10px !important;
-}
-
-#home .boxHome:has(img[alt="Mandiri"]) img,
-#home .boxHome:has(img[alt="Mandiri"]) div[style*="width:60px"] {
-  width: 45px !important;
-  height: 45px !important;
-  display: flex !important;
-  align-items: center;
-  justify-content: center;
-  margin: 0 auto 4px !important;
-}
-
-#home .boxHome small {
-  display: block;
-  font-size: 10px !important;
-  margin-top: 2px;
-  text-align: center;
-}
-  /* FINAL LOGO KATALOG SERAGAM */
-
-.menuKategori .bubbleKategori {
-  display: grid !important;
-  grid-template-rows: 45px 28px !important;
-  justify-items: center !important;
-  align-content: center !important;
-  align-items: center !important;
-  gap: 4px !important;
-  aspect-ratio: 1 / 1 !important;
-  padding: 4px !important;
-  font-size: 10px !important;
-  line-height: 1.2 !important;
-  text-align: center !important;
-}
-
-.menuKategori .bubbleKategori img {
-  width: 45px !important;
-  height: 45px !important;
-  min-width: 45px !important;
-  min-height: 45px !important;
-  object-fit: contain !important;
-  padding: 0 !important;
-  margin: 0 !important;
-  background: white !important;
-  border-radius: 9px !important;
-}
-
-.menuKategori .bubbleKategori span {
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  height: 28px !important;
-  margin: 0 !important;
-  text-align: center !important;
-}
-  /* LOGO FULL PERSEGI 1:1 */
-
-.menuKategori .bubbleKategori img {
-  width: 45px !important;
-  height: 45px !important;
-  aspect-ratio: 1 / 1 !important;
-  object-fit: cover !important;
-  object-position: center !important;
-  border-radius: 10px !important;
-  padding: 0 !important;
-  margin: 0 !important;
-  background: transparent !important;
-}
-  /* FIX POSISI LOGO KATALOG */
-
-.menuKategori .bubbleKategori {
-  display: flex !important;
-  flex-direction: column !important;
-  justify-content: space-between !important;
-  align-items: center !important;
-  aspect-ratio: 1 / 1 !important;
-  padding: 8px 4px !important;
-  box-sizing: border-box !important;
-  gap: 4px !important;
-}
-
-.menuKategori .bubbleKategori img {
-  display: block !important;
-  width: 40px !important;
-  height: 40px !important;
-  min-width: 40px !important;
-  min-height: 40px !important;
-  max-width: 40px !important;
-  max-height: 40px !important;
-  object-fit: contain !important;
-  object-position: center !important;
-  background: white !important;
-  border-radius: 8px !important;
-  padding: 2px !important;
-  margin: 0 auto !important;
-  flex-shrink: 0 !important;
-}
-
-.menuKategori .bubbleKategori span {
-  height: 25px !important;
-  font-size: 10px !important;
-  line-height: 1.2 !important;
-  text-align: center !important;
-}
-  /* BACKGROUND CHIBI TRANSPARAN */
-
-body {
-  background-image:
-    linear-gradient(
-      rgba(246,230,255,0.70),
-      rgba(246,230,255,0.70)
-    ),
-    url("D3ADE2BE-441D-4637-B7D7-E666BC4E7A5F.png") !important;
-
-  background-size: cover !important;
-  background-position: center bottom !important;
-  background-repeat: no-repeat !important;
-  background-attachment: fixed !important;
-}
-  
-/* WITYSTORE CHIBI LAVENDER FINAL */
-
-body {
-  background: linear-gradient(
-    135deg,#ffe3f3,#ead8ff,#ffe6f6
-  ) !important;
-  isolation: isolate;
-}
-
-/* CHIBI KECIL TRANSPARAN */
-
-body::before {
-  content: "" !important;
-  position: fixed !important;
-  inset: 0 !important;
-  background-image: url("chibi-witystore.png");
-  background-size: 95px 95px;
-  background-repeat: repeat;
-  background-position: center;
-  opacity: .13 !important;
-  pointer-events: none;
-  animation: none !important;
-  z-index: -1 !important;
-}
-
-/* GLITTER LOVE */
-
-body::after {
-  content: "✧" !important;
-  position: fixed;
-  top: 20%;
-  left: 8%;
-  bottom: auto !important;
-  color: white;
-  font-size: 22px;
-  pointer-events: none;
-  text-shadow:
-    90px 50px #ffffff,
-    220px 130px #d6a0ee,
-    40px 220px #ffffff,
-    270px 340px #e4a6db,
-    120px 420px #ffffff;
-  animation: chibiGlitter 4s infinite ease-in-out;
-}
-
-@keyframes chibiGlitter {
-  0%,100% {opacity:.2}
-  50% {opacity:.8}
-}
-
-/* BANNER CHIBI BARU */
-
-.wityBannerBaru {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  padding: 20px 10px;
-  background: linear-gradient(
-    135deg,#ffc9e7,#d7b1fa
-  );
-  border-radius: 0 0 25px 25px;
-}
-
-.wityBannerBaru img {
-  width: 32% !important;
-  max-width: 140px;
-  aspect-ratio: 1/1;
-  object-fit: contain;
-  border-radius: 20px;
-}
-
-.wityBannerText {
-  flex: 1;
-  text-align: center;
-  font-family: 'Fredoka',sans-serif;
-}
-
-.wityBannerText h1 {
-  font-size: clamp(22px,6vw,38px);
-  color: #8736b5;
-  text-shadow: 2px 2px white;
-  margin: 6px 0;
-}
-
-.wityBannerText p {
-  background: #a65cda;
-  color: white;
-  border-radius: 20px;
-  font-size: 10px;
-  padding: 6px;
-  margin: 5px 0;
-}
-
-.wityBannerText b {
-  display: inline-block;
-  background: #fff1fc;
-  color: #8736b5;
-  padding: 6px 10px;
-  border-radius: 15px;
-  font-size: 12px;
-}
-
-/* NAVIGASI TETAP FIXED */
-
-.menuBawah {
-  position: fixed !important;
-  bottom: 0 !important;
-  z-index: 9999 !important;
-  box-shadow: 0 -4px 20px #d7a4ee80;
-}
-
-@media(prefers-reduced-motion:reduce){
-  body::after{
-    animation:none !important;
-  }
-}
-
-</style>
-</head>
+<html lang="id" data-theme="light">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f9f7fd"><title>Witystore — Katalog Aplikasi Premium</title>
+<style>@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap');
+:root{color-scheme:light;--bg:#f7f6fa;--surface:#fff;--surface2:#f2edf8;--ink:#242039;--muted:#716b81;--accent:#7754b6;--accentStrong:#6542a4;--border:#e7e2ed;--soft:#efe7ff;--pink:#fce5ee;--green:#167649;--shadow:0 3px 9px #30204008}
+:root[data-theme=dark]{color-scheme:dark;--bg:#171521;--surface:#221f30;--surface2:#2e283c;--ink:#f2edf9;--muted:#b7aec8;--accent:#c6a8fa;--accentStrong:#d4bdfb;--border:#393247;--soft:#352746;--pink:#442d40;--green:#218454;--shadow:none}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:75px}body{margin:0;background:var(--bg);color:var(--ink);font:500 14px/1.5 "DM Sans",system-ui,sans-serif;min-height:100dvh;padding-bottom:20px}body.hasCart{padding-bottom:100px}[hidden]{display:none!important}button,input,a{font:inherit;touch-action:manipulation}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.45}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:3px}a{color:inherit;text-decoration:none}h1,h2,h3,p{margin:0}h1,h2,h3{font-family:Outfit,system-ui,sans-serif}h2{font-size:19px;font-weight:700;line-height:1.2}.shell{width:min(100%,850px);margin:0 auto;padding-inline:16px}
+.topbar{position:sticky;top:0;background:var(--surface);z-index:20;border-bottom:1px solid var(--border)}.topbarInner{min-height:63px;display:flex;align-items:center;justify-content:space-between;gap:8px}.wordmark{display:flex;align-items:center;gap:8px;font:800 19px/1 Outfit,system-ui,sans-serif;letter-spacing:.35px}.wordmark small{display:block;color:var(--muted);letter-spacing:1.25px;font:700 8px/1.3 "DM Sans",sans-serif;margin-top:5px}.accent{color:var(--accent)}.brandIcon{display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,#9b7de0,#6f52b1);color:white;border-radius:12px;width:35px;height:35px;font:800 25px/1 Outfit;position:relative}.brandIcon span{position:absolute;right:2px;top:1px;font-size:10px;color:#ffe6a7}.headerActions{display:flex;align-items:center;gap:7px}.iconBtn{position:relative;display:grid;place-content:center;width:35px;height:35px;border:1px solid var(--border);background:var(--surface2);color:var(--ink);border-radius:10px;font-size:18px;padding:0}#cartBadge{position:absolute;top:-5px;right:-5px;color:white;background:#8a55c3;border-radius:30px;min-width:18px;line-height:18px;text-align:center;font-size:10px;padding:0 3px}.menuBtn{gap:3px}.menuBtn i{height:1.5px;background:var(--ink);display:block;width:15px}
+.intro{display:flex;justify-content:space-between;align-items:center;background:linear-gradient(112deg,#e8ddfb 0%,#f6e9f5 65%,#fff1d5 100%);color:#302241;border-radius:19px;padding:18px 19px;margin:17px 0 13px;overflow:hidden;gap:15px;min-height:130px}.intro h1{font-size:clamp(25px,6.5vw,38px);letter-spacing:-.65px;font-weight:750;line-height:1.08;margin:5px 0 8px}.introLabel{font-size:9px;letter-spacing:1.2px;font-weight:800;color:#75549f}.intro p:last-child{font-size:12px;max-width:280px;color:#60566d}.introStamp{display:grid;place-content:center;position:relative;width:87px;height:87px;flex:none;border-radius:29px;background:#ffffffad;box-shadow:0 7px 25px #6e4d9333;transform:rotate(-9deg);border:2px solid #fff;color:#8a6dbd}.introStamp strong{font:800 53px/1 Outfit,system-ui,sans-serif}.introStamp span{position:absolute;font-size:21px;color:#b787c6;right:-8px;top:-7px}.introStamp span:last-child{left:-8px;bottom:-7px;right:auto;top:auto;color:#a28aba}
+.searchWrap{position:relative}.searchWrap span{position:absolute;left:14px;top:4px;font-size:26px;color:var(--muted)}#cari{border:1px solid var(--border);border-radius:12px;background:var(--surface);color:var(--ink);width:100%;padding:12px 13px 12px 40px;box-shadow:var(--shadow)}#cari::placeholder{color:var(--muted);font-size:13px}
+.filterBar{display:flex;gap:6px;overflow:auto;padding:12px 0 5px;scrollbar-width:none}.filterBar::-webkit-scrollbar{display:none}.filterBar button{padding:8px 13px;border:1px solid var(--border);background:var(--surface);color:var(--muted);white-space:nowrap;border-radius:9px;font-size:12px;font-weight:700}.filterBar button[aria-pressed=true]{background:var(--accentStrong);border-color:var(--accentStrong);color:var(--surface)}:root[data-theme=dark] .filterBar button[aria-pressed=true]{color:#241937}
+.sectionHeader{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:19px 0 12px}.sectionHeader span{font-size:11px;color:var(--muted)}.textBtn{border:0;background:none;color:var(--accentStrong);font-size:12px;font-weight:700;padding:4px}.catalogSection{margin:0 0 18px}.sectionTitle{font-size:14px;font-weight:700;margin:0 0 8px;color:var(--muted)}.appGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.appTile{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:3px;min-width:0;background:var(--surface);color:var(--ink);border:1px solid var(--border);box-shadow:var(--shadow);border-radius:13px;padding:11px 9px 9px;min-height:128px}.appTile:hover{border-color:var(--accent)}.logoTile{display:grid;place-content:center;width:42px;height:42px;flex:none;overflow:hidden;border-radius:10px;background:var(--surface2);font-size:17px;color:var(--accent);font-weight:800;margin-bottom:4px}.logoTile img{height:42px;width:42px;object-fit:contain;padding:3px;border-radius:10px}.appName{font-weight:800;font-size:12px;line-height:1.2;overflow-wrap:anywhere}.appMeta{color:var(--muted);font-size:10px}.appPrice{margin:auto 0 2px;font-size:11px;color:var(--accentStrong);font-weight:800;overflow-wrap:anywhere}.cardAction{display:block;text-align:center;background:var(--surface2);color:var(--accentStrong);border-radius:6px;padding:4px 2px;font-size:10px;width:100%;font-weight:700}
+#homePromoGrid{display:flex;gap:8px;overflow:auto;scrollbar-width:thin}.homeOffer{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;text-align:left;flex:0 0 128px;min-height:85px;gap:6px;padding:12px;border-radius:12px;background:var(--soft);color:var(--ink);border:1px solid var(--border)}.homeOffer:nth-child(even){background:var(--pink)}.homeOffer span{font-weight:700;font-size:12px}.homeOffer strong{font-family:Outfit,sans-serif;color:var(--accentStrong);font-size:17px}#daftarPromo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.kartuPromo{position:relative;background:var(--surface);border:1px solid var(--border);border-radius:14px;display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:13px;min-width:0}.kartuPromo img{width:44px;height:44px;object-fit:contain;border-radius:10px;background:var(--surface2)}.kartuPromo h3{font-size:15px;overflow-wrap:anywhere}.diskonPromo{position:absolute;right:8px;top:8px;font-size:10px;padding:3px 6px;background:var(--pink);color:var(--accentStrong);border-radius:6px}.durasiPromo,.hematPromo{font-size:11px;color:var(--muted)}.hargaNormalPromo{text-decoration:line-through;font-size:11px;color:var(--muted)}.hargaDiskonPromo{font-size:20px;font-weight:800;color:var(--accentStrong)}.orderPromo{margin-top:auto;width:100%;background:var(--soft);color:var(--accentStrong);border:0;border-radius:9px;padding:8px;font-weight:700;font-size:12px}.timerPromoUtama{display:flex;gap:7px;margin-top:5px}.timerPromoUtama div{flex:1;display:grid;place-items:center;padding:7px;background:var(--surface2);border-radius:7px}.timerPromoUtama strong{font-size:18px;color:var(--accentStrong)}.timerPromoUtama small{font-size:9px}#countdownUtama:not(:empty){background:var(--surface);padding:10px;border:1px solid var(--border);border-radius:12px;margin-bottom:10px;color:var(--muted);font-size:12px}
+.reviews{margin-top:25px}#daftarTestimoni{display:flex;overflow:auto;gap:10px;scroll-snap-type:x mandatory;scrollbar-width:thin;padding-bottom:7px}.reviewCard{background:var(--surface);border:1px solid var(--border);border-radius:13px;padding:14px;flex:0 0 min(76%,252px);scroll-snap-align:start;overflow-wrap:anywhere;font-size:12px}.reviewCard p{margin-top:7px}.reviewPhoto{height:105px;width:100%;object-fit:cover;border-radius:8px;cursor:zoom-in;margin-top:10px}.helpBox{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--surface);border:1px solid var(--border);border-radius:15px;padding:15px;margin:22px 0 12px}.helpBox h2{font-size:16px}.helpBox p{margin-top:4px;color:var(--muted);font-size:11px}.helpBox a{background:var(--soft);color:var(--accentStrong);border-radius:8px;padding:8px 11px;font-size:11px;font-weight:700;white-space:nowrap}footer{display:grid;gap:2px;text-align:center;padding:14px 0;color:var(--muted);font-size:10px}footer strong{font-size:14px;color:var(--accentStrong);letter-spacing:.8px}footer small{margin-top:5px}
+.cartStrip{position:fixed;bottom:calc(10px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(calc(100% - 24px),650px);background:var(--surface);border:1px solid var(--border);box-shadow:0 5px 30px #33234533;z-index:40;border-radius:15px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:10px}.cartStrip small{display:block;color:var(--muted);font-size:11px}.cartStrip strong{font-size:20px;line-height:1.2;font-weight:800}.cartStrip button,.primaryAction{background:var(--accentStrong);border:0;color:var(--surface);font-weight:800;border-radius:10px;padding:12px 15px}:root[data-theme=dark] .primaryAction,:root[data-theme=dark] .cartStrip button{color:#21152d}.cartStrip button span{font-size:18px;margin-left:4px}#cartToast{position:fixed;z-index:45;left:50%;bottom:calc(85px + env(safe-area-inset-bottom));transform:translate(-50%,10px);background:var(--ink);color:var(--surface);border-radius:9px;padding:10px 14px;opacity:0;pointer-events:none;transition:.2s;max-width:90%;text-align:center;font-size:12px}#cartToast.visible{opacity:1;transform:translate(-50%,0)}
+dialog{border:1px solid var(--border);border-radius:20px;background:var(--surface);color:var(--ink);padding:17px;width:min(calc(100% - 16px),480px);max-height:88dvh;box-shadow:0 20px 60px #180d3033;overflow:auto}dialog::backdrop{background:#16111d80;backdrop-filter:blur(2px)}.sheetHead{display:flex;gap:10px;align-items:center;position:sticky;top:-17px;background:var(--surface);z-index:2;margin:-17px -17px 13px;padding:17px;border-bottom:1px solid var(--border)}.sheetHead p{font-size:12px;color:var(--muted);margin:3px 0}.closeSheet{margin-left:auto;align-self:flex-start;flex:none;width:32px;height:32px;background:var(--surface2);border:1px solid var(--border);border-radius:9px;color:var(--ink);font-size:22px;line-height:1}#wityIsiProduk{display:grid;gap:8px}.packageOption{display:flex;gap:9px;align-items:center;border:1px solid var(--border);border-radius:11px;padding:11px 9px;cursor:pointer;min-width:0}.packageOption:has(input:checked){background:var(--soft);border-color:var(--accent)}.packageOption input{width:16px;height:16px;accent-color:var(--accent);flex:none;margin:0}.packageText{flex:1;min-width:0;overflow-wrap:anywhere}.packageText strong,.packageText small{display:block}.packageText strong{font-size:13px;font-weight:700}.packageText small{font-size:11px;color:var(--muted);white-space:pre-line}.packagePrice{font-size:12px;color:var(--accentStrong);flex:none}.quantityLine{display:flex;align-items:center;justify-content:space-between;margin:16px 0}.stepper{display:flex;align-items:center;border:1px solid var(--border);border-radius:8px;background:var(--surface2);overflow:hidden}.stepper button{border:0;background:none;color:var(--ink);width:33px;height:32px;font-size:18px}.stepper span,.stepper output{min-width:23px;text-align:center;font-weight:700}.primaryAction,.secondaryAction{width:100%;padding:13px;font-size:14px}.waAction{background:#16814e!important;color:white!important}.secondaryAction{border:1px solid var(--border);color:var(--ink);background:var(--surface2);border-radius:9px;margin-top:8px;font-weight:700}
+.cartLine{display:flex;align-items:flex-start;gap:8px;border-bottom:1px solid var(--border);padding:12px 0}.cartDetails{flex:1;min-width:0;overflow-wrap:anywhere}.cartDetails>strong,.cartDetails>small{display:block}.cartDetails>strong{font-size:13px;line-height:1.3}.cartDetails>small{font-size:11px;color:var(--muted);margin-top:3px}.cartDetails .unavailable{color:#c15e62}.cartControls{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:8px}.cartControls .stepper button{width:27px;height:28px}.removeItem{border:0;background:none;color:var(--accentStrong);font-size:11px;font-weight:700;padding:4px}.linePrice{font-size:13px;white-space:nowrap}.cartSummary{display:flex;align-items:center;justify-content:space-between;margin:13px 0 5px}.cartSummary strong{font-size:23px}.cartNote{font-size:11px;color:var(--muted);margin:5px 0 13px}.emptyState{padding:18px;text-align:center;background:var(--surface);border:1px solid var(--border);border-radius:12px;color:var(--muted);font-size:13px}.menuLinks{display:grid;gap:7px}.menuLinks button,.menuLinks a{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border:1px solid var(--border);border-radius:9px;background:var(--surface2);color:var(--ink);font-weight:700;text-align:left}.infoCard{background:var(--surface2);border-radius:9px;padding:12px;margin-top:10px;font-size:12px}.infoCard p{margin:5px 0}.infoCard small{color:var(--muted)}.infoCard h3,.infoCard summary{font-weight:700;font-size:14px}#photoDialog{padding:12px}#photoDialog .closeSheet{display:block;margin-bottom:9px}#photoFull{display:block;max-width:100%;max-height:75dvh;margin:auto;object-fit:contain}
+@media(min-width:600px){.shell{padding-inline:24px}.appGrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}.appTile{padding:13px;min-height:150px}.appName{font-size:14px}.appPrice{font-size:13px}.logoTile,.logoTile img{width:49px;height:49px}.intro{padding:22px 28px}.introStamp{margin-right:20px;width:105px;height:105px}#daftarPromo{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:360px){.shell{padding-inline:11px}.appTile{padding:9px 6px}.appGrid{gap:6px}.appName,.appPrice{font-size:11px}.intro{padding:15px}.introStamp{width:69px;height:69px}.headerActions{gap:4px}.iconBtn{width:31px;height:33px}.wordmark{font-size:17px}}@media(max-width:550px){#wityPopupProduk,#cartDialog{margin:auto auto 0;width:100%;max-width:100%;border-radius:20px 20px 0 0;padding-bottom:calc(17px + env(safe-area-inset-bottom))}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style></head>
 <body>
-<header style="padding:0;overflow:hidden;">
-  <img src="banner-witystore.png"
-  alt="WITYSTORE"
-  style="width:100%;display:block;">
-</header>
-<main><section id="home">
-  <h2>Hai, selamat datang! 🎀</h2>
-  <p>Aplikasi premium favoritmu dengan harga hemat.</p>
-
-<div class="promoHome" style="text-align:center;margin:18px 0;padding:22px 16px;">
-  <h2>🛍️ Jelajahi Katalog</h2>
-  <p>Temukan aplikasi premium favoritmu dengan harga hemat!</p>
-  <button onclick="bukaHalaman('halamanKatalog')" style="width:100%;background:linear-gradient(90deg,#ed8cbe,#aa79df);color:white;border:none;border-radius:30px;padding:15px;font-family:inherit;font-size:16px;font-weight:bold;cursor:pointer;">
-    💗 Lihat Semua Aplikasi
-  </button>
-</div>
-  <h2>Aplikasi Populer</h2>
-<div id="aplikasiPopuler">
-  <div class="populerItem" onclick="bukaHalaman('halamanKatalog')">
-    <img src="https://www.google.com/s2/favicons?domain=netflix.com&sz=128" alt="Netflix">
-    <span>Netflix</span>
-  </div>
-
-  <div class="populerItem" onclick="bukaHalaman('halamanKatalog')">
-    <img src="https://www.google.com/s2/favicons?domain=youtube.com&sz=128" alt="YouTube">
-    <span>YouTube</span>
-  </div>
-
-  <div class="populerItem" onclick="bukaHalaman('halamanKatalog')">
-    <img src="https://www.google.com/s2/favicons?domain=canva.com&sz=128" alt="Canva">
-    <span>Canva</span>
-  </div>
-
-  <div class="populerItem" onclick="bukaHalaman('halamanKatalog')">
-    <img src="https://www.google.com/s2/favicons?domain=capcut.com&sz=128" alt="CapCut">
-    <span>CapCut</span>
-  </div>
-
-  <div class="populerItem" onclick="bukaHalaman('halamanKatalog')">
-    <img src="https://www.google.com/s2/favicons?domain=viu.com&sz=128" alt="Viu">
-    <span>Viu</span>
-  </div>
-</div>
-
- <div class="boxHome">
-  <h3>Kenapa Witystore?</h3>
-
-  <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:15px;font-size:12px;">
-
-    <div>
-      <div style="font-size:30px;">🛡️</div>
-      <p>Full Garansi</p>
-    </div>
-
-    <div>
-      <div style="font-size:30px;">💳</div>
-      <p>Harga Hemat</p>
-    </div>
-
-    <div>
-      <div style="font-size:30px;">⚡</div>
-      <p>Proses Cepat</p>
-    </div>
-
-  </div>
-</div>
-  <div class="boxHome">
-  <h3>Cara Order</h3>
-
-  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:15px;">
-
-    <div>
-      <div style="font-size:30px;">📱</div>
-      <p>Pilih Aplikasi</p>
-    </div>
-
-    <div>
-      <div style="font-size:30px;">🛍️</div>
-      <p>Pilih Paket</p>
-    </div>
-
-    <div>
-      <div style="font-size:30px;">💬</div>
-      <p>Order WA</p>
-    </div>
-
-  </div>
-</div>
-
-  
- <div class="boxHome">
-  <h3>Metode Pembayaran</h3>
-
-  <div style="display:flex;justify-content:center;gap:30px;margin:15px 0;">
-
-    <div style="text-align:center;">
-      <div style="width:60px;height:60px;background:white;border-radius:12px;padding:5px;display:flex;align-items:center;justify-content:center;">
-        <b style="font-size:20px;color:black;">QRIS</b>
-      </div>
-      <p>QRIS</p>
-<small>A/N WITYSTORE</small>
-    </div>
-
-    <div style="text-align:center;">
-      <img src="https://www.google.com/s2/favicons?domain=bankmandiri.co.id&sz=128"
-      alt="Mandiri"
-      style="width:60px;height:60px;object-fit:contain;background:white;border-radius:12px;padding:5px;">
-      <p>Mandiri</p>
-<small>A/N WIDIASTUTI</small>
-    </div>
-
-  </div>
-</div>
-
-<div class="boxHome" style="text-align:center;padding:18px;">
-
-  <h3>🎀 Kenalan dengan Owner</h3>
-
- <img src="IMG_3480.jpeg" alt="Owner Witystore"
-style="display:block !important;
-width:85px !important;
-height:85px !important;
-max-width:none !important;
-object-fit:cover;
-border-radius:50%;
-border:4px solid white;
-margin:12px auto 5px;
-box-shadow:0 3px 10px #d8a6fa;">
- 
-
-  <div style="font-size:20px;font-weight:bold;color:#873bb0;">
-    WIDIASTUTI
-  </div>
-
-  <p style="margin:4px 0;">Owner Witystore 💗</p>
-
-  <p style="margin:12px 0;">
-    Butuh bantuan atau mau tanya seputar aplikasi premium? Yuk, chat aku!
-  </p>
-
-  <a href="https://wa.me/62895329351557"
-  target="_blank" rel="noopener noreferrer"
-  style="display:inline-block;background:linear-gradient(90deg,#ed85bb,#ac79df);color:white;padding:10px 22px;border-radius:25px;text-decoration:none;font-size:13px;font-weight:bold;">
-    💬 Hubungi WhatsApp
-  </a>
-
-</div>
-
-  
-</section><section id="halamanKatalog" hidden>
-<div style="text-align:center;font-family:'Fredoka',sans-serif;margin:12px 0;">
-  <h2 style="color:#873bb0;font-size:23px;margin:0;">
-    🛍️ Katalog Aplikasi Premium
-  </h2>
-  <p style="font-size:12px;color:#984da8;margin:6px 0;">
-    Pilih aplikasi favoritmu dengan harga hemat 🎀
-  </p>
-</div>
-<input id="cari" placeholder="Cari aplikasi premium...">
-<div id="produk">Memuat produk...</div>
-<style>
-#halamanKatalog .menuKategori {
-  display: grid !important;
-  grid-template-columns: repeat(4, 1fr) !important;
-  gap: 8px !important;
-  margin: 12px 0 !important;
-  grid-column: 1 / -1;
-}
-
-#halamanKatalog .bubbleKategori {
-  width: 100% !important;
-  min-width: 0 !important;
-  height: 80px !important;
-  padding: 6px !important;
-  border-radius: 16px !important;
-  border: 2px solid #ffffff !important;
-  box-shadow: 0 3px 6px #d9b2e780;
-  font-family: 'Fredoka', sans-serif;
-  font-size: 10px !important;
-}
-
-#halamanKatalog .logoKategori {
-  width: 38px !important;
-  height: 38px !important;
-  object-fit: contain !important;
-  border-radius: 10px;
-  margin-bottom: 4px !important;
-}
-
-#halamanKatalog .bubbleKategori span {
-  font-size: 10px !important;
-  line-height: 1.2 !important;
-}#halamanKatalog .card {
-  background: linear-gradient(160deg,#ffffff,#fff0fa) !important;
-  border: 2px solid #e5b5fa !important;
-  border-radius: 20px !important;
-  padding: 10px !important;
-  box-shadow: 0 4px 10px #d9b2e780;
-  font-family: 'Fredoka', sans-serif;
-}
-
-#halamanKatalog .card img {
-  width: 65px !important;
-  height: 65px !important;
-  object-fit: contain !important;
-  margin: 0 auto 5px !important;
-  border-radius: 12px;
-}
-
-#halamanKatalog .card h3 {
-  font-size: 14px !important;
-  margin: 5px 0 !important;
-  color: #873bb0;
-}
-
-#halamanKatalog .card p {
-  font-size: 11px !important;
-  margin: 4px 0 !important;
-}
-
-#halamanKatalog .card a {
-  background: linear-gradient(90deg,#ed79bc,#a65bdf) !important;
-  border-radius: 12px !important;
-  padding: 9px 4px !important;
-  font-size: 11px !important;
-}
-</style></section>
-<section id="testimoni" hidden style="margin-top:30px;">
-<div style="text-align:center;font-family:'Fredoka',sans-serif;">
-  <h2 style="color:#873bb0;font-size:23px;margin:8px 0;">
-    💗 Testimoni Pelanggan
-  </h2>
-  <p style="background:#f5d9f8;border-radius:20px;padding:7px;font-size:12px;color:#873bb0;margin:6px 0 15px;">
-    Terima kasih sudah percaya Witystore 🎀
-  </p>
-</div>
-  <div id="daftarTestimoni">
-    Memuat testimoni...
-  </div><style>
-#daftarTestimoni {
-  display: block !important;
-  column-count: 2;
-  column-gap: 10px;
-  overflow: visible !important;
-}
-
-#daftarTestimoni > div {
-  display: inline-block !important;
-  width: 100% !important;
-  min-width: 0 !important;
-  box-sizing: border-box;
-  break-inside: avoid;
-  height: auto !important;
-  margin: 0 0 10px !important;
-  padding: 10px !important;
-  background: #fff5fc !important;
-  border: 1px solid #dfb3f5 !important;
-  border-radius: 16px !important;
-  box-shadow: 0 3px 8px #d9b2e780;
-  font-family: 'Fredoka', sans-serif;
-  font-size: 12px;
-}
-
-#daftarTestimoni img {
-  width: 100% !important;
-  height: 100px !important;
-  object-fit: cover !important;
-  border-radius: 10px !important;
-}
-
-#daftarTestimoni p {
-  margin: 5px 0 !important;
-  font-size: 12px !important;
-}
-    /* SERAGAMKAN KOTAK KATALOG */
-
-.menuKategori {
-  display: grid !important;
-  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
-  gap: 7px !important;
-}
-
-.bubbleKategori {
-  width: 100% !important;
-  aspect-ratio: 1 / 1;
-  min-width: 0;
-  height: auto !important;
-  display: flex !important;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 6px !important;
-  gap: 6px !important;
-}
-
-.bubbleKategori img {
-  width: 42px !important;
-  height: 42px !important;
-  min-width: 42px !important;
-  min-height: 42px !important;
-  object-fit: contain !important;
-  background: #ffffff;
-  border-radius: 9px !important;
-  padding: 4px;
-  box-sizing: border-box;
-  flex-shrink: 0;
-}
-</style>
-</section>
-
-<section id="halamanPromo" hidden>
-  <h2 style="text-align:center;">
-    🎀 DESEMBER SALE 🎀
-  </h2>
-
-  <p style="text-align:center;">
-    Promo spesial akhir tahun! 💗
-  </p>
-
-  <div id="countdownUtama"></div>
-
-  <div id="daftarPromo"></div>
-</section>
-
+<header class="topbar"><div class="shell topbarInner"><a class="wordmark" href="#" onclick="bukaHalaman('halamanKatalog');return false" aria-label="Witystore, beranda"><span class="brandIcon">w<span>✦</span></span><span>WITY<span class="accent">STORE</span><small>PREMIUM APP STORE</small></span></a><div class="headerActions"><button class="iconBtn" id="themeToggle" aria-label="Mode gelap">☾</button><button class="iconBtn" id="cartNav" aria-label="Keranjang">🛒<b id="cartBadge" hidden>0</b></button><button class="iconBtn menuBtn" id="menuToggle" aria-label="Buka menu"><i></i><i></i><i></i></button></div></div></header>
+<main class="shell">
+<section class="intro"><div><p class="introLabel">LANGGANAN DIGITAL</p><h1>Aplikasi premium,<br>harga lebih hemat.</h1><p>Pilih paket, masukkan ke keranjang, lalu order lewat WhatsApp.</p></div><div class="introStamp"><span>✦</span><strong>W</strong><span>♡</span></div></section>
+<div class="searchWrap"><span aria-hidden="true">⌕</span><input id="cari" type="search" placeholder="Cari aplikasi atau paket..." aria-label="Cari aplikasi"></div>
+<div class="filterBar" role="group" aria-label="Kategori aplikasi"><button data-filter="all" aria-pressed="true">Semua</button><button data-filter="promo" aria-pressed="false">Promo</button><button data-filter="stream" aria-pressed="false">Streaming</button><button data-filter="creative" aria-pressed="false">Kreatif</button><button data-filter="other" aria-pressed="false">Lainnya</button></div>
+<section id="homePromo" hidden><div class="sectionHeader"><h2>Penawaran spesial</h2><button class="textBtn" onclick="setFilter('promo')">Lihat semua ›</button></div><div id="homePromoGrid"></div></section>
+<section id="halamanKatalog"><div class="sectionHeader"><h2>Katalog aplikasi</h2><span id="catalogCount"></span></div><div id="produk" aria-live="polite">Memuat aplikasi...</div></section>
+<section id="halamanPromo" hidden><div class="sectionHeader"><h2>Promo Witystore</h2></div><div id="countdownUtama"></div><div id="daftarPromo" aria-live="polite"></div></section>
+<section id="testimoni" class="reviews"><div class="sectionHeader"><h2>Ulasan pelanggan</h2></div><div id="daftarTestimoni">Memuat testimoni...</div></section>
+<section class="helpBox"><div><h2>Butuh bantuan?</h2><p>Chat admin Minty untuk informasi paket dan garansi.</p></div><a href="https://wa.me/62895329351557" target="_blank" rel="noopener">Chat admin ↗</a></section>
+<footer><strong>WITYSTORE</strong><span>AMAN • CEPAT • TERPERCAYA</span><small>© Witystore. Pembayaran dikonfirmasi melalui WhatsApp.</small></footer>
 </main>
-<nav class="menuBawah">
-  <button onclick="bukaHalaman('home')">
-    🏠<span>Home</span>
-  </button>
-  <button onclick="bukaHalaman('halamanKatalog')">
-    🛍️<span>Katalog</span>
-  </button>
-  <button onclick="bukaHalaman('testimoni')">
-    💗<span>Testimoni</span>
-  </button>
- <button onclick="bukaHalaman('halamanPromo')">
-  🎁<span>Promo</span>
-</button>
-</nav>
-<footer>© Witystore | Aplikasi Premium</footer>
+<aside class="cartStrip" id="cartStrip" hidden><div><small id="cartCount">0 item</small><strong id="cartTotal">Rp0</strong></div><button id="cartOpen" type="button">Lihat keranjang <span>›</span></button></aside><div id="cartToast" role="status" aria-live="polite"></div>
+<dialog id="wityPopupProduk" aria-labelledby="wityJudulProduk"><div class="sheetHead"><div id="packageIcon"></div><div><h2 id="wityJudulProduk"></h2><p>Pilih paket dan durasi</p></div><button class="closeSheet" aria-label="Tutup pilihan paket" onclick="this.closest('dialog').close()">×</button></div><div id="wityIsiProduk"></div><div class="quantityLine"><strong>Jumlah</strong><div class="stepper"><button id="qtyMinus" aria-label="Kurangi jumlah">−</button><output id="qtyValue">1</output><button id="qtyPlus" aria-label="Tambah jumlah">+</button></div></div><button id="addCart" class="primaryAction" disabled>Tambah ke keranjang</button></dialog>
+<dialog id="cartDialog" aria-labelledby="cartTitle"><div class="sheetHead"><div><h2 id="cartTitle">Keranjang belanja</h2><p>Periksa rincian pesanan.</p></div><button class="closeSheet" aria-label="Tutup keranjang" onclick="this.closest('dialog').close()">×</button></div><div id="cartItems"></div><div class="cartSummary"><span>Total estimasi</span><strong id="cartDialogTotal">Rp0</strong></div><p class="cartNote" id="cartNote">Pembayaran dan ketersediaan dikonfirmasi admin.</p><button id="checkoutWA" class="primaryAction waAction" disabled>Checkout via WhatsApp ↗</button><button class="secondaryAction" onclick="this.closest('dialog').close()">Lanjut belanja</button></dialog>
+<dialog id="infoDialog" aria-labelledby="menuTitle"><div class="sheetHead"><div><h2 id="menuTitle">Witystore</h2><p>Menu dan bantuan</p></div><button class="closeSheet" aria-label="Tutup menu" onclick="this.closest('dialog').close()">×</button></div><div class="menuLinks"><button onclick="this.closest('dialog').close();bukaHalaman('halamanKatalog')">Katalog aplikasi <span>›</span></button><button onclick="this.closest('dialog').close();bukaHalaman('halamanPromo')">Promo <span>›</span></button><button onclick="this.closest('dialog').close();bukaHalaman('testimoni')">Testimoni <span>›</span></button><a href="https://wa.me/62895329351557" target="_blank" rel="noopener">WhatsApp admin <span>↗</span></a></div><div class="infoCard"><h3>Metode pembayaran</h3><p>QRIS a.n. WITYSTORE<br>Mandiri a.n. WIDIASTUTI</p><small>Konfirmasi terlebih dahulu dengan admin.</small></div><div class="infoCard"><h3>Owner</h3><p>WIDIASTUTI</p></div><details class="infoCard"><summary>Cara order</summary><p>Pilih aplikasi dan paket, masukkan ke keranjang, kemudian checkout untuk membuka WhatsApp admin. Pesanan diproses setelah dikonfirmasi.</p></details></dialog>
+<dialog id="photoDialog"><button class="closeSheet" aria-label="Tutup foto" onclick="this.closest('dialog').close()">×</button><img id="photoFull" alt="Bukti testimoni pelanggan"></dialog>
 <script>
 const url = "https://fbrvxonpoqvijrwhjmnt.supabase.co";
 const key = "sb_publishable_3xHe531NObIFctWC9L5ERg_hkarVUCy";
 let data = [];
 const katalog = document.getElementById("produk");
 function bukaHalaman(id) {
-  ["home", "halamanKatalog", "testimoni", "halamanPromo"].forEach(nama => {
-    document.getElementById(nama).hidden = nama !== id;
-  });
-
-  if (id === "halamanPromo") {
-    muatPromo();
-  }
-
-  window.scrollTo(0, 0);
+ if(id==='testimoni'){document.getElementById('testimoni').scrollIntoView({behavior:'smooth'});return;}
+ if(id==='home'){document.getElementById('infoDialog').showModal();return;}
+ setFilter(id==='halamanPromo'?'promo':'all');
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+const WA_NUMBER = '62895329351557';
+const rupiah = n => 'Rp' + Number(n).toLocaleString('id-ID');
+const el = (tag, cls, text) => {const node=document.createElement(tag); if(cls) node.className=cls;if(text!=null)node.textContent=text;return node;};
+let productReady=false,promoReady=false,chosen=null,qty=1;
+let cart=[];
+try{ const stored=JSON.parse(localStorage.getItem('wityCartV1')||'[]'); if(Array.isArray(stored))cart=stored.filter(x=>x && typeof x.key==='string' && typeof x.name==='string' && Number.isFinite(x.price)&&x.price>0&&Number.isInteger(x.qty)&&x.qty>0&&x.qty<=99); }catch{}
+const normalItem = p => ({
+ key:'produk:'+String(p.id ?? [p.kategori,p.nama_produk||p.name].join('|')),
+ name:String(p.nama_produk||p.name||'Paket'),
+ desc:String(p.deskripsi||''), price:Number(p.harga), logo:p.gambar_produk||'', category:String(p.kategori||'Lainnya'), type:'produk'
+});
+const promoItem = p => ({
+ key:'promo:'+String(p.id ?? p.judul),name:String(p.judul||'Promo'),desc:String(p.deskripsi||''),price:Number(p.harga_promo),logo:p.gambar_promo||logoAplikasiPromo(p.judul),category:'Promo',type:'promo',expiry:p.tanggal_berakhir||null
+});
+const valid = p => Number.isFinite(p.price)&&p.price>0;
+function logoNode(name,src){
+ const wrap=el('span','logoTile');
+ if(src){const img=el('img');img.src=src;img.alt='';img.loading='lazy';img.onerror=()=>{img.remove();wrap.textContent=name.slice(0,2).toUpperCase();};wrap.append(img);}
+ else wrap.textContent=name.slice(0,2).toUpperCase();
+ return wrap;
+}
+let activeFilter='all';
+function categoryType(name,items) {
+ const text=(name+' '+items.map(p=>p.name).join(' ')).toLowerCase();
+ if(/canva|capcut|vsco|adobe|lightroom|office|chatgpt|grammarly|picsart|alight|inshot|notion|wps|quillbot|wink|meitu|design|editor|editing/.test(text))return 'creative';
+ if(/netflix|youtube|viu|wetv|we tv|prime|disney|drama|stream|vidio|iqiyi|reel|short|spotify|apple music|bilibili|hbo|vision|loklok|bstation|film|musik|music|bstation|iflix|mango|viki|deezer|joox|tiktok/.test(text))return 'stream';
+ return 'other';
+}
+function setFilter(filter){
+ activeFilter=filter;
+ document.querySelectorAll('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===filter)));
+ document.getElementById('halamanPromo').hidden=filter!=='promo';
+ document.getElementById('halamanKatalog').hidden=filter==='promo';
+ document.getElementById('homePromo').hidden=filter==='promo'||!promoReady||!promoAktifData.length;
+ if(filter==='promo'){muatPromo();filterPromos();}
+ else if(activeFilter==='promo')filterPromos();else if(productReady)tampilkan();
+}
+function filterPromos(){
+ const q=document.getElementById('cari').value.trim().toLowerCase();
+ document.querySelectorAll('#daftarPromo .kartuPromo').forEach(x=>x.hidden=!!q&&!x.textContent.toLowerCase().includes(q));
 }
 function tampilkan(){
-  const cari = document.getElementById("cari").value.toLowerCase();
-  katalog.replaceChildren();
-  const hasil = data.filter(p =>
-    String(p.nama_produk || p.name || "").toLowerCase().includes(cari)
-  );
-  const kategori = {};
-hasil.forEach(p => {
-  const k = p.kategori || "Lainnya";
-  if (!kategori[k]) kategori[k] = [];
-  kategori[k].push(p);
-});
-const menuKategori = document.createElement("div");
-menuKategori.className = "menuKategori";
-katalog.append(menuKategori);
-const petunjuk = document.createElement("p");
-petunjuk.textContent = "🎀 Silakan pilih kategori aplikasi 🎀";
-petunjuk.style.cssText = "grid-column:1/-1;text-align:center;color:#984da8;font-size:13px;";
-petunjuk.hidden = !!cari;
-katalog.append(petunjuk);
-Object.keys(kategori).sort((a,b) =>
-  b.localeCompare(a)
-).forEach(k => {
- const judul = document.createElement("button");
-judul.className = "bubbleKategori";
-
-const logo = document.createElement("img");
-logo.src = kategori[k][0].gambar_produk || "";
-logo.alt = k;
-logo.className = "logoKategori";
-
-const label = document.createElement("span");
-label.textContent = k;
-
-judul.append(logo, label);
-judul.type = "button";
-
-const isiKategori = document.createElement("div");
-isiKategori.className = "isiKategori";
-isiKategori.hidden = !cari;
-
-judul.classList.toggle("aktif", !isiKategori.hidden);
-
-judul.onclick = () => {
-  bukaPopupProduk(k, isiKategori);
-};
-
-menuKategori.append(judul);
-katalog.append(isiKategori);
-
-  kategori[k].sort((a, b) => Number(a.harga) - Number(b.harga)).forEach(p => {
- 
-    const card = document.createElement("article");
-    card.className = "card";
-    const img = document.createElement("img");
-    img.src = p.gambar_produk || "";
-    img.alt = p.nama_produk || p.name;
-    const nama = document.createElement("h3");
-    const teksNama = (p.nama_produk || p.name || "").trim();
-const bagian = teksNama.match(/^(.*?)\s*(\([^)]+\))$/);
-nama.textContent = bagian ? bagian[1] : teksNama;
-if (bagian) {
-  nama.append(document.createElement("br"), bagian[2]);
+ const q=document.getElementById('cari').value.toLowerCase().trim();
+ const groups=new Map();
+ data.map(normalItem).filter(valid).forEach(p=>{
+  if(!groups.has(p.category))groups.set(p.category,[]);
+  groups.get(p.category).push(p);
+ });
+ katalog.replaceChildren();
+ let visible=0;
+ const sections=[['stream','Streaming & hiburan'],['creative','Produktivitas & kreatif'],['other','Aplikasi lainnya']];
+ for(const [type,title] of sections){
+  if(activeFilter!=='all'&&activeFilter!==type)continue;
+  const entries=[...groups.entries()].filter(([name,items])=>categoryType(name,items)===type).map(([name,items])=>[name,items.filter(p=>[p.category,p.name,p.desc].some(t=>t.toLowerCase().includes(q)))]).filter(([name,items])=>items.length).sort((a,b)=>a[0].localeCompare(b[0],'id'));
+  if(!entries.length)continue;
+  const section=el('section','catalogSection');section.append(el('h2','sectionTitle',title));const grid=el('div','appGrid');
+  for(const [name,items] of entries){
+   items.sort((a,b)=>a.price-b.price);
+   const card=el('button','appTile');card.type='button';
+   card.append(logoNode(name,items.find(i=>i.logo)?.logo || logoAplikasiPromo(name)),el('strong','appName',name),el('span','appMeta',items.length+' pilihan'),el('span','appPrice','Mulai '+rupiah(items[0].price)));
+   const cta=el('span','cardAction','Pilih paket ›');card.append(cta);
+   card.onclick=()=>bukaPaket(name,items,items.find(i=>i.logo)?.logo||logoAplikasiPromo(name));
+   grid.append(card);visible++;
+  }
+  section.append(grid);katalog.append(section);
+ }
+ document.getElementById('catalogCount').textContent=visible+' kategori';
+ if(!visible)katalog.append(el('p','emptyState',q?'Aplikasi tidak ditemukan.':'Produk belum tersedia pada kategori ini.'));
 }
-    const harga = document.createElement("div");
-    harga.className = "harga";
-    harga.textContent = "Rp" + Number(p.harga).toLocaleString("id-ID");
-    const deskripsi = document.createElement("p");
-    deskripsi.textContent = p.deskripsi || "";
-    const wa = document.createElement("a");
-wa.textContent = "💬 Order via WhatsApp";
-wa.href = "https://wa.me/62895329351557?text=" + encodeURIComponent("Halo kak, aku mau order aplikasi ini.\n\n📲 " + teksNama + "\n💰 " + harga.textContent + "\n\nMasih ada stoknya, kak?");
-wa.target = "_blank";
-wa.rel = "noopener noreferrer";
-wa.style.cssText = "display:block;background:#25D366;color:white;padding:12px;border-radius:12px;text-align:center;text-decoration:none;font-weight:bold;margin-top:12px;";
-const durasi = document.createElement("div");
-const paket = teksNama.match(/\(?(\d+\s*(?:hari|minggu|bulan|tahun))\)?\s*$/i);
-
-nama.textContent = paket
-  ? teksNama.slice(0, paket.index).trim()
-  : teksNama;
-
-durasi.textContent = paket ? paket[1] : "";
-durasi.style.cssText = "background:#eddbfa;border-radius:20px;padding:6px;color:#873bb0;font-size:12px;text-align:center;margin:5px 0;";
-
-card.style.textAlign = "center";
-wa.textContent = "🛍️ Order";
-
-card.append(img,nama);
-if (paket) card.append(durasi);
-card.append(harga,deskripsi,wa);
-    isiKategori.append(card);
-  });
-});if(!hasil.length) katalog.textContent = "Produk belum tersedia.";
-}
-
 async function muat(){
-  try{
-    const res = await fetch(url + "/rest/v1/produk?select=*&status=eq.aktif",{
-      headers:{apikey:key}
-    });
-    if(!res.ok) throw new Error("API error");
-    data = await res.json();
-    tampilkan();
-  }catch(e){
-    katalog.textContent = "Gagal memuat produk. Periksa koneksi dan pengaturan Supabase.";
-  }
+ try{
+  const res=await fetch(url+'/rest/v1/produk?select=*&status=eq.aktif',{headers:{apikey:key}});
+  if(!res.ok)throw Error('API error');
+  const rows=await res.json();if(!Array.isArray(rows))throw Error('Invalid data');
+  data=rows;productReady=true;tampilkan();renderCart();
+ }catch{
+  productReady=false;katalog.replaceChildren(el('p','emptyState','Gagal memuat katalog. Periksa koneksi internet lalu coba lagi.'));
+  const retry=el('button','secondaryAction','Muat ulang');retry.onclick=muat;katalog.append(retry);renderCart();
+ }
 }
-document.getElementById("cari").addEventListener("input",tampilkan);
-muat();
-</script>
-<script type="module">
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
-
-const client = createClient(
-  "https://c--b2d4fb4f-ab0e-4dde-9f9f-b4d44ffc6b60-prod.lovable.cloud",
-  "sb_publishable_ycXrtMkHJWPdXk5dZ_ufjw_-pkioIIM"
-);
-
-const daftar = document.getElementById("daftarTestimoni");
-
-async function muatTestimoni() {
-  try {
-    const { data, error } = await client
-      .from("testimonials")
-      .select("username,rating,content,photo_url")
-      .eq("status", "approved")
-      .order("created_at", { ascending: false });
-
-    if (error) throw error;
-
-    daftar.replaceChildren();
-
-    if (!data.length) {
-      daftar.textContent = "Belum ada testimoni.";
-      return;
-    }
-
-    for (const t of data) {
-      const kotak = document.createElement("div");
-      kotak.style.cssText = "background:white;border:2px solid #e8c5ff;border-radius:20px;padding:15px;margin-bottom:12px;color:#803ab0;overflow-wrap:anywhere;";
-
-      const nama = document.createElement("strong");
-      nama.textContent = t.username;
-
-      const bintang = document.createElement("p");
-      bintang.textContent = "⭐".repeat(Math.max(0, Math.min(5, Number(t.rating) || 0)));
-
-      const ulasan = document.createElement("p");
-      ulasan.textContent = t.content;
-
-      kotak.append(nama, bintang, ulasan);
-      daftar.append(kotak);
-
-      if (t.photo_url) {
-        const { data: foto } = await client.storage
-          .from("testimonial-photos")
-          .createSignedUrl(t.photo_url, 3600);
-
-        if (foto?.signedUrl) {
-          const img = document.createElement("img");
-          img.src = foto.signedUrl;
-          img.style.cssText = "width:100%;max-width:250px;border-radius:12px;";
-          kotak.append(img);
-        }
-      }
-    }
-  } catch (e) {
-    daftar.textContent = "Gagal memuat testimoni.";
-  }
+function bukaPaket(name,items,logo){
+ const sheet=document.getElementById('wityPopupProduk');
+ const list=document.getElementById('wityIsiProduk');
+ document.getElementById('wityJudulProduk').textContent=name;
+ document.getElementById('packageIcon').replaceChildren(logoNode(name,logo));
+ list.replaceChildren();chosen=null;qty=1;
+ const available=items.filter(valid);
+ available.forEach(p=>{
+  const label=el('label','packageOption');
+  const r=el('input');r.type='radio';r.name='packageChoice';r.value=p.key;
+  const details=el('div','packageText');details.append(el('strong','',p.name));
+  if(p.desc)details.append(el('small','',p.desc));
+  label.append(r,details,el('strong','packagePrice',rupiah(p.price)));
+  r.onchange=()=>{chosen=p;updatePackage();};
+  list.append(label);
+  if(chosen===null){chosen=p;r.checked=true;}
+ });
+ if(!chosen)list.append(el('p','emptyState','Paket belum tersedia.'));
+ updatePackage();if(!sheet.open)sheet.showModal();sheet.scrollTop=0;
 }
-
-muatTestimoni();
-</script>
-  <style>
-#wityWelcome {
-  border: 2px solid #efc5e9;
-  border-radius: 26px;
-  background: #fff5fc;
-  width: 85%;
-  max-width: 350px;
-  padding: 22px;
-  box-sizing: border-box;
-  text-align: center;
-  color: #94649f;
-  font-family: 'Fredoka', sans-serif;
-  box-shadow: 0 10px 40px #b77ac966;
+function updatePackage(){
+ document.getElementById('qtyValue').textContent=qty;
+ document.getElementById('qtyMinus').disabled=qty<=1;
+ document.getElementById('qtyPlus').disabled=qty>=99;
+ const btn=document.getElementById('addCart');
+ btn.disabled=!chosen;
+ btn.textContent=chosen?'Tambah ke keranjang · '+rupiah(chosen.price*qty):'Pilih paket dulu';
 }
-#wityWelcome[open] {
-  animation: wityMuncul .5s ease;
+document.getElementById('qtyMinus').onclick=()=>{qty=Math.max(1,qty-1);updatePackage();};
+document.getElementById('qtyPlus').onclick=()=>{qty=Math.min(99,qty+1);updatePackage();};
+document.getElementById('addCart').onclick=()=>{
+ if(!chosen)return;
+ if(chosen.expiry && Date.parse(chosen.expiry)<=Date.now()){document.getElementById('wityPopupProduk').close();notify('Promo sudah berakhir.');return;}
+ const found=cart.find(x=>x.key===chosen.key);
+ if(found){Object.assign(found,chosen,{qty:Math.min(99,found.qty+qty)});}
+ else cart.push({...chosen,qty});
+ saveCart();document.getElementById('wityPopupProduk').close();notify('Ditambahkan ke keranjang ♡');
+};
+function saveCart(){try{localStorage.setItem('wityCartV1',JSON.stringify(cart));}catch{}renderCart();}
+let toastTimeout;
+function notify(s){const t=document.getElementById('cartToast');t.textContent=s;t.classList.add('visible');clearTimeout(toastTimeout);toastTimeout=setTimeout(()=>t.classList.remove('visible'),2600);}
+function currentItem(x){
+ if(x.type==='promo'){
+  if(!promoReady)return null;
+  return promoAktifData.map(promoItem).find(p=>p.key===x.key&&valid(p)&&(!p.expiry||Date.parse(p.expiry)>Date.now()))||null;
+ }
+ if(!productReady)return null;
+ return data.map(normalItem).find(p=>p.key===x.key&&valid(p))||null;
 }
-#wityWelcome::backdrop {
-  background: rgba(45,20,55,.45);
-  backdrop-filter: blur(3px);
+function renderCart(){
+ const list=document.getElementById('cartItems');list.replaceChildren();
+ let sum=0,count=0,blocked=false,changed=false;
+ cart.forEach((x,i)=>{
+  const live=currentItem(x);
+  if(live && live.price!==x.price)changed=true;
+  const price=live?.price??x.price;
+  sum+=price*x.qty;count+=x.qty;
+  const row=el('div','cartLine');
+  const details=el('div','cartDetails');details.append(el('strong','',live?.name??x.name),el('small','',rupiah(price)+' / item'));
+  if(!live){blocked=true;details.append(el('small','unavailable','Harga/ketersediaan belum terverifikasi.'));}
+  const control=el('div','cartControls');
+  const step=el('div','stepper');
+  const minus=el('button','','−');minus.setAttribute('aria-label','Kurangi '+x.name);minus.disabled=x.qty<=1;
+  minus.onclick=()=>{x.qty--;saveCart();};
+  const plus=el('button','','+');plus.setAttribute('aria-label','Tambah '+x.name);plus.disabled=x.qty>=99;
+  plus.onclick=()=>{x.qty++;saveCart();};
+  step.append(minus,el('span','',x.qty),plus);control.append(step);
+  const remove=el('button','removeItem','Hapus');remove.setAttribute('aria-label','Hapus '+x.name);remove.onclick=()=>{cart.splice(i,1);saveCart();};control.append(remove);
+  details.append(control);row.append(logoNode(x.name,live?.logo??x.logo),details,el('strong','linePrice',rupiah(price*x.qty)));list.append(row);
+ });
+ if(!count)list.append(el('p','emptyState','Keranjang masih kosong. Yuk pilih aplikasi!'));
+ document.getElementById('cartStrip').hidden=!count;
+ document.body.classList.toggle('hasCart',!!count);
+ document.getElementById('cartTotal').textContent=rupiah(sum);
+ document.getElementById('cartCount').textContent=count+' item';
+ document.getElementById('cartBadge').hidden=!count;
+ document.getElementById('cartBadge').textContent=count;
+ document.getElementById('cartDialogTotal').textContent=rupiah(sum);
+ document.getElementById('cartNote').textContent=blocked?'Ada paket yang belum bisa diverifikasi. Muat ulang atau hapus paket tersebut sebelum checkout.':(changed?'Harga telah diperbarui sesuai katalog. ':'')+'Pembayaran dan ketersediaan dikonfirmasi admin melalui WhatsApp.';
+ document.getElementById('checkoutWA').disabled=!count||blocked;
 }
-@keyframes wityMuncul {
-  from {opacity: 0; transform: scale(.85);}
-  to {opacity: 1; transform: scale(1);}
+function openCart(){renderCart();document.getElementById('cartDialog').showModal();}
+document.getElementById('cartOpen').onclick=openCart;
+document.getElementById('cartNav').onclick=openCart;
+function getCheckoutUrl(){
+ const lines=['Halo kak Minty, aku mau order dari katalog Witystore.',''];
+ let total=0;
+ for(const [i,x] of cart.entries()){
+  const live=currentItem(x);if(!live)return null;
+  total+=live.price*x.qty;
+  lines.push((i+1)+'. '+live.name+(live.type==='promo'?' (Promo)':'')+' × '+x.qty+' — '+rupiah(live.price*x.qty));
+ }
+ if(!cart.length)return null;
+ lines.push('','Total estimasi: '+rupiah(total),'','Mohon konfirmasi ketersediaan dan pembayaran ya kak. Terima kasih!');
+ return 'https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent(lines.join('\n'));
 }
-</style>
-
-<dialog id="wityWelcome">
-
-<button onclick="document.getElementById('wityWelcome').close()" style="position:absolute;top:8px;right:10px;background:none;border:none;color:#b47cbd;font-size:24px;">×</button>
-
-<img src="banner-witystore.png" alt="Witystore" style="width:100%;border-radius:18px;margin-top:15px;">
-
-<h2 style="color:#b768ba;margin:12px 0 5px;">
-Welcome to Witystore! 🎀
-</h2>
-
-<p style="font-size:12px;">
-Your Favorite Premium App Store
-</p>
-
-<p style="font-size:14px;line-height:1.6;">
-Hai kak! Selamat datang di Witystore.
-Yuk, nikmati aplikasi premium dengan
-harga hemat dan full garansi!
-</p>
-
-<p style="font-size:10px;font-weight:bold;">
-AMAN • CEPAT • TERPERCAYA
-</p>
-
-<button onclick="wityMulai()" style="width:100%;padding:12px;border:none;border-radius:25px;background:linear-gradient(90deg,#e99acb,#b58ae6);color:white;font-size:15px;font-weight:bold;">
-🛍️ Mulai Belanja
-</button>
-
-<p onclick="document.getElementById('wityWelcome').close()" style="font-size:12px;cursor:pointer;">
-Nanti saja
-</p>
-
-</dialog>
-
-<script>
-setTimeout(function(){
-  if(!sessionStorage.getItem('wityWelcomeSeen')){
-    document.getElementById('wityWelcome').showModal();
-    sessionStorage.setItem('wityWelcomeSeen','1');
-  }
-},1000);
-
-function wityMulai(){
-  document.getElementById('wityWelcome').close();
-  const katalog = document.getElementById('katalog');
-  if(katalog){
-    katalog.scrollIntoView({behavior:'smooth'});
-  }
-} 
-</script>
-  <style>
-#wityPopupProduk {
-  width: 92%;
-  max-width: 550px;
-  max-height: 85vh;
-  padding: 14px;
-  box-sizing: border-box;
-  border: 2px solid #edc5e9;
-  border-radius: 25px;
-  background: #fff0fa;
-  color: #94649f;
-  font-family: 'Fredoka', sans-serif;
-  overflow-y: auto;
-}
-#wityPopupHeader button {
-  width: 34px;
-  height: 34px;
-  border-radius: 50% !important;
-  background: #ead5fa !important;
-  color: #995bb2 !important;
-  font-size: 22px !important;
-  padding: 0 !important;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  outline: none;
-  cursor: pointer;
-}
-
-#wityPopupHeader button:focus-visible {
-  outline: 2px solid #b58ae6;
-  outline-offset: 2px;
-}
-
-#wityPopupHeader button:active {
-  transform: scale(.9);
-}
-#wityPopupProduk[open] {
-  animation: wityMuncul .3s ease;
-}
-
-#wityPopupProduk::backdrop {
-  background: rgba(45,20,55,.45);
-  backdrop-filter: blur(3px);
-}
-
-#wityPopupHeader {
-  position: sticky;
-  top: 0;
-  z-index: 10;
-  background: #fff0fa;
-  padding: 10px 0;
-  text-align: center;
-}
-
-#wityIsiProduk {
-  display: grid;
-  grid-template-columns: repeat(2,minmax(0,1fr));
-  gap: 10px;
-}
-
-#wityIsiProduk .card {
-  width: 100%;
-  min-width: 0;
-  box-sizing: border-box;
-  margin: 0;
-}
-</style>
-
-<dialog id="wityPopupProduk">
-
-<div id="wityPopupHeader">
-
-<button type="button" onclick="document.getElementById('wityPopupProduk').close()" style="position:absolute;right:0;top:0;border:none;background:none;color:#ad75bd;font-size:26px;">
-×
-</button>
-
-<h2 id="wityJudulProduk" style="color:#a45bb8;margin:10px 25px;"></h2>
-
-<p style="font-size:12px;">
-Pilih aplikasi sesuai kebutuhanmu 🎀
-</p>
-
-</div>
-
-<div id="wityIsiProduk"></div>
-
-<button type="button" onclick="document.getElementById('wityPopupProduk').close()" style="width:100%;margin-top:15px;padding:12px;border:none;border-radius:20px;background:#ead5fa;color:#9456af;font-weight:bold;">
-Kembali ke pilihan aplikasi
-</button>
-
-</dialog>
-
-<script>
-function bukaPopupProduk(nama, isi){
-  const popup = document.getElementById('wityPopupProduk');
-  const tempat = document.getElementById('wityIsiProduk');
-
-  document.getElementById('wityJudulProduk').textContent = nama;
-
-  tempat.replaceChildren();
-
-  isi.querySelectorAll('.card').forEach(card => {
-    tempat.appendChild(card.cloneNode(true));
-  });
-
-  if(!popup.open){
-    popup.showModal();
-  }
-
-  popup.scrollTop = 0;
-}
-</script>
-
-<style>
-#halamanPromo[hidden] {
-  display:none !important;
-}
-
-#halamanPromo {
-  padding:0;
-  color:#94649f;
-}
-
-#halamanPromo h2 {
-  font-size:24px;
-  margin:12px 0 5px;
-}
-
-#halamanPromo > p {
-  font-size:12px;
-  margin:5px 0 15px;
-}
-
-#daftarPromo {
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:10px;
-}
-
-.kartuPromo {
-  position:relative;
-  background:linear-gradient(160deg,#ffffff,#fff0fa);
-  border:1.5px solid #e4bdf6;
-  border-radius:18px;
-  padding:12px 8px 9px;
-  text-align:center;
-  min-width:0;
-  box-shadow:0 3px 8px #d8a6fa50;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-}
-
-.kartuPromo img {
-  width:48px;
-  height:48px;
-  object-fit:contain;
-  border-radius:12px;
-  margin:8px auto 4px;
-}
-
-.kartuPromo h3 {
-  color:#873bb0;
-  font-size:14px;
-  line-height:1.3;
-  margin:5px 0;
-}
-
-.durasiPromo {
-  background:#efdefa;
-  color:#9455b0;
-  border-radius:20px;
-  font-size:10px;
-  padding:3px 10px;
-  margin:0 0 7px;
-}
-
-.diskonPromo {
-  position:absolute;
-  top:7px;
-  right:7px;
-  background:#ffd7eb;
-  color:#d04491;
-  padding:4px 7px;
-  border-radius:8px;
-  font-size:10px;
-  font-weight:bold;
-}
-
-.hargaNormalPromo {
-  color:#ac9aaf;
-  text-decoration:line-through;
-  font-size:11px;
-}
-
-.hargaDiskonPromo {
-  color:#d54d9c;
-  font-size:22px;
-  font-weight:700;
-  margin:2px 0;
-}
-
-.hematPromo {
-  color:#a45bb8;
-  font-size:10px;
-  margin:2px 0 8px;
-}
-
-.orderPromo {
-  display:block;
-  width:100%;
-  background:linear-gradient(90deg,#ed85b9,#a879df);
-  color:white;
-  padding:9px 4px;
-  border-radius:12px;
-  text-decoration:none;
-  font-size:11px;
-  font-weight:bold;
-  margin-top:auto;
-}
-
-#countdownUtama {
-  background:linear-gradient(135deg,#fce1f3,#e9d5ff);
-  border:2px solid white;
-  border-radius:18px;
-  padding:12px;
-  text-align:center;
-  margin-bottom:12px;
-}
-
-#countdownUtama:empty {
-  display:none;
-}
-
-#countdownUtama p {
-  font-size:12px;
-  margin:0 0 8px;
-}
-
-.timerPromoUtama {
-  display:flex;
-  justify-content:center;
-  gap:7px;
-}
-
-.timerPromoUtama div {
-  background:#fff8fd;
-  border-radius:10px;
-  padding:6px;
-  min-width:45px;
-}
-
-.timerPromoUtama strong {
-  display:block;
-  font-size:20px;
-  color:#944dbb;
-}
-
-.timerPromoUtama small {
-  font-size:9px;
-}
-
-.menuBawah button.promoAktif {
-  position:relative;
-}
-
-.menuBawah button.promoAktif::after {
-  content:"";
-  position:absolute;
-  top:0;
-  left:62%;
-  width:9px;
-  height:9px;
-  background:#ff4545;
-  border:2px solid white;
-  border-radius:50%;
-}
-</style>
-
-<script>
+document.getElementById('checkoutWA').onclick=()=>{
+ const link=getCheckoutUrl();if(!link){renderCart();return;}
+ window.location.href=link;
+};
+document.getElementById('cari').addEventListener('input',()=>{if(activeFilter==='promo')filterPromos();else if(productReady)tampilkan();});
+document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>setFilter(b.dataset.filter)));
+document.getElementById('themeToggle').onclick=()=>{
+ const dark=document.documentElement.dataset.theme!=='dark';document.documentElement.dataset.theme=dark?'dark':'light';
+ document.getElementById('themeToggle').textContent=dark?'☀':'☾';document.getElementById('themeToggle').setAttribute('aria-label',dark?'Mode terang':'Mode gelap');
+ try{localStorage.setItem('wityTheme',dark?'dark':'light')}catch{}
+};
+try{if(localStorage.getItem('wityTheme')==='dark'){document.documentElement.dataset.theme='dark';document.getElementById('themeToggle').textContent='☀';document.getElementById('themeToggle').setAttribute('aria-label','Mode terang')}}catch{}
+document.getElementById('menuToggle').onclick=()=>document.getElementById('infoDialog').showModal();
+renderCart();muat();
+</script><script>
 let promoAktifData = [];
 let promoRequest = 0;
 
@@ -1731,12 +308,16 @@ async function cekPromoAktif(tampilkan = false){
       new Date(p.tanggal_berakhir).getTime() > Date.now()
     );
 
+    promoReady = true;
     tampilkanPromoBaru();
+    renderCart();
     updateTimerPromo();
+    filterPromos();
 
   }catch(e){
     if(request !== promoRequest) return;
 
+    promoReady = false; renderCart();
     if(tampilkan){
       daftar.textContent = "Promo gagal dimuat. Coba lagi ya kak.";
       document.getElementById("countdownUtama").replaceChildren();
@@ -1748,6 +329,7 @@ function tampilkanPromoBaru(){
   const daftar = document.getElementById("daftarPromo");
   daftar.replaceChildren();
 
+  tampilkanPromoHome();
   if(!promoAktifData.length){
     daftar.textContent = "Belum ada promo saat ini 🎀";
     return;
@@ -1840,26 +422,29 @@ function tampilkanPromoBaru(){
       ));
     }
 
-    const order = document.createElement("a");
+    const order = document.createElement("button");
     order.className = "orderPromo";
-    order.textContent = "🛍️ Ambil Promo";
-    order.target = "_blank";
-    order.rel = "noopener noreferrer";
-
-    order.href = "https://wa.me/62895329351557?text=" +
-      encodeURIComponent(
-        "Halo kak, aku mau ambil promo ini.\n\n" +
-        nama + "\n" +
-        (p.deskripsi || "") + "\n" +
-        "Harga: " + rupiahPromo(harga) +
-        "\n\nMasih ada stoknya, kak?"
-      );
-
+    order.textContent = "Pilih promo";
+    order.type = "button";
+    order.disabled = !Number.isFinite(harga) || harga <= 0;
+    order.onclick = () => bukaPaket(nama,[promoItem(p)],sumber);
     kartu.append(order);
     daftar.append(kartu);
   });
 }
 
+function tampilkanPromoHome(){
+  const grid = document.getElementById("homePromoGrid");
+  const section = document.getElementById("homePromo");
+  grid.replaceChildren();
+  section.hidden = activeFilter==="promo" || !promoAktifData.length;
+  promoAktifData.slice(0,4).forEach(p=>{
+    const b=document.createElement("button"); b.className="homeOffer";
+    const title=document.createElement("span"); title.textContent=p.judul||"Promo";
+    const price=document.createElement("strong"); price.textContent=rupiahPromo(p.harga_promo);
+    b.append(title,price); b.onclick=()=>bukaPaket(p.judul || "Promo",[promoItem(p)],p.gambar_promo || logoAplikasiPromo(p.judul)); grid.append(b);
+  });
+}
 function updateTimerPromo(){
   const sekarang = Date.now();
   const jumlahAwal = promoAktifData.length;
@@ -1870,7 +455,7 @@ function updateTimerPromo(){
   );
 
   if(jumlahAwal !== promoAktifData.length){
-    tampilkanPromoBaru();
+    tampilkanPromoBaru(); renderCart(); filterPromos();
   }
 
   const menu = document.querySelector(
@@ -1922,244 +507,66 @@ function updateTimerPromo(){
 cekPromoAktif();
 setInterval(updateTimerPromo,1000);
 setInterval(cekPromoAktif,60000);
-</script>
+</script><script type="module">
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
-  <style>
-@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Quicksand:wght@400;500;600;700&display=swap');
+const client = createClient(
+  "https://c--b2d4fb4f-ab0e-4dde-9f9f-b4d44ffc6b60-prod.lovable.cloud",
+  "sb_publishable_ycXrtMkHJWPdXk5dZ_ufjw_-pkioIIM"
+);
 
-body, body * {
-  font-family: 'Quicksand', sans-serif !important;
-}
+const daftar = document.getElementById("daftarTestimoni");
 
-h1, h2, h3, h4 {
-  font-family: 'Fredoka', sans-serif !important;
-  font-weight: 600 !important;
-}
+async function muatTestimoni() {
+  try {
+    const { data, error } = await client
+      .from("testimonials")
+      .select("username,rating,content,photo_url")
+      .eq("status", "approved")
+      .order("created_at", { ascending: false });
 
-p {
-  font-weight: 500 !important;
-}
+    if (error) throw error;
 
-button, .harga {
-  font-weight: 700 !important;
-}
+    daftar.replaceChildren();
 
-.menuBawah span {
-  font-family: 'Quicksand', sans-serif !important;
-  font-weight: 600 !important;
-}
-    /* BACKGROUND CHIBI BESAR KECIL */
-
-body {
-  background: linear-gradient(
-    135deg, #ffe3f3, #ead8ff
-  ) !important;
-  isolation: isolate;
-}
-
-body::before {
-  content: "" !important;
-  position: fixed !important;
-  inset: 0 !important;
-
-  background-image:
-    url("D3ADE2BE-441D-4637-B7D7-E666BC4E7A5F.png"),
-    url("D3ADE2BE-441D-4637-B7D7-E666BC4E7A5F.png") !important;
-
-  background-size:
-    100px 178px,
-    65px 116px !important;
-
-  background-position:
-    0 0,
-    85px 100px !important;
-
-  background-repeat: repeat !important;
-  opacity: 0.15 !important;
-  pointer-events: none !important;
-  animation: none !important;
-  z-index: -1 !important;
-}
-    /* FIX BACKGROUND DAN MASKOT */
-
-body::before {
-  background-image:
-    url("D3ADE2BE-441D-4637-B7D7-E666BC4E7A5F.png") !important;
-  background-size: 100px auto !important;
-  background-repeat: repeat !important;
-  opacity: 0.08 !important;
-}
-
-.wityBannerBaru img {
-  width: 100px !important;
-  height: 120px !important;
-  object-fit: cover !important;
-  object-position: center bottom !important;
-  border-radius: 20px !important;
-}
-    
-/* WITYSTORE KAWAII RIBBON GLITTER */
-
-body {
-  background: linear-gradient(
-    135deg,
-    #ffe3f3,
-    #ead8ff,
-    #ffe6f5
-  ) !important;
-  background-attachment: fixed !important;
-  isolation: isolate;
-}
-
-/* MOTIF PITA, LOVE DAN GLITTER */
-
-body::before {
-  content: "" !important;
-  position: fixed !important;
-  inset: 0 !important;
-
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='130' height='130'%3E%3Ctext x='10' y='30' font-size='26'%3E🎀%3C/text%3E%3Ctext x='85' y='90' font-size='22'%3E💗%3C/text%3E%3Ctext x='90' y='30' font-size='18' fill='%23ffffff'%3E✦%3C/text%3E%3Ctext x='20' y='105' font-size='19' fill='%23c38be8'%3E✧%3C/text%3E%3C/svg%3E") !important;
-
-  background-size: 130px 130px !important;
-  background-repeat: repeat !important;
-  background-position: center !important;
-
-  opacity: 0.35 !important;
-  pointer-events: none !important;
-  animation: none !important;
-  z-index: -1 !important;
-}
-
-/* GLITTER LEMBUT */
-
-body::after {
-  content: "✦" !important;
-  position: fixed !important;
-  top: 15% !important;
-  left: 8% !important;
-  bottom: auto !important;
-  color: white !important;
-  font-size: 20px !important;
-
-  text-shadow:
-    90px 80px white,
-    230px 40px #d5a5f5,
-    50px 250px white,
-    260px 320px #edb1d7,
-    130px 450px white;
-
-  pointer-events: none !important;
-  animation: ribbonGlitter 4s infinite ease-in-out;
-}
-
-@keyframes ribbonGlitter {
-  0%,100% { opacity: .2; }
-  50% { opacity: .8; }
-}
-
-/* KATALOG SOFT GLOW */
-
-.menuKategori .bubbleKategori {
-  border: 2px solid white !important;
-  box-shadow:
-    0 4px 12px #c38be840,
-    inset 0 0 8px #ffffff50 !important;
-}
-
-/* CHIBI POPUP BULAT */
-
-img[src="D3ADE2BE-441D-4637-B7D7-E666BC4E7A5F.png"] {
-  width: 95px !important;
-  height: 95px !important;
-  object-fit: cover !important;
-  object-position: center bottom !important;
-  border-radius: 50% !important;
-  border: 3px solid white !important;
-}
-
-/* ANIMASI RINGAN */
-
-@media(prefers-reduced-motion:reduce){
-  body::after {
-    animation: none !important;
-  }
-}
-
-</style>
-  
-<script>
-// WITYSTORE MASKOT BARU
-
-document.addEventListener('DOMContentLoaded',()=>{
-
- const chibi = 'D3ADE2BE-441D-4637-B7D7-E666BC4E7A5F.png';
-
-  document.querySelectorAll('img').forEach(img=>{
-
-    const src = img.getAttribute('src') || '';
-
-    if(src.includes('banner-witystore.png')){
-
-      if(img.closest('header'))return; {
-
-        const banner = document.createElement('div');
-
-        banner.className = 'wityBannerBaru';
-
-        banner.innerHTML = `
-          <img src="${chibi}" alt="Chibi Witystore">
-          <div class="wityBannerText">
-            🎀 ✨ 💗
-            <h1>WITYSTORE</h1>
-            <p>AMAN • CEPAT • TERPERCAYA</p>
-            <b>FULL GARANSI 100%</b>
-          </div>
-        `;
-
-        img.replaceWith(banner);
-
-      }else{
-
-        img.src = chibi;
-        img.style.width = '100px';
-        img.style.height = '100px';
-        img.style.objectFit = 'contain';
-        img.style.borderRadius = '20px';
-
-      }
-
-    }else if(
-      /chibi/i.test(src) ||
-      /maskot/i.test(src)
-    ){
-      img.src = chibi;
+    if (!data.length) {
+      daftar.textContent = "Belum ada testimoni.";
+      return;
     }
 
-  });
+    for (const t of data) {
+      const kotak = document.createElement("div");
+      kotak.className = "reviewCard";
 
-  // FAVICON DAN IKON HP
+      const nama = document.createElement("strong");
+      nama.textContent = t.username;
 
-  document.querySelectorAll(
-    'link[rel="icon"],link[rel="apple-touch-icon"]'
-  ).forEach(el=>el.remove());
+      const bintang = document.createElement("p");
+      bintang.textContent = "⭐".repeat(Math.max(0, Math.min(5, Number(t.rating) || 0)));
 
-  ['icon','apple-touch-icon'].forEach(rel=>{
-    const link = document.createElement('link');
-    link.rel = rel;
-    link.href = chibi;
-    document.head.appendChild(link);
-  });
+      const ulasan = document.createElement("p");
+      ulasan.textContent = t.content;
 
-});
-</script>
+      kotak.append(nama, bintang, ulasan);
+      daftar.append(kotak);
 
-<script>
-window.addEventListener("load", function () {
-  if (window.location.hash === "#testimoni") {
-    bukaHalaman("testimoni");
+      if (t.photo_url) {
+        const { data: foto } = await client.storage
+          .from("testimonial-photos")
+          .createSignedUrl(t.photo_url, 3600);
+
+        if (foto?.signedUrl) {
+          const img = document.createElement("img");
+          img.src = foto.signedUrl;
+          img.className = "reviewPhoto"; img.alt="Bukti testimoni"; img.loading="lazy"; img.onclick=()=>{document.getElementById("photoFull").src=img.src;document.getElementById("photoDialog").showModal();};
+          kotak.append(img);
+        }
+      }
+    }
+  } catch (e) {
+    daftar.textContent = "Gagal memuat testimoni.";
   }
-});
-</script>
+}
 
-</body>
-</html>
+muatTestimoni();
+</script><script>if(location.hash==='#testimoni')window.addEventListener('load',()=>bukaHalaman('testimoni'));</script></body></html>
