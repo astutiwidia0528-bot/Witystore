@@ -12,7 +12,7 @@
 <a class="app finance" href="wity-finance.html"><span class="tile" aria-hidden="true">▤</span><span class="info"><strong>Wity Finance</strong><small>Pembukuan, transaksi &amp; keuntungan</small></span><span class="arrow" aria-hidden="true">›</span></a>
 <a class="app rewards" href="rewards-admin.html"><span class="tile" aria-hidden="true">★</span><span class="info"><strong>WityRewards</strong><small>Member, stamp &amp; hadiah pelanggan</small></span><span class="arrow" aria-hidden="true">›</span></a>
 <a class="app catalog" href="katalog-admin.html"><span class="tile" aria-hidden="true">▦</span><span class="info"><strong>Admin Katalog</strong><small>Aplikasi, paket &amp; harga</small></span><span class="arrow" aria-hidden="true">›</span></a>
-<a class="app rewards" href="toko-admin.html#promo"><span class="tile" aria-hidden="true">%</span><span class="info"><strong>Admin Promo</strong><small>Diskon, harga promo &amp; masa berlaku</small></span><span class="arrow" aria-hidden="true">›</span></a>
+<a class="app rewards" href="promo-admin.html"><span class="tile" aria-hidden="true">%</span><span class="info"><strong>Admin Promo</strong><small>Diskon, harga promo &amp; masa berlaku</small></span><span class="arrow" aria-hidden="true">›</span></a>
 <a class="app finance" href="toko-admin.html"><span class="tile" aria-hidden="true">▣</span><span class="info"><strong>Pembayaran</strong><small>QRIS &amp; DANA • langsung bagikan</small></span><span class="arrow" aria-hidden="true">›</span></a>
 </nav>
 <footer class="footer"><a href="https://witystore28.web.app/">Lihat katalog pelanggan ↗</a></footer>
@@ -21,7 +21,7 @@ import {createClient} from 'https://esm.sh/@supabase/supabase-js@2.49.4';
 const store=createClient('https://fbrvxonpoqvijrwhjmnt.supabase.co','sb_publishable_3xHe531NObIFctWC9L5ERg_hkarVUCy',{auth:{storage:localStorage,storageKey:'wity-center-store-v1',persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
 const finance=createClient('https://bnsqqutyjcanwcsgjije.supabase.co','sb_publishable_rxWOBL9djjLRmk7PakuLng_l3Ni3o8w',{auth:{storage:localStorage,storageKey:'wity-center-finance-v1',persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
 const $=id=>document.getElementById(id), params=new URLSearchParams(location.search);
-const allowed=new Set(['wity-finance.html','rewards-admin.html','katalog-admin.html','toko-admin.html','toko-admin.html#promo']);
+const allowed=new Set(['wity-finance.html','rewards-admin.html','katalog-admin.html','toko-admin.html','promo-admin.html','toko-admin.html#promo']);
 const dest=allowed.has(params.get('next'))?params.get('next'):null;
 let busy=false;
 function status(t){$('message').textContent=t}
