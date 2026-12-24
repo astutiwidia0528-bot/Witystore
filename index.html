@@ -455,7 +455,7 @@ body.hasCart{padding-bottom:75px}.cartStrip{width:min(calc(100% - 16px),650px);p
 @media(prefers-reduced-motion:reduce){.loadingHearts span{animation:none}}
 @media(max-width:340px){#wityIsiProduk .packagePrice{font-size:12px}#daftarPromo .hargaDiskonPromo{font-size:16px}}
 
-</style></head>
+</style><style>.wityReviewForm{margin-top:12px;padding:12px;border:1px solid var(--line,#e6dcef);border-radius:14px;background:var(--surface,#fff);color:inherit}.wityReviewForm summary{cursor:pointer;font-weight:750;color:var(--accentStrong,#7450a8)}.wityReviewForm form{display:grid;gap:10px;margin-top:12px}.wityReviewForm label{display:grid;gap:5px;font-size:13px;font-weight:650}.wityReviewForm input,.wityReviewForm select,.wityReviewForm textarea{font:inherit;border:1px solid #d9cde8;background:var(--surface,#fff);color:inherit;border-radius:10px;padding:10px;width:100%}.wityReviewForm button{background:#7654b0;color:#fff;border:0;padding:11px;border-radius:11px;font:inherit;font-weight:750}.wityReviewForm p{font-size:13px;margin:0}</style></head>
 <body>
 <header class="topbar"><div class="shell topbarInner"><a class="wordmark" href="#" onclick="bukaHalaman('halamanKatalog');return false" aria-label="Witystore, beranda"><span class="brandIcon">w<span>✦</span></span><span>WITY<span class="accent">STORE</span><small class="brandStatus" title="Status mengikuti jadwal layanan, bukan status WhatsApp langsung"><span id="adminDot" class="adminDot"></span><span id="adminState">Jam admin</span><span class="statusHours">· 08.00–22.00 WIB</span></small></span></a><div class="headerActions"><button class="iconBtn" id="themeToggle" aria-label="Mode gelap">☾</button><button class="iconBtn menuBtn" id="menuToggle" aria-label="Buka menu"><i></i><i></i><i></i></button></div></div></header>
 <main class="shell">
@@ -473,7 +473,7 @@ body.hasCart{padding-bottom:75px}.cartStrip{width:min(calc(100% - 16px),650px);p
 <p id="sharedNotice" role="status" hidden></p><section id="halamanKatalog"><div class="sectionHeader"><h2>Katalog aplikasi</h2><span id="catalogCount"></span></div><div id="produk" aria-live="polite"><div class="cuteLoading" role="status"><div class="loadingHearts" aria-hidden="true"><span>♥</span><span>♥</span><span>♥</span></div><strong>Sebentar yaa, Bestie!</strong><small>Minty lagi siapin katalog kamu...</small></div></div></section>
 <section id="halamanPromo" hidden><div class="promoHeading"><h2>WityPromo 🎁</h2><p>Favoritmu, dengan harga lebih hemat!</p></div><div id="countdownUtama"></div><div id="daftarPromo" aria-live="polite"><div class="cuteLoading" role="status"><div class="loadingHearts" aria-hidden="true"><span>♥</span><span>♥</span><span>♥</span></div><strong>Sebentar yaa, Bestie!</strong><small>Minty lagi siapin promo...</small></div></div></section>
 <section id="halamanBundle" hidden><div class="bundleHeading"><h2>WityBundle 🎀</h2><p class="bundleTagline">Makin banyak, makin hemat!</p><p>Pilih kombinasi aplikasi favoritmu dengan harga lebih hemat.</p></div><div class="bundleToolbar"><p class="bundleNote">Harga dan ketersediaan dikonfirmasi oleh Minty sebelum pembayaran.</p><button type="button" class="bundleShareBtn" id="shareAllBundles">Bagikan pricelist ↗</button></div><div id="bundleShareFallback" hidden><label for="bundleShareText">Salin semua harga dan link:</label><textarea id="bundleShareText" readonly rows="5"></textarea><button type="button" class="bundleShareBtn" id="copyAllBundles">Salin pricelist</button><a id="bundleShareWA" target="_blank" rel="noopener noreferrer">Bagikan ke WhatsApp ↗</a><p id="bundleShareStatus" role="status"></p></div><div id="daftarBundle"></div></section>
-<section id="testimoni" class="reviews"><div class="sectionHeader"><h2>Ulasan pelanggan</h2><div id="reviewControls" class="reviewControls" hidden><button type="button" id="reviewPrev" aria-label="Ulasan sebelumnya">‹</button><button type="button" id="reviewNext" aria-label="Ulasan berikutnya">›</button></div></div><div id="daftarTestimoni" tabindex="0" aria-label="Geser untuk membaca ulasan pelanggan"><div class="cuteLoading" role="status"><div class="loadingHearts" aria-hidden="true"><span>♥</span><span>♥</span><span>♥</span></div><strong>Sebentar yaa, Bestie!</strong><small>Minty lagi siapin ulasan...</small></div></div></section>
+<section id="testimoni" class="reviews"><div class="sectionHeader"><h2>Ulasan pelanggan</h2><div id="reviewControls" class="reviewControls" hidden><button type="button" id="reviewPrev" aria-label="Ulasan sebelumnya">‹</button><button type="button" id="reviewNext" aria-label="Ulasan berikutnya">›</button></div></div><div id="daftarTestimoni" tabindex="0" aria-label="Geser untuk membaca ulasan pelanggan"><div class="cuteLoading" role="status"><div class="loadingHearts" aria-hidden="true"><span>♥</span><span>♥</span><span>♥</span></div><strong>Sebentar yaa, Bestie!</strong><small>Minty lagi siapin ulasan...</small></div></div><details class="wityReviewForm"><summary>Tulis testimoni ♡</summary><form id="wityReviewForm"><label>Nama (boleh nama panggilan)<input name="username" maxlength="80" required></label><label>Rating<select name="rating"><option value="5">★★★★★</option><option value="4">★★★★☆</option><option value="3">★★★☆☆</option><option value="2">★★☆☆☆</option><option value="1">★☆☆☆☆</option></select></label><label>Ulasan<textarea name="content" maxlength="1000" required rows="3" placeholder="Ceritakan pengalaman belanja. Jangan tulis data pribadi atau sandi."></textarea></label><button type="submit">Kirim testimoni</button><p id="wityReviewFeedback" role="status"></p></form></details></section>
 <section class="helpBox"><div><h2>Butuh bantuan?</h2><p>Chat admin Minty untuk informasi paket dan garansi.</p></div><a href="https://wa.me/62895329351557" target="_blank" rel="noopener">Chat admin ↗</a></section>
 <footer><strong>WITYSTORE</strong><span>AMAN • CEPAT • TERPERCAYA</span><small>© Witystore. Pembayaran dikonfirmasi melalui WhatsApp.</small></footer>
 </main>
@@ -796,13 +796,20 @@ document.getElementById('installNative').onclick=async()=>{
  document.getElementById('installNative').hidden=true;
  try{await prompt.prompt();const result=await prompt.userChoice;if(result?.outcome==='accepted')document.getElementById('installStatus').textContent='Permintaan pemasangan diterima.';}catch{document.getElementById('installStatus').textContent='Gunakan petunjuk manual di atas.';}
 };
+const wityPrefs={mode:'auto',opens:'08:00',closes:'22:00',notice:'',banner_title:'',banner_sub:''};
+function wityHours(){return wityPrefs.opens.slice(0,5).replace(':','.')+'–'+wityPrefs.closes.slice(0,5).replace(':','.')+' WIB'}
+function wityMinutes(t){const [h,m]=t.split(':').map(Number);return h*60+m}
 function isStoreOpen(now=new Date()){
+ if(wityPrefs.mode==='online')return true;
+ if(wityPrefs.mode==='offline')return false;
  const parts=jakartaParts(now);
  const minute=Number(parts.hour)*60+Number(parts.minute);
- return minute>=480&&minute<1320;
+ const start=wityMinutes(wityPrefs.opens),end=wityMinutes(wityPrefs.closes);
+ return start<end?minute>=start&&minute<end:start>end&&(minute>=start||minute<end);
 }
 function updateAdminHours(){
  const open=isStoreOpen();
+ const hours=document.querySelector('.statusHours');if(hours)hours.textContent='· '+wityHours();
  document.getElementById('adminDot').classList.toggle('online',open);
  document.getElementById('adminState').textContent=open?'Minty online':'Minty offline';
  const status=document.getElementById('menuLiveStatus');
@@ -819,7 +826,7 @@ function refreshNotice(){
   const name=String(p.judul||'Promo').replace(/^promo\s+/i,'').trim();
   return name+' '+rupiah(Number(p.harga_promo));
  });
- const text=active?'Lagi ada promo nih! ✨ '+offers.join('  •  ')+'  •  Yuk, cek penawarannya!':'Mau aplikasi premium lebih hemat? Cek katalog Witystore!';
+ const text=wityPrefs.notice|| (active?'Lagi ada promo nih! ✨ '+offers.join('  •  ')+'  •  Yuk, cek penawarannya!':'Mau aplikasi premium lebih hemat? Cek katalog Witystore!');
  document.getElementById('noticeText').textContent=text;
  document.getElementById('noticeCopy').textContent=text;
  document.getElementById('noticeCta').textContent=active?'Cek promo ›':'Katalog ›';
@@ -872,11 +879,11 @@ function renderHero(now=new Date()){
  const actual=promoReady&&promoAktifData.length>0;
  const greet=greetingFor(now);
  const slides=[
-  {label:season.label,title:greet[0],sub:greet[1],pose:'welcome'},
+  {label:season.label,title:wityPrefs.banner_title||greet[0],sub:wityPrefs.banner_sub||greet[1],pose:'welcome'},
   {label:actual?'PENAWARAN WITYSTORE':'KATALOG WITYSTORE',title:actual?'Promo alert!':'Premium lebih hemat!',sub:actual?'Yuk, cek penawaran terbaru!':'Temukan aplikasi favoritmu.',pose:'star',cta:actual?'Cek promo ›':'Cek katalog ›',filter:actual?'promo':'all'},
   {label:'MOVIE TIME',title:'Nonton sepuasnya!',sub:'Pilih aplikasi streaming favoritmu.',pose:'heart',cta:'Lihat streaming ›',filter:'stream'}
  ];
- const current=closed?{label:'MINTY OFFLINE · 08.00–22.00 WIB',title:'Minty bobo dulu yaa!',sub:'Katalog tetap bisa dilihat. Pesan dibalas saat jam admin ♡',pose:'sleep'}:slides[heroIndex];
+ const current=closed?{label:'MINTY OFFLINE · '+wityHours(),title:'Minty bobo dulu yaa!',sub:'Katalog tetap bisa dilihat. Pesan dibalas saat jam admin ♡',pose:'sleep'}:slides[heroIndex];
  document.getElementById('heroLabel').textContent=current.label;
  document.getElementById('heroTitle').textContent=current.title;
  document.getElementById('heroSub').textContent=current.sub;
@@ -1519,13 +1526,15 @@ async function muatTestimoni() {
       "https://c--b2d4fb4f-ab0e-4dde-9f9f-b4d44ffc6b60-prod.lovable.cloud",
       "sb_publishable_ycXrtMkHJWPdXk5dZ_ufjw_-pkioIIM"
     );
-    const { data, error } = await client
-      .from("testimonials")
-      .select("username,rating,content,photo_url")
-      .eq("status", "approved")
-      .order("created_at", { ascending: false });
-
-    if (error) throw error;
+    const storeReviews=createClient(url,key,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}});
+    const [old,hide,modern]=await Promise.all([
+      client.from("testimonials").select("id,username,rating,content,photo_url,created_at").eq("status","approved").order("created_at",{ascending:false}),
+      storeReviews.from("wity_center_legacy_hidden").select("id"),
+      storeReviews.from("wity_center_reviews").select("id,username,rating,content,created_at").eq("status","approved").order("created_at",{ascending:false})
+    ]);
+    const hiddenIds=new Set((hide.data||[]).map(x=>String(x.id)));
+    const data=[...(hide.error||old.error?[]:(old.data||[]).filter(x=>!hiddenIds.has(String(x.id)))),...(modern.data||[])].sort((a,b)=>String(b.created_at||'').localeCompare(String(a.created_at||'')));
+    if(!data.length&&(old.error||hide.error||modern.error))throw Error('Ulasan belum tersedia.');
 
     daftar.replaceChildren();
 
@@ -1581,4 +1590,24 @@ async function muatTestimoni() {
 }
 
 muatTestimoni();
+async function loadWityPrefs(){
+ try{
+ const r=await fetch(url+'/rest/v1/wity_center_settings?id=eq.1&select=mode,opens,closes,notice,banner_title,banner_sub',{headers:{apikey:key},cache:'no-store'});
+ if(!r.ok)return;const d=(await r.json())[0];if(!d)return;
+ if(!['auto','online','offline'].includes(d.mode)||!/^\d{2}:\d{2}/.test(d.opens)||!/^\d{2}:\d{2}/.test(d.closes))return;
+ Object.assign(wityPrefs,d);updateAdminHours();refreshNotice();
+ }catch{}
+}
+loadWityPrefs();
+setInterval(loadWityPrefs,60000);
+document.getElementById('wityReviewForm').addEventListener('submit',async e=>{
+ e.preventDefault();const form=e.currentTarget,b=form.querySelector('button'),fb=document.getElementById('wityReviewFeedback');if(b.disabled)return;b.disabled=true;fb.textContent='Mengirim...';
+ try{
+  const fd=new FormData(form),payload={username:String(fd.get('username')).trim(),rating:Number(fd.get('rating')),content:String(fd.get('content')).trim()};
+  if(!payload.username||!payload.content)throw Error('Isi nama dan ulasan.');
+  const r=await fetch(url+'/rest/v1/wity_center_reviews',{method:'POST',headers:{apikey:key,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(payload)});
+  if(!r.ok)throw Error('Ulasan belum bisa dikirim. Coba lagi yaa.');
+  form.reset();fb.textContent='Makasih, bestie! Testimoni menunggu persetujuan Minty. 💜';
+ }catch(err){fb.textContent=err.message||'Gagal mengirim.'}finally{b.disabled=false}
+});
 </script><script>if(location.hash==='#testimoni')window.addEventListener('load',()=>bukaHalaman('testimoni'));</script></body></html>
