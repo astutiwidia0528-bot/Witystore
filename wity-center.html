@@ -2,15 +2,67 @@
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#f9f7fd"><meta name="apple-mobile-web-app-title" content="Wity Center"><title>Wity Center</title><link rel="icon" type="image/png" href="wity-center-icon.png"><link rel="apple-touch-icon" sizes="180x180" href="wity-center-icon.png">
 <style>
 *{box-sizing:border-box}html{min-height:100%;background:#f9f7fd}body{margin:0;color:#30233f;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:radial-gradient(ellipse at top left,#eee4fb,transparent 46%),radial-gradient(ellipse at top right,#fce9ec,transparent 50%),#f9f7fd;min-height:100dvh}main{max-width:580px;margin:auto;padding:max(32px,env(safe-area-inset-top)) 20px max(30px,env(safe-area-inset-bottom))}.brand{display:flex;gap:14px;align-items:center;margin-bottom:25px}.brand img{width:54px;height:54px;border-radius:16px;background:white}.brand h1{font-size:26px;letter-spacing:-.7px;margin:0;font-weight:850}.brand p{font-size:13px;color:#776887;margin:3px 0}.hero{background:linear-gradient(110deg,#eaddfd,#fbe6ed,#fff1d4);border:1px solid #e9def2;border-radius:24px;padding:23px 19px;margin-bottom:19px}.hero h2{font-size:25px;margin:0 0 5px;letter-spacing:-.6px}.hero p{font-size:14px;color:#705c83;margin:0;line-height:1.5}.menu{display:grid;gap:12px}.app{display:flex;align-items:center;gap:13px;background:#fff;border:1px solid #e9e0f1;border-radius:20px;padding:16px;color:inherit;text-decoration:none;min-height:87px;box-shadow:0 5px 16px #5e41700a;transition:transform .15s}.app:active{transform:scale(.98)}.app:focus-visible{outline:3px solid #a580db}.tile{font-size:23px;display:grid;place-items:center;width:53px;height:53px;border-radius:15px;flex:none}.finance .tile{background:#e0f3e9;color:#39765c}.rewards .tile{background:#fbe3ed;color:#a94a70}.catalog .tile{background:#eee3fc;color:#7951ad}.app strong{display:block;font-size:16px;font-weight:800;letter-spacing:-.2px}.app small{display:block;font-size:12px;color:#756983;margin-top:4px;line-height:1.45}.app .info{flex:1;min-width:0}.arrow{color:#8b6ab6;font-size:27px;font-weight:400;flex:none}.footer{text-align:center;padding:18px 3px;color:#776887;font-size:12px}.footer a{color:#7753b4;font-weight:650;text-decoration:none} @media(min-width:650px){main{padding-top:65px}} 
+[hidden]{display:none!important}.signin{display:grid;gap:13px;background:white;border:1px solid #e9e0f1;border-radius:22px;padding:20px}.signin label{font-size:13px;font-weight:700;display:grid;gap:5px}.signin input{width:100%;padding:12px;border:1px solid #d9c9e9;border-radius:12px;font:inherit;color:inherit}.primary,.exit{border:0;border-radius:13px;padding:12px 16px;background:#7252ac;color:white;font:inherit;font-weight:750;cursor:pointer}.exit{margin-left:auto;background:#eae1f5;color:#62428e;font-size:12px;padding:10px}.signin h2{margin:0;font-size:21px}.status{color:#705c83;font-size:13px;line-height:1.4;margin:5px 0}.primary:disabled,.exit:disabled{opacity:.55}.brand{flex-wrap:wrap}.brand div{flex:1} 
 </style></head><body><main>
-<header class="brand"><img alt="" src="wity-center-icon.png"><div><h1>Wity Center</h1><p>Ruang kerja Witystore</p></div></header>
+<header class="brand"><img alt="" src="wity-center-icon.png"><div><h1>Wity Center</h1><p>Ruang kerja Witystore</p></div><button class="exit" id="exit" hidden>Keluar semua</button></header>
 <section class="hero"><h2>Halo, Minty! ♡</h2><p>Kelola toko dari satu tempat.</p></section>
-<nav class="menu" aria-label="Aplikasi Witystore">
-<a class="app finance" href="https://astutiwidia0528-bot.github.io/Wity-Finance/"><span class="tile" aria-hidden="true">▤</span><span class="info"><strong>Wity Finance</strong><small>Pembukuan, transaksi &amp; keuntungan</small></span><span class="arrow" aria-hidden="true">›</span></a>
-<a class="app rewards" href="https://witystore28.web.app/rewards-admin.html"><span class="tile" aria-hidden="true">★</span><span class="info"><strong>WityRewards</strong><small>Member, stamp &amp; hadiah pelanggan</small></span><span class="arrow" aria-hidden="true">›</span></a>
-<a class="app catalog" href="https://witystore28.web.app/katalog-admin.html"><span class="tile" aria-hidden="true">▦</span><span class="info"><strong>Admin Katalog</strong><small>Aplikasi, paket &amp; harga</small></span><span class="arrow" aria-hidden="true">›</span></a>
-<a class="app rewards" href="https://witystore28.web.app/toko-admin.html#promo"><span class="tile" aria-hidden="true">%</span><span class="info"><strong>Admin Promo</strong><small>Diskon, harga promo &amp; masa berlaku</small></span><span class="arrow" aria-hidden="true">›</span></a>
-<a class="app finance" href="https://witystore28.web.app/toko-admin.html"><span class="tile" aria-hidden="true">▣</span><span class="info"><strong>Pembayaran</strong><small>QRIS &amp; DANA • langsung bagikan</small></span><span class="arrow" aria-hidden="true">›</span></a>
+<p class="status" id="message" role="status">Memeriksa login…</p>
+<form class="signin" id="signin" hidden><h2>Masuk ke Wity Center</h2><label>Email<input required type="email" id="email" autocomplete="username"></label><label>Kata sandi<input required type="password" id="password" autocomplete="current-password"></label><button class="primary" id="submit" type="submit">Masuk</button></form>
+<nav id="menu" hidden class="menu" aria-label="Aplikasi Witystore">
+<a class="app finance" href="wity-finance.html"><span class="tile" aria-hidden="true">▤</span><span class="info"><strong>Wity Finance</strong><small>Pembukuan, transaksi &amp; keuntungan</small></span><span class="arrow" aria-hidden="true">›</span></a>
+<a class="app rewards" href="rewards-admin.html"><span class="tile" aria-hidden="true">★</span><span class="info"><strong>WityRewards</strong><small>Member, stamp &amp; hadiah pelanggan</small></span><span class="arrow" aria-hidden="true">›</span></a>
+<a class="app catalog" href="katalog-admin.html"><span class="tile" aria-hidden="true">▦</span><span class="info"><strong>Admin Katalog</strong><small>Aplikasi, paket &amp; harga</small></span><span class="arrow" aria-hidden="true">›</span></a>
+<a class="app rewards" href="toko-admin.html#promo"><span class="tile" aria-hidden="true">%</span><span class="info"><strong>Admin Promo</strong><small>Diskon, harga promo &amp; masa berlaku</small></span><span class="arrow" aria-hidden="true">›</span></a>
+<a class="app finance" href="toko-admin.html"><span class="tile" aria-hidden="true">▣</span><span class="info"><strong>Pembayaran</strong><small>QRIS &amp; DANA • langsung bagikan</small></span><span class="arrow" aria-hidden="true">›</span></a>
 </nav>
 <footer class="footer"><a href="https://witystore28.web.app/">Lihat katalog pelanggan ↗</a></footer>
-</main></body></html>
+</main><script type="module">
+import {createClient} from 'https://esm.sh/@supabase/supabase-js@2.49.4';
+const store=createClient('https://fbrvxonpoqvijrwhjmnt.supabase.co','sb_publishable_3xHe531NObIFctWC9L5ERg_hkarVUCy',{auth:{storage:localStorage,storageKey:'wity-center-store-v1',persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
+const finance=createClient('https://bnsqqutyjcanwcsgjije.supabase.co','sb_publishable_rxWOBL9djjLRmk7PakuLng_l3Ni3o8w',{auth:{storage:localStorage,storageKey:'wity-center-finance-v1',persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
+const $=id=>document.getElementById(id), params=new URLSearchParams(location.search);
+const allowed=new Set(['wity-finance.html','rewards-admin.html','katalog-admin.html','toko-admin.html','toko-admin.html#promo']);
+const dest=allowed.has(params.get('next'))?params.get('next'):null;
+let busy=false;
+function status(t){$('message').textContent=t}
+function show(ok){$('signin').hidden=ok;$('menu').hidden=!ok;$('exit').hidden=!ok}
+async function clearSessions(){
+ const results=await Promise.allSettled([store.auth.signOut({scope:'local'}),finance.auth.signOut({scope:'local'})]);
+ const failed=results.some(r=>r.status==='rejected'||r.value?.error);
+ if(failed) {await Promise.allSettled([store.auth.stopAutoRefresh(),finance.auth.stopAutoRefresh()]);localStorage.removeItem('wity-center-store-v1');localStorage.removeItem('wity-center-finance-v1')}
+ return !failed;
+}
+async function authorize(){
+ const {data,error}=await store.rpc('wity_catalog_is_admin');
+ if(error)throw error;
+ if(data!==true)throw new Error('Akun ini bukan admin Witystore.');
+}
+async function check(){
+ if(busy)return;
+ try{
+  const [a,b]=await Promise.all([store.auth.getSession(),finance.auth.getSession()]);
+  if(a.error||b.error)throw Error('Sesi tidak dapat diperiksa. Coba masuk kembali.');
+  if(a.data.session&&b.data.session&&a.data.session.user.email?.toLowerCase()===b.data.session.user.email?.toLowerCase()){
+    await authorize();show(true);status('');if(dest)location.replace(dest);
+  }else{show(false);status('Login sekali untuk semua menu.')}
+ }catch(e){show(false);status('Tidak dapat memeriksa sesi. Silakan masuk kembali.')}
+}
+$('signin').onsubmit=async e=>{
+ e.preventDefault();if(busy)return;busy=true;$('submit').disabled=true;status('Menghubungkan akun…');
+ try{
+  const email=$('email').value.trim(),password=$('password').value;
+  const a=await store.auth.signInWithPassword({email,password});
+  if(a.error)throw Error('Login admin gagal. Periksa email dan kata sandi.');
+  await authorize();
+  const b=await finance.auth.signInWithPassword({email,password});
+  if(b.error)throw Error('Login Finance gagal. Pastikan akun Finance menggunakan email dan kata sandi yang sama.');
+  show(true);status('');if(dest)location.replace(dest);
+ }catch(e){await clearSessions();show(false);status(e.message||'Login gagal. Coba kembali.')}
+ finally{$('password').value='';$('submit').disabled=false;busy=false}
+};
+async function logout(){busy=true;$('exit').disabled=true;show(false);$('submit').disabled=true;status('Mengeluarkan akun…');const ok=await clearSessions();history.replaceState(null,'','wity-center.html');status(ok?'Sudah keluar dari semua menu.':'Sesi di perangkat ini dihapus. Koneksi logout ke server belum terverifikasi.');$('submit').disabled=false;$('exit').disabled=false;busy=false}
+$('exit').onclick=logout;
+for(const c of [store,finance])c.auth.onAuthStateChange(event=>{if(event==='SIGNED_OUT'&&!busy){show(false);status('Sesi berakhir. Silakan masuk kembali.')}});
+window.addEventListener('pageshow',e=>{if(e.persisted)check()});
+if(params.get('logout')==='1')await logout();else await check();
+</script></body></html>

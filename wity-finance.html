@@ -1,0 +1,3984 @@
+<!doctype html><html lang="id"><head><link rel="apple-touch-icon" href="wity-center-icon.png">
+<link rel="icon" type="image/png" href="wity-center-icon.png"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Wity Finance</title><style>
+*{box-sizing:border-box}body{margin:0;background:#faf6ff;color:#49365b;font:15px system-ui,sans-serif}main{max-width:900px;margin:auto;padding:18px 16px 90px}h1{margin:0;color:#8753b6}h2{font-size:19px}p{line-height:1.5}small{color:#806b91}button,input,select{font:inherit}button{cursor:pointer;border:0;border-radius:12px;padding:11px 14px;background:#9560c6;color:white;font-weight:650}button.secondary{background:#f1e4fc;color:#75479b}button.danger{background:#ffe4ed;color:#a43e65}input,select{width:100%;border:1px solid #e1d4ed;border-radius:10px;padding:11px;background:white;color:#49365b}label{display:grid;gap:5px;font-size:13px;font-weight:600}header{display:flex;align-items:center;gap:12px;margin-bottom:20px}.avatar{width:53px;height:53px;display:grid;place-items:center;background:#f1dafa;border-radius:20px;font-size:28px}.panel{background:white;border:1px solid #eee3f5;border-radius:19px;padding:16px;margin:12px 0;box-shadow:0 3px 14px #79539609}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.metric{padding:14px;border-radius:15px;background:#f0e4fc;overflow-wrap:anywhere}.metric:nth-child(even){background:#fce5f2}.metric strong{display:block;font-size:clamp(16px,4vw,24px);margin-top:7px}.hero{background:linear-gradient(125deg,#9061c8,#d58fc4);color:white;padding:22px;border-radius:20px}.hero strong{display:block;font-size:30px;margin:8px 0}.hero small{color:white}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.nav{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:center;background:white;border-top:1px solid #eee3f5;padding:8px 4px max(8px,env(safe-area-inset-bottom));gap:3px}.nav button{background:white;color:#806397;flex:1;max-width:160px;font-size:12px;padding:10px 3px}.nav button.active{background:#f0e4fc;color:#7540a4}.entry{border-top:1px solid #eee3f5;padding:12px 0}.entry b{overflow-wrap:anywhere}.entry .row button{flex:0;font-size:12px}.hidden{display:none!important}.notice{padding:10px;background:#fff0d9;border-radius:10px;color:#805721;overflow-wrap:anywhere}form{display:grid;gap:12px}#message{white-space:pre-wrap}#login{max-width:470px;margin:8vh auto;padding:16px}.bar{height:12px;border-radius:8px;background:#f2e9f7;overflow:hidden}.bar span{display:block;height:100%;background:#b184dc}.right{margin-left:auto}a{color:#8753b6}
+input,select{min-width:0;max-width:100%} .nav button{font-size:10px} .avatar{font-size:0;background:#f3dffa} .avatar svg{width:50px;height:50px} .panel h2{margin-top:4px} .bar span{border-radius:8px} .expiry-card{border:1px solid #e8dcef;border-radius:18px;padding:14px;margin:12px 0}.expiry-card .row{flex-wrap:wrap}.expiry-chip{display:inline-block;padding:5px 10px;border-radius:20px;font-size:12px;font-weight:bold}.active-exp{background:#e1f3e5;color:#286d45}.soon-exp{background:#fff0cf;color:#865c13}.late-exp{background:#fce2e7;color:#a23c55}.wa{background:#e1f3e5;color:#286d45}.expiry-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:14px 0}.expiry-stats div{padding:10px 4px;text-align:center;border-radius:12px;font-size:12px}.expiry-stats strong{display:block;font-size:22px}input[type=date],input[type=month]{box-sizing:border-box;width:100%}</style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4"></script></head><body><section id="login"><div class="panel"><h1>♡ Wity Finance</h1><p>Pembukuan privat aplikasi premium</p><form id="connect"><label>Supabase Project URL<input id="url" type="url" placeholder="https://xxxxx.supabase.co" required></label><label>Publishable key / anon key<input id="key" required placeholder="sb_publishable_... atau anon key"></label><button>Hubungkan database</button></form><form id="signin" class="hidden"><label>Email owner<input id="email" type="email" required></label><label>Password login<input id="password" type="password" required></label><button>Masuk</button></form><p><small>Gunakan publishable/anon key, bukan service_role, secret key atau password database.</small></p><button id="demo" class="secondary">Coba demo lokal</button><p id="loginmsg" role="status"></p></div></section><main id="app" class="hidden"><header><div class="avatar"><svg viewBox="0 0 64 64" aria-label="Chibi"><path d="M10 36Q5 3 32 4Q59 3 54 36L59 51H5Z" fill="#a578ca"/><path d="M20 49Q32 42 44 49L50 61H14Z" fill="#db9acb"/><ellipse cx="32" cy="31" rx="21" ry="20" fill="#ffe5d9"/><path d="M10 26Q8 5 32 5Q55 6 54 26Q37 23 29 13Q25 24 10 26" fill="#a578ca"/><ellipse cx="24" cy="32" rx="3" ry="5" fill="#59436d"/><ellipse cx="40" cy="32" rx="3" ry="5" fill="#59436d"/><circle cx="17" cy="39" r="4" fill="#f4a9b9"/><circle cx="47" cy="39" r="4" fill="#f4a9b9"/><path d="M28 40Q32 45 36 40" fill="none" stroke="#a85b75" stroke-width="2"/><path d="M49 9L44 3L39 9L44 15Z" fill="#f8c5e1"/></svg></div><div><h1>Wity Finance</h1><small>Pembukuan aplikasi premium</small></div><a href="wity-center.html" style="color:#7551a5;font-weight:700">‹ Center</a><button id="logout" class="secondary right">Keluar</button></header><div id="mode" class="notice"></div><p id="message" role="status"></p><div class="panel"><label>Periode laporan<input id="month" type="month"></label></div><section id="home"><div class="hero"><small>Keuntungan bersih tercatat</small><strong id="net">Rp0</strong><small>Penjualan − modal − pengeluaran</small></div><div class="panel grid"><div class="metric">Modal<strong id="cost"></strong></div><div class="metric">Omzet<strong id="sales"></strong></div><div class="metric">Laba kotor<strong id="gross"></strong></div><div class="metric">Pengeluaran<strong id="expenseTotal"></strong></div><div class="metric">Piutang<strong id="debt"></strong></div><div class="metric">Transaksi<strong id="count"></strong></div></div><div class="panel"><h2>Target cuan bulanan ♡</h2><form id="targetForm"><label>Target bulan terpilih (Rp)<input id="targetInput" type="number" min="0" step="1" required></label><button>Simpan target</button></form><p id="targetText"></p><div class="bar"><span id="targetBar"></span></div></div><div class="panel"><h2>Grafik keuntungan harian</h2><div id="dailyChart"></div></div><div class="panel"><h2>Penjualan per aplikasi</h2><div id="chart"></div></div><button onclick="go('salesPage')">＋ Tambah penjualan</button></section><section id="salesPage" class="hidden"><div class="panel"><h2 id="saleTitle">Tambah penjualan</h2><form id="saleForm"><label>Tanggal<input name="tanggal" type="date" required></label><label>Pilih dari master produk<select id="productPick"><option value="">Isi manual</option></select></label><label>Aplikasi / produk<input name="aplikasi" placeholder="Netflix 1P1U" required></label><div class="grid"><label>Pelanggan<input name="pelanggan"></label><label>Supplier<input name="supplier"></label><label>Modal per unit (Rp)<input name="modal" type="number" min="0" step="1" required></label><label>Harga jual per unit (Rp)<input name="harga_jual" type="number" min="0" step="1" required></label><label>Jumlah<input name="jumlah" type="number" min="1" step="1" value="1" required></label><label>Pembayaran<select name="pembayaran"><option>QRIS</option><option>Mandiri</option><option>Tunai</option><option>Lainnya</option></select></label></div><label>Nomor WhatsApp pelanggan (opsional)<input name="whatsapp" type="tel" placeholder="08xxxxxxxxxx"></label><input type="hidden" name="repeat_of"><label>Status<select name="status"><option>Lunas</option><option>Belum lunas</option></select></label><label>Tanggal expired (opsional)<input type="date" name="expired"></label><label>Catatan<input name="catatan"></label><div class="metric">Estimasi laba kotor<strong id="preview">Rp0</strong></div><div class="row"><button>Simpan transaksi</button><button type="button" class="secondary" onclick="resetSale()">Batal / reset</button></div></form></div><div class="panel"><h2>Riwayat penjualan</h2><input id="search" placeholder="Cari aplikasi atau pelanggan"><div id="salesList"></div></div></section><section id="expensesPage" class="hidden"><div class="panel"><h2 id="expenseTitle">Tambah pengeluaran</h2><form id="expenseForm"><label>Tanggal<input type="date" name="tanggal" required></label><label>Kategori<select name="kategori"><option>Garansi</option><option>Operasional</option><option>Biaya admin</option><option>Lainnya</option></select></label><label>Nominal (Rp)<input name="nominal" type="number" min="0" step="1" required></label><label>Catatan<input name="catatan"></label><div class="row"><button>Simpan pengeluaran</button><button type="button" class="secondary" onclick="resetExpense()">Reset</button></div></form></div><div class="panel"><h2>Riwayat pengeluaran</h2><div id="expensesList"></div></div></section><section id="products" class="hidden"><div class="panel"><h2 id="productTitle">Tambah master produk</h2><form id="productForm"><label>Nama aplikasi<input name="aplikasi" required></label><label>Supplier<input name="supplier"></label><div class="grid"><label>Modal per unit<input name="modal" type="number" min="0" step="1" required></label><label>Harga jual per unit<input name="harga_jual" type="number" min="0" step="1" required></label></div><label>Durasi (hari, opsional)<input name="durasi" type="number" min="1" step="1"></label><div class="row"><button>Simpan produk</button><button type="button" class="secondary" onclick="resetProduct()">Reset</button></div></form></div><div class="panel"><h2>Daftar produk</h2><div id="productList"></div></div></section><section id="expiry" class="hidden"><div class="panel"><h2>Pengingat expired</h2><small>Daftar masa aktif dari semua periode. Ditampilkan saat website dibuka, bukan notifikasi otomatis.</small><div id="expiryStats" class="expiry-stats"></div><input id="expirySearch" placeholder="Cari pelanggan atau aplikasi"><label>Filter masa aktif<select id="expiryFilter"><option value="all">Semua</option><option value="active">Aktif</option><option value="soon">H-3 / hari ini</option><option value="late">Expired</option><option value="history">Sudah order ulang</option></select></label><div id="expiryList"></div></div></section><section id="reports" class="hidden"><div class="panel"><h2>Rekap keuntungan</h2><label>Jenis periode<select id="reportKind"><option value="day">Harian</option><option value="week">Mingguan</option><option value="month" selected>Bulanan</option><option value="year">Tahunan</option></select></label><label>Tanggal acuan<input id="reportDate" type="date"></label><div id="summary"></div></div><div class="panel"><h2>Piutang pelanggan</h2><p><small>Transaksi belum lunas dihitung belum dibayar seluruhnya.</small></p><div id="debtsList"></div></div><div class="panel"><h2>Export laporan bulanan</h2><div class="row"><button onclick="exportCSV('transaksi')">CSV penjualan</button><button onclick="exportCSV('pengeluaran')">CSV pengeluaran</button></div></div></section></main><nav id="nav" class="nav hidden"><button data-page="home" onclick="go('home')">⌂<br>Beranda</button><button data-page="products" onclick="go('products')">♡<br>Produk</button><button data-page="salesPage" onclick="go('salesPage')">＋<br>Penjualan</button><button data-page="expensesPage" onclick="go('expensesPage')">−<br>Biaya</button><button data-page="expiry" onclick="go('expiry')">◷<br>Expired</button><button data-page="reports" onclick="go('reports')">▤<br>Laporan</button></nav><script>
+const $=id=>document.getElementById(id), rp=n=>'Rp'+Number(n).toLocaleString('id-ID'), today=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Jakarta',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()), day=()=>{let p=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Jakarta',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()).split('/');return p.reverse().join('-')};let db=null,local=false,rows=[],expenses=[],editSale=null,editExpense=null;const sale=$('saleForm'),exp=$('expenseForm');const profit=r=>(Number(r.harga_jual)-Number(r.modal))*Number(r.jumlah);const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));function msg(s){$('message').textContent=s}function go(p){for(const x of ['home','salesPage','expensesPage','reports','products','expiry'])$(x).classList.toggle('hidden',x!==p);document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===p));window.scrollTo(0,0)}function resetSale(){editSale=null;sale.reset();sale.elements.tanggal.value=day();$('saleTitle').textContent='Tambah penjualan';preview()}function resetExpense(){editExpense=null;exp.reset();exp.elements.tanggal.value=day();$('expenseTitle').textContent='Tambah pengeluaran'}function preview(){$('preview').textContent=rp(profit(Object.fromEntries(new FormData(sale))))}sale.oninput=preview;function filtered(a){return a.filter(r=>!$('month').value||r.tanggal.startsWith($('month').value))}function entry(r,type){let is=type==='transaksi';return `<div class="entry"><b>${esc(is?r.aplikasi:r.kategori)}</b><div><small>${esc(r.tanggal)} ${esc(is?r.pelanggan:r.catatan)} ${is?' · '+esc(r.status):''}</small></div><p>${is?'Jual '+rp(r.harga_jual*r.jumlah)+' · Modal '+rp(r.modal*r.jumlah)+' · Untung '+rp(profit(r)):rp(r.nominal)}</p><div class="row"><button class="secondary" data-edit="${esc(r.id)}" data-type="${type}">Edit</button><button class="danger" data-delete="${esc(r.id)}" data-type="${type}">Hapus</button>${is&&r.status!=='Lunas'?`<button data-paid="${esc(r.id)}">Lunaskan</button>`:''}</div></div>`}function render(){let a=filtered(rows),b=filtered(expenses),sum=(arr,fn)=>arr.reduce((s,r)=>s+fn(r),0),cost=sum(a,r=>r.modal*r.jumlah),sales=sum(a,r=>r.harga_jual*r.jumlah),e=sum(b,r=>Number(r.nominal)),debt=a.filter(r=>r.status!=='Lunas');for(const [id,v] of Object.entries({cost,sales,gross:sales-cost,expenseTotal:e,net:sales-cost-e,debt:sum(debt,r=>r.harga_jual*r.jumlah)}))$(id).textContent=rp(v);$('count').textContent=a.length;let q=$('search').value.toLowerCase();$('salesList').innerHTML=a.filter(r=>(r.aplikasi+' '+(r.pelanggan||'')).toLowerCase().includes(q)).map(r=>entry(r,'transaksi')).join('')||'<p>Belum ada transaksi.</p>';$('expensesList').innerHTML=b.map(r=>entry(r,'pengeluaran')).join('')||'<p>Belum ada pengeluaran.</p>';$('debtsList').innerHTML=debt.map(r=>entry(r,'transaksi')).join('')||'<p>Tidak ada piutang.</p>';let g=new Map();a.forEach(r=>g.set(r.aplikasi,(g.get(r.aplikasi)||0)+r.harga_jual*r.jumlah));let max=Math.max(1,...g.values());$('chart').innerHTML=[...g].sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<p>${esc(k)} · ${rp(v)}</p><div class="bar"><span style="width:${v/max*100}%"></span></div>`).join('')||'<p>Belum ada penjualan.</p>'}async function load(){if(local){rows=JSON.parse(localStorage.getItem('wf-demo-sales')||'[]');expenses=JSON.parse(localStorage.getItem('wf-demo-exp')||'[]')}else{let results=await Promise.all(['transaksi','pengeluaran'].map(async table=>{let out=[],start=0;while(true){let {data,error}=await db.from(table).select('*').order('tanggal',{ascending:false}).order('id').range(start,start+499);if(error)throw error;out.push(...data);if(data.length<500)return out;start+=500}}));[rows,expenses]=results}render()}async function change(type,id,data,del=false){if(local){let arr=type==='transaksi'?rows:expenses;let next=del?arr.filter(r=>r.id!==id):id?arr.map(r=>r.id===id?{...r,...data}:r):[{...data,id:crypto.randomUUID()},...arr];localStorage.setItem(type==='transaksi'?'wf-demo-sales':'wf-demo-exp',JSON.stringify(next))}else{let t=db.from(type),result=await(del?t.delete().eq('id',id):id?t.update(data).eq('id',id):t.insert(data));if(result.error)throw result.error}await load()}async function submit(e,type){e.preventDefault();let f=e.currentTarget,button=f.querySelector('button');button.disabled=true;try{let d=Object.fromEntries(new FormData(f));for(let k of ['modal','harga_jual','jumlah','nominal'])if(k in d)d[k]=Number(d[k]);if(type==='transaksi'){d.expired=d.expired||null;d.repeat_of=d.repeat_of||null;d.whatsapp=d.whatsapp.trim()||null;}await change(type,type==='transaksi'?editSale:editExpense,d);type==='transaksi'?resetSale():resetExpense();msg('Berhasil disimpan.')}catch(err){msg('Gagal: '+err.message)}finally{button.disabled=false}}sale.onsubmit=e=>submit(e,'transaksi');exp.onsubmit=e=>submit(e,'pengeluaran');document.addEventListener('click',async e=>{let b=e.target.closest('[data-edit],[data-delete],[data-paid]');if(!b)return;let t=b.dataset.type||'transaksi',id=b.dataset.edit||b.dataset.delete||b.dataset.paid;try{if(b.dataset.edit){let r=(t==='transaksi'?rows:expenses).find(x=>x.id===id),f=t==='transaksi'?sale:exp;for(let el of f.elements)if(el.name)el.value=r[el.name]??'';if(t==='transaksi'){$('productPick').value='';editSale=id;$('saleTitle').textContent='Edit penjualan';preview();go('salesPage')}else{editExpense=id;$('expenseTitle').textContent='Edit pengeluaran';go('expensesPage')}}else if(b.dataset.delete){if(confirm('Hapus catatan ini?'))await change(t,id,null,true)}else if(b.dataset.paid)await change(t,id,{status:'Lunas'})}catch(err){msg(err.message)}});$('month').onchange=render;$('search').oninput=render;function exportCSV(t){let a=filtered(t==='transaksi'?rows:expenses),keys=t==='transaksi'?['tanggal','aplikasi','pelanggan','supplier','modal','harga_jual','jumlah','keuntungan','expired','pembayaran','status','catatan']:['tanggal','kategori','nominal','catatan'];let cell=v=>{let s=String(v??'');if(typeof v==='string'&&/^[\s]*[=+@-]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"'};let content='\uFEFF'+[keys.join(','),...a.map(r=>keys.map(k=>cell(k==='keuntungan'?profit(r):r[k])).join(','))].join('\r\n');let u=URL.createObjectURL(new Blob([content],{type:'text/csv;charset=utf-8'})),link=document.createElement('a');link.href=u;link.download=`wity-${t}-${$('month').value||'semua'}.csv`;link.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}async function enter(demo){local=demo;$('month').value=day().slice(0,7);resetSale();resetExpense();await load();$('login').classList.add('hidden');$('app').classList.remove('hidden');$('nav').classList.remove('hidden');$('mode').textContent=demo?'Mode demo lokal: data hanya di browser ini, tanpa perlindungan login. Jangan masukkan data pelanggan asli.':'Database terhubung · akses sesuai akun login';go('home')}function setup(){if(!window.supabase)throw Error('Library Supabase tidak termuat. Periksa internet.');let url=$('url').value.trim(),key=$('key').value.trim();if(key.startsWith('sb_secret_'))throw Error('Gunakan publishable key, bukan secret key.');try{let payload=JSON.parse(atob(key.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));if(payload.role==='service_role')throw Error('Service role tidak boleh digunakan.')}catch(e){if(e.message.includes('Service role'))throw e}db=window.supabase.createClient(url,key,{auth:{storage:localStorage,storageKey:'wity-center-finance-v1',persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});db.auth.onAuthStateChange((event)=>{if(event==='SIGNED_OUT')setTimeout(()=>location.replace('wity-center.html?next=wity-finance.html'),0)});localStorage.setItem('wf-url',url);localStorage.setItem('wf-key',key)}$('connect').onsubmit=async e=>{e.preventDefault();try{setup();let {data,error}=await db.auth.getSession();if(error)throw error;if(data.session)await enter(false);else location.replace('wity-center.html?next=wity-finance.html')}catch(err){$('loginmsg').textContent=err.message}};$('signin').onsubmit=async e=>{e.preventDefault();try{if(!db)setup();let {error}=await db.auth.signInWithPassword({email:$('email').value,password:$('password').value});if(error)throw error;await enter(false);$('password').value=''}catch(err){$('loginmsg').textContent=err.message}};$('demo').onclick=async()=>{try{await enter(true)}catch(e){$('loginmsg').textContent=e.message}};$('logout').onclick=()=>location.assign('wity-center.html?logout=1');$('url').value='https://bnsqqutyjcanwcsgjije.supabase.co';$('key').value='sb_publishable_rxWOBL9djjLRmk7PakuLng_l3Ni3o8w';$('connect').classList.add('hidden');$('demo').classList.add('hidden');// V2 additions
+let products=[],targets=[],editProduct=null;
+const pf=$('productForm');
+function resetProduct(){editProduct=null;pf.reset();$('productTitle').textContent='Tambah master produk'}
+function datePlus(d,n){let x=new Date(d+'T00:00:00Z');x.setUTCDate(x.getUTCDate()+n);return x.toISOString().slice(0,10)}
+function applyExpiry(){let p=products.find(x=>x.id===$('productPick').value);if(p?.durasi&&sale.elements.tanggal.value)sale.elements.expired.value=datePlus(sale.elements.tanggal.value,Number(p.durasi))}
+$('productPick').onchange=()=>{let p=products.find(x=>x.id===$('productPick').value);if(!p)return;for(let k of ['aplikasi','supplier','modal','harga_jual'])sale.elements[k].value=p[k]??'';sale.elements.expired.value='';applyExpiry();preview()};sale.elements.tanggal.addEventListener('change',applyExpiry);
+async function fetchExtra(t){let out=[];for(let start=0;;start+=500){let {data,error}=await db.from(t).select('*').order('id').range(start,start+499);if(error)throw error;out.push(...data);if(data.length<500)return out}}
+const baseLoad=load;load=async function(){if(local){products=JSON.parse(localStorage.getItem('wf-demo-products')||'[]');targets=JSON.parse(localStorage.getItem('wf-demo-targets')||'[]')}else{[products,targets]=await Promise.all([fetchExtra('master_produk'),fetchExtra('target_cuan')])}await baseLoad()};
+const baseRender=render;render=function(){baseRender();renderV2()};
+const baseReset=resetSale;resetSale=function(){baseReset();$('productPick').value=''};
+function renderV2(){let chosen=$('productPick').value;$('productPick').innerHTML='<option value="">Isi manual</option>'+products.slice().sort((a,b)=>a.aplikasi.localeCompare(b.aplikasi)||a.harga_jual-b.harga_jual).map(p=>`<option value="${esc(p.id)}">${esc(p.aplikasi)} · ${rp(p.harga_jual)}</option>`).join('');$('productPick').value=chosen;
+$('productList').innerHTML=products.slice().sort((a,b)=>a.aplikasi.localeCompare(b.aplikasi)).map(p=>`<div class="entry"><b>${esc(p.aplikasi)}</b><p><small>${esc(p.supplier)} · ${p.durasi?esc(p.durasi)+' hari':'Durasi bebas'}</small></p><div class="grid"><div class="metric">Modal<strong>${rp(p.modal)}</strong></div><div class="metric">Jual<strong>${rp(p.harga_jual)}</strong></div></div><p>Untung per unit: <b>${rp(p.harga_jual-p.modal)}</b></p><div class="row"><button class="secondary" data-pe="${esc(p.id)}">Edit</button><button class="danger" data-pd="${esc(p.id)}">Hapus</button></div></div>`).join('')||'<p>Belum ada produk.</p>';
+let a=filtered(rows),b=filtered(expenses),net=a.reduce((s,r)=>s+profit(r),0)-b.reduce((s,r)=>s+Number(r.nominal),0),period=$('month').value+'-01',target=Number(targets.find(t=>t.periode===period)?.nominal||0);$('targetInput').value=target||'';$('targetText').textContent=target?rp(net)+' / '+rp(target)+' · '+(net/target*100).toFixed(1)+'% · Sisa '+rp(Math.max(0,target-net)):'Belum ada target bulan ini.';$('targetBar').style.width=(target?Math.max(0,Math.min(100,net/target*100)):0)+'%';
+let g=new Map();a.forEach(r=>g.set(r.tanggal,(g.get(r.tanggal)||0)+profit(r)));b.forEach(r=>g.set(r.tanggal,(g.get(r.tanggal)||0)-Number(r.nominal)));let max=Math.max(1,...[...g.values()].map(Math.abs));$('dailyChart').innerHTML=[...g].sort().map(([k,v])=>`<p>${esc(k)} · ${rp(v)}</p><div class="bar"><span style="width:${Math.abs(v)/max*100}%;${v<0?'background:#d87591':''}"></span></div>`).join('')||'<p>Belum ada data.</p>';
+renderExpiry();renderSummary()}
+function renderSummary(){let d=$('reportDate').value||day(),kind=$('reportKind').value,start=d,end=d;if(kind==='week'){let w=(new Date(d+'T00:00:00Z').getUTCDay()+6)%7;start=datePlus(d,-w);end=datePlus(start,6)}if(kind==='month'){start=d.slice(0,7)+'-01';let x=new Date(start+'T00:00:00Z');x.setUTCMonth(x.getUTCMonth()+1);end=datePlus(x.toISOString().slice(0,10),-1)}if(kind==='year'){start=d.slice(0,4)+'-01-01';end=d.slice(0,4)+'-12-31'}let a=rows.filter(r=>r.tanggal>=start&&r.tanggal<=end),b=expenses.filter(r=>r.tanggal>=start&&r.tanggal<=end),om=a.reduce((s,r)=>s+r.harga_jual*r.jumlah,0),mo=a.reduce((s,r)=>s+r.modal*r.jumlah,0),bi=b.reduce((s,r)=>s+Number(r.nominal),0);$('summary').innerHTML=`<p>${start} s/d ${end}</p><div class="grid">${[['Omzet',om],['Modal',mo],['Biaya',bi],['Laba bersih',om-mo-bi]].map(([k,v])=>`<div class="metric">${k}<strong>${rp(v)}</strong></div>`).join('')}</div><p>${a.length} transaksi</p>`}
+$('reportDate').value=day();$('reportKind').onchange=$('reportDate').onchange=renderSummary;
+async function productSave(id,d,del=false){if(local){products=del?products.filter(p=>p.id!==id):id?products.map(p=>p.id===id?{...p,...d}:p):[...products,{...d,id:crypto.randomUUID()}];localStorage.setItem('wf-demo-products',JSON.stringify(products))}else{let t=db.from('master_produk'),{error}=await(del?t.delete().eq('id',id):id?t.update(d).eq('id',id):t.insert(d));if(error)throw error}await load()}
+pf.onsubmit=async e=>{e.preventDefault();let btn=pf.querySelector('button');btn.disabled=true;try{let d=Object.fromEntries(new FormData(pf));d.modal=Number(d.modal);d.harga_jual=Number(d.harga_jual);d.durasi=d.durasi?Number(d.durasi):null;await productSave(editProduct,d);resetProduct();msg('Produk berhasil disimpan.')}catch(e){msg('Gagal: '+e.message)}finally{btn.disabled=false}};
+document.addEventListener('click',async e=>{let b=e.target.closest('[data-pe],[data-pd]');if(!b)return;try{if(b.dataset.pe){let p=products.find(x=>x.id===b.dataset.pe);editProduct=p.id;for(let el of pf.elements)if(el.name)el.value=p[el.name]??'';$('productTitle').textContent='Edit master produk';go('products')}else if(confirm('Hapus master produk? Transaksi lama tetap ada.'))await productSave(b.dataset.pd,null,true)}catch(e){msg(e.message)}});
+$('targetForm').onsubmit=async e=>{e.preventDefault();let btn=e.currentTarget.querySelector('button');btn.disabled=true;try{let periode=$('month').value+'-01',nominal=Number($('targetInput').value);if(!$('month').value)throw Error('Pilih bulan terlebih dahulu');let old=targets.find(t=>t.periode===periode);if(local){targets=targets.filter(t=>t.periode!==periode);targets.push({periode,nominal});localStorage.setItem('wf-demo-targets',JSON.stringify(targets))}else{let t=db.from('target_cuan'),{error}=await(old?t.update({nominal}).eq('id',old.id):t.insert({periode,nominal}));if(error)throw error}await load();msg('Target berhasil disimpan.')}catch(e){msg(e.message)}finally{btn.disabled=false}};
+$('month').onchange=render;$('search').oninput=render;
+
+function expiryDays(r){return Math.round((Date.parse(r.expired)-Date.parse(day()))/86400000)}
+function renderExpiry(){const renewed=new Set(rows.map(r=>r.repeat_of).filter(Boolean)), all=rows.filter(r=>r.expired), current=all.filter(r=>!renewed.has(r.id)), status=r=>expiryDays(r)<0?'late':expiryDays(r)<=3?'soon':'active';
+$('expiryStats').innerHTML=[['Aktif','active'],['Hampir habis','soon'],['Expired','late']].map(([label,k])=>`<div class="${k}-exp"><strong>${current.filter(r=>status(r)===k).length}</strong>${label}</div>`).join('');
+let f=$('expiryFilter').value,q=$('expirySearch').value.toLowerCase().trim();let list=(f==='history'?all.filter(r=>renewed.has(r.id)):current.filter(r=>f==='all'||status(r)===f)).filter(r=>`${r.aplikasi} ${r.pelanggan||''}`.toLowerCase().includes(q)).sort((a,b)=>a.expired.localeCompare(b.expired));
+$('expiryList').innerHTML=list.map(r=>{let n=expiryDays(r),k=status(r),label=n<0?'Expired '+(-n)+' hari':n===0?'Expired hari ini':n+' hari lagi';return `<div class="expiry-card"><b>${esc(r.aplikasi)}</b><p>${esc(r.pelanggan||'Tanpa nama')}</p><small>Expired: ${esc(r.expired)}</small><p><span class="expiry-chip ${k}-exp">${f==='history'?'Sudah order ulang':label}</span></p>${f==='history'?'':`<div class="row"><button class="secondary" data-repeat="${esc(r.id)}">Order Ulang</button><button class="wa" data-wa="${esc(r.id)}">WhatsApp</button></div>`}</div>`}).join('')||'<p>Tidak ada data sesuai filter.</p>'}
+$('expirySearch').oninput=renderExpiry;$('expiryFilter').onchange=renderExpiry;
+document.addEventListener('click',e=>{let b=e.target.closest('[data-repeat],[data-wa]');if(!b)return;let r=rows.find(x=>x.id===(b.dataset.repeat||b.dataset.wa));if(!r)return;if(b.dataset.repeat){resetSale();let p=products.find(x=>x.aplikasi===r.aplikasi&&x.supplier===r.supplier)||products.find(x=>x.aplikasi===r.aplikasi);for(let k of ['aplikasi','supplier','modal','harga_jual'])sale.elements[k].value=(p||r)[k]??'';for(let k of ['pelanggan','whatsapp','jumlah','pembayaran'])sale.elements[k].value=r[k]??'';sale.elements.repeat_of.value=r.id;sale.elements.status.value='Belum lunas';if(p)$('productPick').value=p.id;let duration=Number(p?.durasi)||Math.round((Date.parse(r.expired)-Date.parse(r.tanggal))/86400000);if(duration>0)sale.elements.expired.value=datePlus(day(),duration);$('saleTitle').textContent='Order Ulang — transaksi baru';preview();go('salesPage');msg('Periksa harga, pembayaran dan tanggal sebelum menyimpan.');}else{let phone=r.whatsapp||prompt('Masukkan nomor WhatsApp pelanggan (08… atau 62…)');if(!phone)return;phone=phone.replace(/[^0-9]/g,'');if(phone.startsWith('0'))phone='62'+phone.slice(1);if(!/^\d{8,15}$/.test(phone)){msg('Nomor WhatsApp tidak valid.');return}let n=expiryDays(r),text=`Hii bestie! 💗 Masa aktif ${r.aplikasi} kamu ${n<0?'sudah habis':n===0?'habis hari ini':'tinggal '+n+' hari lagi'} nih (expired ${r.expired}). Mau order lagi, kak? ✨`;window.open('https://wa.me/'+phone+'?text='+encodeURIComponent(text),'_blank','noopener,noreferrer')}});
+// V3 SALDO DAN PENARIKAN
+let withdrawals=[],reservePercent=10;
+
+$('home').querySelector('.hero').insertAdjacentHTML('afterend',`
+<div class="panel">
+<h2>Saldo keuangan ♡</h2>
+<small>Perhitungan berdasarkan periode laporan</small>
+<div class="grid">
+<div class="metric">Cadangan garansi
+<strong id="v3Reserve">Rp0</strong></div>
+<div class="metric">Sudah ditarik
+<strong id="v3Withdraw">Rp0</strong></div>
+</div>
+<div class="hero" style="margin-top:10px">
+<small>Keuntungan tersedia</small>
+<strong id="v3Balance">Rp0</strong>
+</div>
+<form id="reserveForm" style="margin-top:14px">
+<label>Cadangan garansi (%)
+<input id="reserveInput" type="number" min="0" max="100" required>
+</label>
+<button>Simpan pengaturan</button>
+</form>
+</div>
+
+<div class="panel">
+<h2>Penarikan keuntungan</h2>
+<form id="withdrawForm">
+<label>Tanggal
+<input name="tanggal" type="date" required>
+</label>
+<label>Nominal penarikan
+<input name="nominal" type="number" min="1" required>
+</label>
+<label>Catatan
+<input name="catatan" placeholder="Keperluan pribadi">
+</label>
+<button>Simpan penarikan</button>
+</form>
+<h2>Riwayat penarikan</h2>
+<div id="withdrawList"></div>
+</div>
+`);
+
+const loadV2=load;
+load=async function(){
+if(!local){
+let [w,s]=await Promise.all([
+fetchExtra('penarikan'),
+db.from('pengaturan').select('*')
+]);
+if(s.error)throw s.error;
+withdrawals=w;
+reservePercent=Number(s.data[0]?.persen_garansi??10);
+}
+$('reserveInput').value=reservePercent;
+$('withdrawForm').elements.tanggal.value=day();
+await loadV2();
+};
+
+function renderFinanceV3(){
+let a=filtered(rows),b=filtered(expenses);
+let net=a.reduce((s,r)=>s+profit(r),0)
+-b.reduce((s,r)=>s+Number(r.nominal),0);
+let reserve=Math.round(Math.max(0,net)*reservePercent/100);
+let w=filtered(withdrawals);
+let total=w.reduce((s,r)=>s+Number(r.nominal),0);
+
+$('v3Reserve').textContent=rp(reserve);
+$('v3Withdraw').textContent=rp(total);
+$('v3Balance').textContent=rp(net-reserve-total);
+
+$('withdrawList').innerHTML=w.map(r=>`
+<div class="entry">
+<b>${rp(r.nominal)}</b>
+<p>${esc(r.tanggal)} · ${esc(r.catatan||'Penarikan pribadi')}</p>
+<button class="danger" data-wdelete="${esc(r.id)}">Hapus</button>
+</div>
+`).join('')||'<p>Belum ada penarikan.</p>';
+}
+
+const renderV3Base=render;
+render=function(){
+renderV3Base();
+renderFinanceV3();
+};
+$('month').onchange=render;
+
+$('reserveForm').onsubmit=async e=>{
+e.preventDefault();
+if(local)return;
+let btn=e.currentTarget.querySelector('button');
+btn.disabled=true;
+try{
+let persen=Number($('reserveInput').value);
+let {data,error}=await db.auth.getUser();
+if(error)throw error;
+let result=await db.from('pengaturan').upsert({
+owner_id:data.user.id,
+persen_garansi:persen
+});
+if(result.error)throw result.error;
+await load();
+msg('Pengaturan berhasil disimpan.');
+}catch(err){msg(err.message)}
+finally{btn.disabled=false}
+};
+
+$('withdrawForm').onsubmit=async e=>{
+e.preventDefault();
+if(local)return;
+let f=e.currentTarget,btn=f.querySelector('button');
+btn.disabled=true;
+try{
+let d=Object.fromEntries(new FormData(f));
+d.nominal=Number(d.nominal);
+let {error}=await db.from('penarikan').insert(d);
+if(error)throw error;
+f.reset();
+await load();
+msg('Penarikan berhasil disimpan.');
+}catch(err){msg(err.message)}
+finally{btn.disabled=false}
+};
+
+document.addEventListener('click',async e=>{
+let b=e.target.closest('[data-wdelete]');
+if(!b||local)return;
+if(!confirm('Hapus catatan penarikan ini?'))return;
+try{
+let {error}=await db.from('penarikan')
+.delete().eq('id',b.dataset.wdelete);
+if(error)throw error;
+await load();
+msg('Penarikan berhasil dihapus.');
+}catch(err){msg(err.message)}
+});
+  // Tampilan saldo tanpa cadangan garansi
+$('v3Reserve').closest('.metric').remove();
+$('reserveForm').remove();
+
+reservePercent=0;
+
+const financeSimple=renderFinanceV3;
+renderFinanceV3=function(){
+let net=filtered(rows).reduce((s,r)=>s+profit(r),0)
+-filtered(expenses).reduce((s,r)=>s+Number(r.nominal),0);
+
+let w=filtered(withdrawals);
+let total=w.reduce((s,r)=>s+Number(r.nominal),0);
+
+$('v3Withdraw').textContent=rp(total);
+$('v3Balance').textContent=rp(net-total);
+
+$('withdrawList').innerHTML=w.map(r=>`
+<div class="entry">
+<b>${rp(r.nominal)}</b>
+<p>${esc(r.tanggal)} · ${esc(r.catatan||'Penarikan pribadi')}</p>
+<button class="danger" data-wdelete="${esc(r.id)}">Hapus</button>
+</div>
+`).join('')||'<p>Belum ada penarikan.</p>';
+};
+
+const withdrawPanel=$('withdrawForm').closest('.panel');
+
+const withdrawDialog=document.createElement('dialog');
+withdrawDialog.style.cssText='width:92%;max-width:450px;border:0;border-radius:20px;padding:16px;background:#faf6ff;color:#49365b;max-height:85vh;overflow:auto';
+
+document.body.appendChild(withdrawDialog);
+withdrawDialog.appendChild(withdrawPanel);
+
+withdrawDialog.insertAdjacentHTML('afterbegin',`
+<button class="secondary" style="float:right"
+onclick="this.closest('dialog').close()">✕</button>
+`);
+
+$('v3Balance').closest('.hero').insertAdjacentHTML('afterend',`
+<button style="width:100%;margin-top:12px"
+onclick="withdrawDialog.showModal()">
+＋ Tarik keuntungan
+</button>
+`);
+
+// Penyesuaian pemuatan pengaturan
+const simpleLoad=load;
+load=async function(){
+let temp=document.createElement('input');
+temp.id='reserveInput';
+temp.hidden=true;
+document.body.appendChild(temp);
+try{await simpleLoad()}
+finally{temp.remove();reservePercent=0}
+};
+  // V3 LANJUTAN WITY FINANCE
+
+// 1. Ringkas tampilan saldo
+const oldHero=$('net').closest('.hero');
+const saldoPanel=$('v3Balance').closest('.panel');
+const saldoGrid=saldoPanel.querySelector('.grid');
+
+saldoGrid.insertAdjacentHTML('afterbegin',`
+<div class="metric">Laba bersih</div>
+`);
+saldoGrid.firstElementChild.appendChild($('net'));
+oldHero.remove();
+
+saldoPanel.prepend($('v3Balance').closest('.hero'));
+$('v3Balance').closest('.hero').style.margin='0 0 12px';
+saldoPanel.querySelector('h2').style.marginTop='12px';
+
+
+// 2. Pengingat expired di beranda
+saldoPanel.insertAdjacentHTML('afterend',`
+<div class="panel">
+<h2>Pengingat pelanggan ♡</h2>
+<div class="expiry-stats">
+<div class="late-exp">
+<strong id="homeExpired">0</strong>Hari ini
+</div>
+<div class="soon-exp">
+<strong id="homeTomorrow">0</strong>Besok
+</div>
+<div class="active-exp">
+<strong id="homeSoon">0</strong>H-2 / H-3
+</div>
+</div>
+<button class="secondary" style="width:100%"
+onclick="go('expiry')">
+Lihat semua expired
+</button>
+</div>
+
+<div class="panel">
+<h2>Garansi pelanggan ♡</h2>
+<div class="grid">
+<div class="metric">Diproses agen
+<strong id="gPending">0</strong></div>
+<div class="metric">Selesai
+<strong id="gDone">0</strong></div>
+</div>
+<button style="width:100%;margin-top:12px"
+onclick="gDialog.showModal()">
+Kelola garansi
+</button>
+</div>
+`);
+
+
+// 3. Pilihan pelanggan lama
+sale.elements.pelanggan.closest('label')
+.insertAdjacentHTML('beforebegin',`
+<label>Pilih pelanggan lama
+<select id="customerPick">
+<option value="">Pelanggan baru</option>
+</select>
+</label>
+`);
+
+$('customerPick').onchange=()=>{
+let r=rows.find(x=>x.id===$('customerPick').value);
+if(!r)return;
+sale.elements.pelanggan.value=r.pelanggan||'';
+sale.elements.whatsapp.value=r.whatsapp||'';
+};
+
+const customerReset=resetSale;
+resetSale=function(){
+customerReset();
+$('customerPick').value='';
+};
+
+
+// 4. Popup garansi pelanggan
+let warranties=[];
+let warrantyEdit=null;
+
+const gDialog=document.createElement('dialog');
+gDialog.style.cssText='width:94%;max-width:480px;border:0;border-radius:20px;padding:16px;background:#faf6ff;color:#49365b;max-height:85vh;overflow:auto';
+
+gDialog.innerHTML=`
+<button class="secondary" style="float:right"
+onclick="gDialog.close()">✕</button>
+
+<h2>Garansi pelanggan ♡</h2>
+<small>Garansi ditangani oleh agen pusat.</small>
+
+<div class="panel">
+<form id="gForm">
+<label>Tanggal pengajuan
+<input name="tanggal" type="date" required>
+</label>
+<label>Pilih riwayat order
+<select id="gCustomer">
+<option value="">Isi manual</option>
+</select>
+</label>
+<label>Nama pelanggan
+<input name="pelanggan" required>
+</label>
+<label>Aplikasi
+<input name="aplikasi" required>
+</label>
+<label>Nomor WhatsApp
+<input name="whatsapp" type="tel">
+</label>
+<label>Status garansi
+<select name="status">
+<option value="Diproses">Diproses agen</option>
+<option value="Selesai">Selesai dikirim</option>
+<option value="Ditolak">Ditolak agen</option>
+</select>
+</label>
+<label>Catatan kendala
+<input name="catatan" placeholder="Contoh: akun logout">
+</label>
+<button>Simpan garansi</button>
+<button type="button" class="secondary"
+id="gReset">Reset</button>
+</form>
+<p id="gMessage"></p>
+</div>
+<h2>Riwayat garansi</h2>
+<div id="gList"></div>
+`;
+
+document.body.appendChild(gDialog);
+
+const gf=$('gForm');
+
+function resetWarranty(){
+warrantyEdit=null;
+gf.reset();
+gf.elements.tanggal.value=day();
+}
+
+$('gReset').onclick=resetWarranty;
+resetWarranty();
+
+$('gCustomer').onchange=()=>{
+let r=rows.find(x=>x.id===$('gCustomer').value);
+if(!r)return;
+for(let k of ['pelanggan','aplikasi','whatsapp']){
+gf.elements[k].value=r[k]||'';
+}
+};
+
+function renderWarranty(){
+$('gPending').textContent=warranties.filter(
+r=>r.status==='Diproses').length;
+
+$('gDone').textContent=warranties.filter(
+r=>r.status==='Selesai').length;
+
+$('gList').innerHTML=warranties.slice()
+.sort((a,b)=>b.tanggal.localeCompare(a.tanggal))
+.map(r=>`
+<div class="expiry-card">
+<b>${esc(r.pelanggan)}</b>
+<p>${esc(r.aplikasi)}</p>
+<small>${esc(r.tanggal)}</small>
+<p>${esc(r.catatan||'')}</p>
+<span class="expiry-chip ${
+r.status==='Selesai'?'active-exp':
+r.status==='Ditolak'?'late-exp':'soon-exp'
+}">${esc(r.status)}</span>
+<div class="row" style="margin-top:12px">
+<button class="secondary"
+data-gedit="${esc(r.id)}">Edit</button>
+<button class="danger"
+data-gdelete="${esc(r.id)}">Hapus</button>
+</div>
+</div>
+`).join('')||'<p>Belum ada pengajuan garansi.</p>';
+}
+
+async function loadWarranty(){
+if(local)return;
+warranties=await fetchExtra('garansi');
+renderWarranty();
+}
+
+gf.onsubmit=async e=>{
+e.preventDefault();
+if(local)return;
+let btn=gf.querySelector('button');
+btn.disabled=true;
+try{
+let d=Object.fromEntries(new FormData(gf));
+let t=db.from('garansi');
+let result=await(warrantyEdit?
+t.update(d).eq('id',warrantyEdit):
+t.insert({...d,biaya:0}));
+if(result.error)throw result.error;
+resetWarranty();
+await loadWarranty();
+$('gMessage').textContent='Garansi berhasil disimpan.';
+}catch(err){
+$('gMessage').textContent=err.message;
+}finally{
+btn.disabled=false;
+}
+};
+
+document.addEventListener('click',async e=>{
+let b=e.target.closest('[data-gedit],[data-gdelete]');
+if(!b||local)return;
+try{
+if(b.dataset.gedit){
+let r=warranties.find(x=>x.id===b.dataset.gedit);
+warrantyEdit=r.id;
+for(let el of gf.elements){
+if(el.name)el.value=r[el.name]??'';
+}
+gf.scrollIntoView({behavior:'smooth'});
+}else if(confirm('Hapus riwayat garansi ini?')){
+let {error}=await db.from('garansi')
+.delete().eq('id',b.dataset.gdelete);
+if(error)throw error;
+resetWarranty();
+await loadWarranty();
+}
+}catch(err){
+$('gMessage').textContent=err.message;
+}
+});
+
+
+// 5. Perbarui data otomatis
+function renderExtras(){
+let renewed=new Set(rows.map(r=>r.repeat_of).filter(Boolean));
+let active=rows.filter(r=>r.expired&&!renewed.has(r.id));
+
+$('homeExpired').textContent=active.filter(
+r=>expiryDays(r)===0).length;
+
+$('homeTomorrow').textContent=active.filter(
+r=>expiryDays(r)===1).length;
+
+$('homeSoon').textContent=active.filter(
+r=>expiryDays(r)>=2&&expiryDays(r)<=3).length;
+
+let unique=new Map();
+
+rows.slice().sort((a,b)=>b.tanggal.localeCompare(a.tanggal))
+.forEach(r=>{
+if(!r.pelanggan?.trim())return;
+let key=r.pelanggan.trim().toLowerCase()+'|'+
+(r.whatsapp||'').replace(/\D/g,'');
+if(!unique.has(key))unique.set(key,r);
+});
+
+let selected=$('customerPick').value;
+
+$('customerPick').innerHTML=
+'<option value="">Pelanggan baru</option>'+
+[...unique.values()].sort((a,b)=>
+a.pelanggan.localeCompare(b.pelanggan))
+.map(r=>`<option value="${esc(r.id)}">
+${esc(r.pelanggan)} · ${esc(r.whatsapp||'Tanpa WA')}
+</option>`).join('');
+
+$('customerPick').value=selected;
+
+let gs=$('gCustomer').value;
+$('gCustomer').innerHTML=
+'<option value="">Isi manual</option>'+
+rows.filter(r=>r.pelanggan).map(r=>
+`<option value="${esc(r.id)}">
+${esc(r.pelanggan)} · ${esc(r.aplikasi)}
+</option>`).join('');
+
+$('gCustomer').value=gs;
+renderWarranty();
+}
+
+const extrasRender=render;
+render=function(){
+extrasRender();
+renderExtras();
+};
+
+$('month').onchange=render;
+
+const extrasLoad=load;
+load=async function(){
+await extrasLoad();
+try{await loadWarranty()}
+catch(err){msg('Garansi: '+err.message)}
+};
+  // WITY FINANCE V4 COMPACT EDITION
+const compactStyle=document.createElement('style');
+compactStyle.textContent=`
+body{font-size:13px}
+main{padding:10px 10px 75px}
+header{gap:8px;margin-bottom:10px}
+header h1{font-size:21px}
+header small{font-size:10px}
+.avatar{width:40px;height:40px;border-radius:13px}
+.avatar svg{width:38px;height:38px}
+.panel{
+padding:10px;
+margin:7px 0;
+border-radius:13px;
+}
+h2{font-size:14px;margin:4px 0 8px}
+p{margin:6px 0;line-height:1.4}
+small{font-size:11px}
+label{font-size:11px;gap:4px}
+form{gap:8px}
+input,select{
+padding:7px 9px;
+font-size:16px;
+border-radius:8px;
+min-height:36px;
+}
+button{
+font-size:12px;
+padding:8px 10px;
+border-radius:9px;
+min-height:34px;
+}
+.grid{gap:6px}
+.metric{padding:9px;border-radius:10px;font-size:11px}
+.metric strong{font-size:15px;margin-top:3px}
+.hero{padding:14px;border-radius:14px}
+.hero strong{font-size:25px;margin:4px 0}
+.hero small{font-size:11px}
+#home>.panel.grid{
+grid-template-columns:repeat(3,minmax(0,1fr));
+}
+#home>.panel.grid .metric{
+padding:7px 5px;
+}
+#home>.panel.grid strong{
+font-size:clamp(11px,3.4vw,16px);
+}
+.entry{padding:8px 0}
+.entry b{font-size:13px}
+.entry p{font-size:12px;margin:4px 0}
+.entry .row{gap:5px}
+.entry .row button{
+font-size:11px;
+padding:6px 10px;
+}
+.expiry-card{
+padding:9px;
+margin:7px 0;
+border-radius:11px;
+}
+.expiry-card p{margin:4px 0}
+.expiry-chip{font-size:10px;padding:4px 8px}
+.expiry-stats{gap:5px;margin:8px 0}
+.expiry-stats div{padding:6px 3px;font-size:10px}
+.expiry-stats strong{font-size:18px}
+.expiry-card .row button{font-size:11px}
+.nav{padding:5px 3px max(5px,env(safe-area-inset-bottom))}
+.nav button{font-size:10px;padding:6px 2px}
+.notice{font-size:10px;padding:6px}
+.bar{height:7px}
+dialog{
+width:94%!important;
+max-width:460px!important;
+max-height:85vh!important;
+padding:10px!important;
+border:0;
+border-radius:15px!important;
+background:#faf6ff;
+color:#49365b;
+overflow:auto;
+}
+dialog::backdrop{background:#30203e80}
+dialog .panel{box-shadow:none}
+.compact-head{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:8px;
+margin-bottom:8px;
+}
+.compact-head h2{margin:0}
+.compact-close{float:right}
+#productList .entry .grid{
+grid-template-columns:repeat(2,minmax(0,1fr));
+}
+#productList .metric{padding:6px}
+#summary .metric strong{font-size:16px}
+.compact-saldo .metric{
+background:#ffffff20!important;
+color:white;
+}
+.compact-saldo .metric strong{
+font-size:16px;
+}
+.compact-saldo button{
+background:#ffffff25;
+color:white;
+}
+.compact-saldo #v3Balance{
+font-size:27px;
+}
+`;
+document.head.appendChild(compactStyle);
+
+
+// 1. Saldo beranda dalam satu kartu
+const cSaldo=$('v3Balance').closest('.panel');
+const cHero=$('v3Balance').closest('.hero');
+const cGrid=cSaldo.querySelector('.grid');
+const cTarik=cSaldo.querySelector('button');
+
+cHero.classList.add('compact-saldo');
+cHero.appendChild(cGrid);
+
+if(cTarik)cHero.appendChild(cTarik);
+
+const cTitle=cSaldo.querySelector('h2');
+if(cTitle)cTitle.hidden=true;
+
+cSaldo.style.padding='0';
+cSaldo.style.background='transparent';
+cSaldo.style.border='0';
+cSaldo.style.boxShadow='none';
+cHero.style.margin='0';
+
+
+// 2. Buat form tambah/edit menjadi popup
+function compactPopup(page,formId,title,buttonText){
+let section=$(page);
+let form=$(formId);
+let panel=form.closest('.panel');
+let dialog=document.createElement('dialog');
+
+dialog.innerHTML=`
+<button type="button"
+class="secondary compact-close">✕</button>
+`;
+
+document.body.appendChild(dialog);
+dialog.appendChild(panel);
+
+dialog.querySelector('.compact-close')
+.onclick=()=>dialog.close();
+
+let listPanel=section.querySelector('.panel');
+let heading=listPanel.querySelector('h2');
+
+let head=document.createElement('div');
+head.className='compact-head';
+
+heading.textContent=title;
+listPanel.prepend(head);
+head.appendChild(heading);
+
+let btn=document.createElement('button');
+btn.textContent=buttonText;
+head.appendChild(btn);
+
+btn.onclick=()=>{
+if(formId==='saleForm')resetSale();
+if(formId==='productForm')resetProduct();
+if(formId==='expenseForm')resetExpense();
+if(!dialog.open)dialog.showModal();
+};
+
+return dialog;
+}
+
+const cProduct=compactPopup(
+'products','productForm',
+'Master produk ♡','＋ Produk'
+);
+
+const cSale=compactPopup(
+'salesPage','saleForm',
+'Penjualan ♡','＋ Transaksi'
+);
+
+const cExpense=compactPopup(
+'expensesPage','expenseForm',
+'Pengeluaran ♡','＋ Biaya'
+);
+
+
+// 3. Hubungkan tombol edit dan order ulang
+document.addEventListener('click',e=>{
+let b=e.target.closest(
+'[data-edit],[data-pe],[data-repeat]'
+);
+if(!b)return;
+
+let d=null;
+
+if(b.hasAttribute('data-pe'))d=cProduct;
+
+if(b.hasAttribute('data-repeat'))d=cSale;
+
+if(b.dataset.type==='transaksi')d=cSale;
+
+if(b.dataset.type==='pengeluaran')d=cExpense;
+
+if(d&&!d.open)d.showModal();
+});
+
+const cResetSale=resetSale;
+resetSale=function(){
+cResetSale();
+if(cSale.open)cSale.close();
+};
+
+const cResetProduct=resetProduct;
+resetProduct=function(){
+cResetProduct();
+if(cProduct.open)cProduct.close();
+};
+
+const cResetExpense=resetExpense;
+resetExpense=function(){
+cResetExpense();
+if(cExpense.open)cExpense.close();
+};
+
+let cHomeAdd=$('home').querySelector(
+'button[onclick="go(\'salesPage\')"]'
+);
+
+if(cHomeAdd){
+cHomeAdd.onclick=()=>{
+resetSale();
+go('salesPage');
+cSale.showModal();
+};
+}
+
+
+// 4. Pencarian master produk
+$('productList').insertAdjacentHTML(
+'beforebegin',`
+<input id="compactProductSearch"
+placeholder="Cari aplikasi..."
+style="margin-bottom:6px">
+`
+);
+
+function compactProductFilter(){
+let q=$('compactProductSearch')
+.value.toLowerCase().trim();
+
+$('productList').querySelectorAll('.entry')
+.forEach(el=>{
+el.hidden=!el.textContent.toLowerCase().includes(q);
+});
+}
+
+$('compactProductSearch').oninput=
+compactProductFilter;
+
+
+// 5. Filter status pembayaran
+$('search').insertAdjacentHTML('afterend',`
+<select id="compactPaymentFilter"
+style="margin-top:6px">
+<option value="all">Semua pembayaran</option>
+<option value="paid">Lunas</option>
+<option value="unpaid">Belum lunas</option>
+</select>
+`);
+
+function compactPaymentFilter(){
+let f=$('compactPaymentFilter').value;
+
+$('salesList').querySelectorAll('.entry')
+.forEach(el=>{
+let unpaid=!!el.querySelector('[data-paid]');
+el.hidden=!(
+f==='all'||
+(f==='paid'&&!unpaid)||
+(f==='unpaid'&&unpaid)
+);
+});
+}
+
+$('compactPaymentFilter').onchange=
+compactPaymentFilter;
+
+
+// 6. Total pengeluaran
+$('expensesList').insertAdjacentHTML(
+'beforebegin',`
+<div class="metric" style="margin:6px 0">
+Total pengeluaran periode ini
+<strong id="compactExpenseTotal">Rp0</strong>
+</div>
+`
+);
+
+
+// 7. Ringkas target cuan
+$('targetForm').style.display='grid';
+$('targetForm').style.gridTemplateColumns='1fr auto';
+$('targetForm').style.alignItems='end';
+
+
+// 8. Perbarui tampilan compact
+const cRender=render;
+
+render=function(){
+cRender();
+compactProductFilter();
+compactPaymentFilter();
+
+$('compactExpenseTotal').textContent=rp(
+filtered(expenses).reduce(
+(s,r)=>s+Number(r.nominal),0
+)
+);
+};
+
+$('month').onchange=render;
+$('search').oninput=render;
+  // WITY FINANCE V5 ULTRA COMPACT
+
+const ultraStyle=document.createElement('style');
+
+ultraStyle.textContent=`
+body{
+font-size:12px;
+background:#faf6ff;
+}
+main{
+padding:8px 9px 65px;
+}
+header{
+gap:7px;
+margin-bottom:5px;
+}
+header h1{
+font-size:19px;
+}
+header small{
+font-size:10px;
+}
+.avatar{
+width:34px;
+height:34px;
+border-radius:10px;
+}
+.avatar svg{
+width:32px;
+height:32px;
+}
+#logout{
+font-size:11px;
+padding:6px 10px;
+}
+#mode{
+background:transparent;
+color:#398259;
+font-size:10px;
+padding:2px 0 5px;
+}
+#mode::before{
+content:'● ';
+}
+#message:empty{
+display:none;
+}
+.panel{
+padding:9px;
+margin:6px 0;
+border-radius:12px;
+}
+h2{
+font-size:13px;
+margin:2px 0 7px;
+}
+p{
+margin:4px 0;
+}
+small{
+font-size:10px;
+}
+.grid{
+gap:5px;
+}
+.metric{
+padding:7px;
+border-radius:8px;
+font-size:10px;
+}
+.metric strong{
+font-size:14px;
+margin-top:3px;
+}
+button{
+padding:6px 9px;
+font-size:11px;
+min-height:32px;
+border-radius:8px;
+}
+input,select{
+font-size:16px;
+padding:5px 7px;
+min-height:34px;
+width:100%;
+min-width:0;
+}
+label{
+min-width:0;
+font-size:10px;
+}
+input[type=month],
+input[type=date]{
+display:block;
+width:100%;
+min-width:0;
+max-width:100%;
+box-sizing:border-box;
+}
+input[type=date]::-webkit-date-and-time-value,
+input[type=month]::-webkit-date-and-time-value{
+text-align:left;
+}
+.ultra-period label{
+display:grid;
+grid-template-columns:1fr minmax(0,55%);
+align-items:center;
+gap:6px;
+}
+.ultra-period input{
+font-size:13px;
+}
+.compact-saldo{
+padding:11px;
+}
+.compact-saldo #v3Balance{
+font-size:25px;
+}
+.compact-saldo .metric{
+padding:6px;
+}
+.compact-saldo .metric strong{
+font-size:14px;
+}
+.compact-saldo button{
+margin-top:6px!important;
+}
+.ultra-note{
+font-size:9px;
+display:block;
+margin-top:3px;
+}
+#home>.panel.grid{
+grid-template-columns:repeat(3,minmax(0,1fr));
+}
+#home>.panel.grid .metric{
+padding:7px 5px;
+}
+.expiry-stats{
+margin:5px 0;
+gap:4px;
+}
+.expiry-stats div{
+padding:5px 2px;
+font-size:10px;
+}
+.expiry-stats strong{
+font-size:17px;
+}
+.entry{
+padding:7px 0;
+}
+.entry b{
+font-size:12px;
+}
+.entry p{
+font-size:11px;
+}
+#productList .entry{
+background:#f7effc;
+border:0;
+border-radius:9px;
+padding:8px;
+margin:6px 0;
+}
+#productList .entry .grid{
+grid-template-columns:repeat(3,minmax(0,1fr));
+gap:4px;
+}
+#productList .metric{
+padding:5px;
+}
+#productList .metric strong{
+font-size:12px;
+overflow-wrap:anywhere;
+}
+.ultra-actions{
+display:flex;
+justify-content:flex-end;
+gap:4px;
+}
+.ultra-actions button{
+flex:none!important;
+padding:5px 9px;
+}
+.expiry-card{
+padding:8px;
+margin:5px 0;
+border-radius:9px;
+}
+.expiry-card p{
+margin:3px 0;
+}
+.expiry-card .row{
+justify-content:flex-end;
+gap:4px;
+}
+.expiry-card .row button{
+flex:0 1 auto;
+font-size:10px;
+padding:5px 9px;
+}
+.expiry-chip{
+font-size:10px;
+padding:3px 6px;
+}
+.ultra-filter{
+display:grid;
+grid-template-columns:1fr 100px;
+gap:5px;
+align-items:end;
+}
+.ultra-filter select{
+font-size:12px;
+}
+.ultra-report{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:6px;
+}
+.ultra-report>*{
+min-width:0;
+}
+.ultra-report select,
+.ultra-report input{
+font-size:13px;
+}
+#summary .hero{
+padding:11px;
+margin:7px 0;
+}
+#summary .hero strong{
+font-size:23px;
+}
+.nav{
+padding:4px 2px max(4px,env(safe-area-inset-bottom));
+}
+.nav button{
+font-size:9px;
+padding:5px 2px;
+border-radius:9px;
+}
+dialog .panel{
+padding:8px;
+}
+`;
+
+document.head.appendChild(ultraStyle);
+
+
+// HEADER DAN PERIODE
+if(!local){
+$('mode').textContent='Database terhubung';
+}
+
+const uPeriod=$('month').closest('.panel');
+uPeriod.classList.add('ultra-period');
+
+const uGo=go;
+
+go=function(p){
+uGo(p);
+uPeriod.hidden=['products','expiry'].includes(p);
+};
+
+const uNote=cSaldo.querySelector(':scope > small');
+
+if(uNote){
+uNote.classList.add('ultra-note');
+}
+
+
+// POSISI STATISTIK BERANDA
+const uStats=$('home').querySelector(
+':scope > .panel.grid'
+);
+
+if(uStats){
+cSaldo.after(uStats);
+}
+
+
+// RINGKAS PENGINGAT DAN GARANSI
+const uReminder=$('homeExpired').closest('.panel');
+const uWarranty=$('gPending').closest('.panel');
+
+function ultraPanelHead(panel,buttonText){
+let h=panel.querySelector('h2');
+let b=panel.querySelector('button');
+if(!h||!b)return;
+
+let head=document.createElement('div');
+head.className='compact-head';
+
+panel.prepend(head);
+head.append(h,b);
+
+b.textContent=buttonText;
+b.style.cssText='font-size:10px;padding:5px 8px';
+}
+
+ultraPanelHead(uReminder,'Lihat →');
+ultraPanelHead(uWarranty,'Kelola →');
+
+
+// FILTER EXPIRED SEJAJAR
+const uFilter=document.createElement('div');
+uFilter.className='ultra-filter';
+
+$('expirySearch').before(uFilter);
+uFilter.appendChild($('expirySearch'));
+uFilter.appendChild(
+$('expiryFilter').closest('label')
+);
+
+
+// FILTER LAPORAN SEJAJAR
+const uReport=document.createElement('div');
+uReport.className='ultra-report';
+
+$('reportKind').closest('label').before(uReport);
+
+uReport.append(
+$('reportKind').closest('label'),
+$('reportDate').closest('label')
+);
+
+
+// TAMPILAN PRODUK TIGA KOLOM
+function ultraProducts(){
+$('productList').querySelectorAll('.entry')
+.forEach(el=>{
+let grid=el.querySelector('.grid');
+let profitLine=grid?.nextElementSibling;
+
+if(grid&&grid.children.length===2&&
+profitLine?.tagName==='P'){
+
+let profitValue=profitLine.querySelector('b');
+
+if(profitValue){
+let m=document.createElement('div');
+m.className='metric';
+
+let s=document.createElement('strong');
+s.textContent=profitValue.textContent;
+
+m.append('Untung',s);
+grid.appendChild(m);
+
+profitLine.remove();
+}
+}
+});
+}
+
+
+// TOMBOL EDIT DAN HAPUS
+function ultraActions(){
+
+document.querySelectorAll(
+'#productList .entry .row,'+
+'#salesList .entry .row,'+
+'#expensesList .entry .row'
+).forEach(el=>{
+el.classList.add('ultra-actions');
+
+el.querySelectorAll(
+'[data-edit],[data-pe]'
+).forEach(b=>{
+b.textContent='✎';
+b.title='Edit';
+b.setAttribute('aria-label','Edit');
+});
+
+el.querySelectorAll(
+'[data-delete],[data-pd]'
+).forEach(b=>{
+b.textContent='✕';
+b.title='Hapus';
+b.setAttribute('aria-label','Hapus');
+});
+});
+
+}
+
+
+// RINGKAS REKAP LABA
+const uSummaryBase=renderSummary;
+
+renderSummary=function(){
+uSummaryBase();
+
+let grid=$('summary').querySelector('.grid');
+if(!grid)return;
+
+let last=grid.lastElementChild;
+if(!last)return;
+
+last.className='hero';
+grid.before(last);
+
+};
+
+$('reportKind').onchange=renderSummary;
+$('reportDate').onchange=renderSummary;
+
+
+// RINGKAS TOTAL BIAYA
+$('compactExpenseTotal').parentElement
+.style.cssText=
+'display:flex;align-items:center;'+
+'justify-content:space-between;'+
+'margin:5px 0;background:#fce5f2';
+
+
+// PERBAIKI STATUS HEADER
+const uRender=render;
+
+render=function(){
+uRender();
+
+ultraProducts();
+ultraActions();
+
+if(!local){
+$('mode').textContent='Database terhubung';
+}
+
+};
+$('month').onchange=render;
+$('search').oninput=render;
+
+const uEnter=enter;
+
+enter=async function(demo){
+await uEnter(demo);
+if(!demo){
+$('mode').textContent='Database terhubung';
+}
+};
+  // WITY FINANCE V5 FINAL DESIGN
+
+const finalStyle=document.createElement('style');
+
+finalStyle.textContent=`
+/* Form popup dua kolom */
+.final-form{
+display:grid;
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:8px;
+}
+.final-form>label{
+min-width:0;
+}
+.final-form>.full{
+grid-column:1/-1;
+}
+.final-form input,
+.final-form select{
+width:100%;
+min-width:0;
+max-width:100%;
+font-size:16px;
+padding:7px 8px;
+min-height:36px;
+border-radius:8px;
+}
+.final-form label{
+font-size:11px;
+font-weight:600;
+gap:4px;
+}
+.final-form>.row{
+grid-column:1/-1;
+}
+.final-form>.row button{
+padding:9px;
+}
+.final-form .metric{
+grid-column:1/-1;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:10px;
+background:#f0e4fc;
+color:#75479b;
+}
+.final-form .metric strong{
+margin:0;
+font-size:17px;
+}
+dialog{
+width:94%!important;
+max-width:460px!important;
+padding:9px!important;
+border-radius:16px!important;
+}
+dialog .panel{
+padding:10px;
+margin:4px 0;
+}
+dialog h2{
+font-size:15px;
+margin:4px 0 12px;
+padding-right:32px;
+}
+dialog .compact-close{
+min-width:32px;
+}
+input[type=date],
+input[type=month]{
+width:100%;
+max-width:100%;
+min-width:0;
+box-sizing:border-box;
+-webkit-appearance:none;
+appearance:none;
+}
+input[type=date]::-webkit-date-and-time-value,
+input[type=month]::-webkit-date-and-time-value{
+min-width:0;
+text-align:left;
+}
+.ultra-period label{
+grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+}
+.ultra-report{
+grid-template-columns:repeat(2,minmax(0,1fr));
+}
+#summary>.grid{
+grid-template-columns:repeat(3,minmax(0,1fr));
+gap:5px;
+}
+#summary>.grid .metric{
+padding:7px 5px;
+}
+#summary>.grid .metric strong{
+font-size:clamp(11px,3.3vw,15px);
+}
+#summary .hero{
+padding:13px;
+}
+#summary .hero strong{
+font-size:25px;
+}
+#finalToast{
+position:fixed;
+top:14px;
+left:50%;
+transform:translateX(-50%);
+width:90%;
+max-width:420px;
+padding:12px;
+border-radius:12px;
+font-size:13px;
+font-weight:600;
+z-index:99999;
+box-shadow:0 4px 20px #49365b20;
+}
+.final-toast-success{
+background:#e1f3e5;
+color:#286d45;
+}
+.final-toast-error{
+background:#ffe4ed;
+color:#a43e65;
+}
+`;
+
+document.head.appendChild(finalStyle);
+
+
+// SUSUN FORM PENJUALAN
+function finalField(form,name){
+return form.elements[name].closest('label');
+}
+
+const finalSaleFields=[
+finalField(sale,'tanggal'),
+finalField(sale,'expired'),
+$('productPick').closest('label'),
+finalField(sale,'aplikasi'),
+$('customerPick').closest('label'),
+finalField(sale,'pelanggan'),
+finalField(sale,'whatsapp'),
+finalField(sale,'supplier'),
+finalField(sale,'modal'),
+finalField(sale,'harga_jual'),
+finalField(sale,'jumlah'),
+finalField(sale,'pembayaran'),
+finalField(sale,'status'),
+finalField(sale,'catatan')
+];
+
+const finalSalePreview=$('preview').closest('.metric');
+const finalSaleButtons=sale.querySelector('.row');
+
+finalSaleFields.forEach(el=>sale.appendChild(el));
+
+sale.appendChild(finalSalePreview);
+sale.appendChild(finalSaleButtons);
+
+sale.querySelectorAll(':scope > .grid')
+.forEach(el=>{
+if(!el.children.length)el.remove();
+});
+
+sale.classList.add('final-form');
+
+$('productPick').closest('label').classList.add('full');
+
+finalField(sale,'aplikasi').classList.add('full');
+
+$('productPick').closest('label').firstChild.textContent='Master produk';
+
+$('customerPick').closest('label').firstChild.textContent='Pelanggan lama';
+
+finalField(sale,'tanggal').firstChild.textContent='Tanggal order';
+
+finalField(sale,'expired').firstChild.textContent='Tanggal expired';
+
+finalField(sale,'whatsapp').firstChild.textContent='WhatsApp';
+
+finalField(sale,'modal').firstChild.textContent='Modal (Rp)';
+
+finalField(sale,'harga_jual').firstChild.textContent='Harga jual (Rp)';
+
+finalSalePreview.firstChild.textContent='Estimasi keuntungan ';
+
+finalSaleButtons.querySelector('button').textContent='Simpan';
+
+finalSaleButtons.querySelector('button[type=button]').textContent='Batal';
+
+
+// SUSUN FORM MASTER PRODUK
+const finalProductButtons=pf.querySelector('.row');
+
+[
+finalField(pf,'aplikasi'),
+finalField(pf,'supplier'),
+finalField(pf,'durasi'),
+finalField(pf,'modal'),
+finalField(pf,'harga_jual')
+].forEach(el=>pf.appendChild(el));
+
+pf.querySelectorAll(':scope > .grid')
+.forEach(el=>{
+if(!el.children.length)el.remove();
+});
+
+pf.classList.add('final-form');
+
+finalField(pf,'aplikasi').classList.add('full');
+
+finalField(pf,'durasi').firstChild.textContent='Durasi (hari)';
+
+finalField(pf,'modal').firstChild.textContent='Modal (Rp)';
+
+finalField(pf,'harga_jual').firstChild.textContent='Harga jual (Rp)';
+
+pf.insertAdjacentHTML('beforeend',`
+<div class="metric">
+Untung per unit
+<strong id="productProfitPreview">Rp0</strong>
+</div>
+`);
+
+pf.appendChild(finalProductButtons);
+
+function finalProductProfit(){
+$('productProfitPreview').textContent=rp(
+Number(pf.elements.harga_jual.value||0)
+-Number(pf.elements.modal.value||0)
+);
+}
+
+pf.addEventListener('input',finalProductProfit);
+
+const finalResetProduct=resetProduct;
+
+resetProduct=function(){
+finalResetProduct();
+finalProductProfit();
+};
+
+document.addEventListener('click',e=>{
+if(e.target.closest('[data-pe]')){
+finalProductProfit();
+}
+});
+
+
+// NOTIFIKASI OTOMATIS
+const finalToast=document.createElement('div');
+finalToast.id='finalToast';
+finalToast.hidden=true;
+finalToast.setAttribute('role','status');
+document.body.appendChild(finalToast);
+
+let finalToastTimer;
+
+msg=function(s){
+clearTimeout(finalToastTimer);
+
+$('message').textContent='';
+
+if(!s){
+finalToast.hidden=true;
+return;
+}
+
+let success=/berhasil/i.test(s);
+
+finalToast.className=success?
+'final-toast-success':'final-toast-error';
+
+finalToast.textContent=(success?'✓ ':'')+s;
+
+let activeDialog=document.querySelector('dialog[open]');
+
+(activeDialog||document.body).appendChild(finalToast);
+
+finalToast.hidden=false;
+
+if(success){
+finalToastTimer=setTimeout(()=>{
+finalToast.hidden=true;
+},3000);
+}
+};
+
+finalToast.onclick=()=>{
+finalToast.hidden=true;
+};
+
+
+// PERBAIKI POPUP EDIT DAN ORDER ULANG
+document.addEventListener('click',e=>{
+if(e.target.closest('[data-repeat]')){
+if(!cSale.open)cSale.showModal();
+}
+});
+
+
+// PREVIEW KEUNTUNGAN PRODUK
+  
+ // WITY FINANCE V6 FIX RUPIAH & EXPIRED
+
+const moneyFields = [
+  sale.elements.modal,
+  sale.elements.harga_jual,
+  pf.elements.modal,
+  pf.elements.harga_jual,
+  exp.elements.nominal,
+  $('targetInput'),
+  $('withdrawForm').elements.nominal
+];
+
+function moneyValue(value){
+  return Number(String(value).replace(/\./g,'')) || 0;
+}
+
+function moneyFormat(value){
+  return moneyValue(value).toLocaleString('id-ID');
+}
+
+function formatMoneyInput(el){
+  if(el.value){
+    el.value = moneyFormat(el.value.replace(/\D/g,''));
+  }
+}
+
+moneyFields.forEach(el=>{
+  el.type = 'text';
+  el.inputMode = 'numeric';
+  el.pattern = '[0-9.]+';
+  el.removeAttribute('min');
+  el.removeAttribute('step');
+
+  el.addEventListener('input',()=>{
+    formatMoneyInput(el);
+    preview();
+    finalProductProfit();
+  });
+});
+
+// PREVIEW KEUNTUNGAN
+preview = function(){
+  let modal = moneyValue(sale.elements.modal.value);
+  let jual = moneyValue(sale.elements.harga_jual.value);
+  let jumlah = Number(sale.elements.jumlah.value)||0;
+
+  $('preview').textContent = rp((jual-modal)*jumlah);
+};
+
+sale.oninput = preview;
+
+finalProductProfit = function(){
+  let modal = moneyValue(pf.elements.modal.value);
+  let jual = moneyValue(pf.elements.harga_jual.value);
+
+  $('productProfitPreview').textContent = rp(jual-modal);
+};
+
+pf.addEventListener('input',finalProductProfit);
+
+// SIMPAN NOMINAL SEBAGAI ANGKA
+[
+  sale,
+  pf,
+  exp,
+  $('targetForm'),
+  $('withdrawForm')
+].forEach(form=>{
+  let original = form.onsubmit;
+
+  form.onsubmit = function(e){
+    let fields = moneyFields.filter(el=>el.form===form);
+
+    fields.forEach(el=>{
+      if(el.value) el.value = String(moneyValue(el.value));
+    });
+
+    try{
+      return original.call(form,e);
+    }finally{
+      fields.forEach(formatMoneyInput);
+    }
+  };
+});
+
+// FORMAT TANGGAL
+function indoDate(d){
+  return String(d||'').slice(0,10)
+    .split('-').reverse().join('-');
+}
+
+// STATUS EXPIRED
+function expiryStatus(r){
+  let n = expiryDays(r);
+
+  if(n<0)return 'late';
+  if(n===0)return 'today';
+  if(n<=3)return 'soon';
+  return 'active';
+}
+
+renderExpiry = function(){
+  const renewed = new Set(
+    rows.map(r=>r.repeat_of).filter(Boolean)
+  );
+
+  const all = rows.filter(r=>r.expired);
+
+  const current = all.filter(
+    r=>!renewed.has(r.id)
+  );
+
+  $('expiryStats').innerHTML = [
+    ['Expired','late'],
+    ['Hari ini','today'],
+    ['H-3','soon'],
+    ['Aktif','active']
+  ].map(([label,k])=>`
+    <div class="${k}-exp">
+      <strong>${current.filter(
+        r=>expiryStatus(r)===k
+      ).length}</strong>
+      ${label}
+    </div>
+  `).join('');
+
+  let f = $('expiryFilter').value;
+  let q = $('expirySearch').value
+    .toLowerCase().trim();
+
+  let list = (
+    f==='history'
+    ? all.filter(r=>renewed.has(r.id))
+    : current.filter(r=>
+      f==='all' ||
+      expiryStatus(r)===f ||
+      (f==='soon' && expiryStatus(r)==='today')
+    )
+  ).filter(r=>
+    `${r.aplikasi} ${r.pelanggan||''}`
+    .toLowerCase().includes(q)
+  ).sort((a,b)=>expiryDays(a)-expiryDays(b));
+
+  $('expiryList').innerHTML = list.map(r=>{
+    let n = expiryDays(r);
+    let k = expiryStatus(r);
+
+    let label = n<0
+      ? 'Lewat '+Math.abs(n)+' hari'
+      : n===0
+      ? 'Hari ini'
+      : n+' hari lagi';
+
+    return `
+    <div class="expiry-card v6-expiry">
+      <div class="v6-expiry-head">
+        <b>${esc(r.aplikasi)}</b>
+        <span class="expiry-chip ${k}-exp">
+          ${f==='history'?'Sudah order ulang':label}
+        </span>
+      </div>
+
+      <small>
+        ${esc(r.pelanggan||'Tanpa nama')}
+        · ${indoDate(r.expired)}
+      </small>
+
+      ${f==='history'?'':`
+        <div class="row">
+          <button class="secondary"
+            data-repeat="${esc(r.id)}">
+            Order Ulang
+          </button>
+          <button class="wa"
+            data-wa="${esc(r.id)}">
+            WhatsApp
+          </button>
+        </div>
+      `}
+    </div>`;
+  }).join('') || '<p>Tidak ada data.</p>';
+};
+
+$('expirySearch').oninput = renderExpiry;
+$('expiryFilter').onchange = renderExpiry;
+
+$('expiryFilter').insertAdjacentHTML(
+  'beforeend',
+  '<option value="today">Hari ini</option>'
+);
+
+// ULTRA COMPACT STYLE
+const v6Style = document.createElement('style');
+
+v6Style.textContent = `
+#expiryStats{
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:4px;
+}
+.today-exp{
+  background:#ffe5d1;
+  color:#b56828;
+}
+.v6-expiry{
+  background:white;
+  padding:8px;
+  margin:5px 0;
+}
+.v6-expiry-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:6px;
+  margin-bottom:4px;
+}
+.v6-expiry-head b{
+  font-size:12px;
+  overflow-wrap:anywhere;
+}
+.v6-expiry .expiry-chip{
+  white-space:nowrap;
+  font-size:9px;
+}
+.v6-expiry .row{
+  margin-top:4px;
+}
+.v6-expiry .row button{
+  min-height:26px;
+  padding:4px 8px;
+  font-size:10px;
+}
+`;
+
+document.head.appendChild(v6Style);
+
+preview();
+finalProductProfit();
+
+
+finalProductProfit();
+  
+// WITY FINANCE V8 - EXPIRED CUSTOMER
+
+function shortDate(d){
+  if(!d)return '-';
+  let [y,m,t]=String(d).slice(0,10).split('-');
+  return `${t}/${m}/${y.slice(-2)}`;
+}
+
+const customerExpiryBase = renderExpiry;
+
+renderExpiry = function(){
+  customerExpiryBase();
+
+  document.querySelectorAll('#expiryList .v6-expiry')
+  .forEach(card=>{
+    let btn=card.querySelector('[data-repeat]');
+    if(!btn)return;
+
+    let r=rows.find(x=>String(x.id)===btn.dataset.repeat);
+    if(!r)return;
+
+    let head=card.querySelector('.v6-expiry-head b');
+
+    head.className='v8-customer';
+    head.textContent='♙ '+(r.pelanggan||'Tanpa nama');
+
+    let detail=card.querySelector('small');
+
+    detail.innerHTML=`
+      <div class="v8-app">${esc(r.aplikasi)}</div>
+      <div class="v8-dates">
+        Order: ${shortDate(r.tanggal)}
+        · <b>Exp: ${shortDate(r.expired)}</b>
+      </div>
+    `;
+  });
+};
+
+const v8Style=document.createElement('style');
+
+v8Style.textContent=`
+#expiryList .v6-expiry{
+  padding:7px 8px;
+  margin:5px 0;
+  border-radius:9px;
+}
+#expiryList .v8-customer{
+  background:#efe1fc;
+  color:#75479b;
+  font-size:13px;
+  font-weight:750;
+  padding:3px 7px;
+  border-radius:5px;
+}
+.v8-app{
+  font-size:12px;
+  color:#49365b;
+  margin:4px 0 2px;
+}
+.v8-dates{
+  font-size:10px;
+  color:#806b91;
+}
+.v8-dates b{
+  color:#75479b;
+  font-weight:700;
+}
+#expiryList .v6-expiry .row{
+  margin-top:3px;
+  gap:4px;
+}
+#expiryList .v6-expiry button{
+  min-height:25px;
+  padding:4px 8px;
+  font-size:10px;
+}
+`;
+
+document.head.appendChild(v8Style);
+
+$('expirySearch').oninput=renderExpiry;
+$('expiryFilter').onchange=renderExpiry;
+
+// WITY FINANCE V9 - PENJUALAN COMPACT
+
+const v9EntryBase = entry;
+
+entry = function(r,type){
+
+  if(type !== 'transaksi'){
+    return v9EntryBase(r,type);
+  }
+
+  let lunas = r.status === 'Lunas';
+  let modal = Number(r.modal)*Number(r.jumlah);
+  let jual = Number(r.harga_jual)*Number(r.jumlah);
+  let untung = jual-modal;
+
+  return `
+  <div class="entry v9-sale">
+
+    <div class="v9-head">
+      <b class="v9-customer">
+        ♙ ${esc(r.pelanggan||'Tanpa nama')}
+      </b>
+
+      <span class="expiry-chip ${lunas?'active-exp':'late-exp'}">
+        ${lunas?'✓ Lunas':'Belum lunas'}
+      </span>
+    </div>
+
+    <div class="v9-app">
+      ${esc(r.aplikasi)}
+    </div>
+
+    <div class="v9-date">
+      Order: ${shortDate(r.tanggal)}
+    </div>
+
+    <div class="v9-money">
+      <div class="v9-modal">
+        Modal
+        <strong>${rp(modal)}</strong>
+      </div>
+
+      <div class="v9-jual">
+        Jual
+        <strong>${rp(jual)}</strong>
+      </div>
+
+      <div class="${untung<0?'v9-rugi':'v9-untung'}">
+        ${untung<0?'Rugi':'Untung'}
+        <strong>${rp(Math.abs(untung))}</strong>
+      </div>
+    </div>
+
+    <div class="row ultra-actions">
+      ${!lunas?`
+        <button data-paid="${esc(r.id)}">
+          Lunaskan
+        </button>
+      `:''}
+
+      <button class="secondary"
+        data-edit="${esc(r.id)}"
+        data-type="transaksi"
+        aria-label="Edit">✎</button>
+
+      <button class="danger"
+        data-delete="${esc(r.id)}"
+        data-type="transaksi"
+        aria-label="Hapus">✕</button>
+    </div>
+
+  </div>`;
+};
+
+const v9Style=document.createElement('style');
+
+v9Style.textContent=`
+.v9-sale{
+  background:white;
+  border:1px solid #e8dcef;
+  border-radius:9px;
+  padding:7px 8px;
+  margin:5px 0;
+}
+.v9-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:5px;
+}
+.v9-sale .v9-customer{
+  background:#efe1fc;
+  color:#75479b;
+  font-size:13px;
+  font-weight:750;
+  padding:3px 7px;
+  border-radius:5px;
+}
+.v9-head .expiry-chip{
+  white-space:nowrap;
+}
+.v9-app{
+  font-size:12px;
+  margin-top:4px;
+}
+.v9-date{
+  color:#806b91;
+  font-size:10px;
+  margin:2px 0 5px;
+}
+.v9-money{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:4px;
+}
+.v9-money>div{
+  padding:5px 6px;
+  border-radius:6px;
+  font-size:10px;
+  min-width:0;
+}
+.v9-money strong{
+  display:block;
+  font-size:12px;
+  margin-top:2px;
+  overflow-wrap:anywhere;
+}
+.v9-modal{
+  background:#f0e4fc;
+  color:#75479b;
+}
+.v9-jual{
+  background:#fce5f2;
+  color:#955579;
+}
+.v9-untung{
+  background:#e1f3e5;
+  color:#286d45;
+}
+.v9-rugi{
+  background:#fce2e7;
+  color:#a23c55;
+}
+.v9-sale .row{
+  margin-top:4px;
+  gap:4px;
+}
+.v9-sale .row button{
+  min-height:25px;
+  font-size:10px;
+  padding:4px 8px;
+}
+`;
+
+document.head.appendChild(v9Style);
+
+// WITY FINANCE V10 - BIG MOBILE NAVIGATION
+
+const v10Icons = {
+  home: '<path d="M3 10L12 3L21 10V21H15V14H9V21H3Z"/>',
+
+  products: '<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/>',
+
+  salesPage: '<circle cx="12" cy="12" r="9"/><path d="M12 8V16M8 12H16"/>',
+
+  expensesPage: '<rect x="3" y="5" width="18" height="15" rx="3"/><path d="M3 10H21M15 15H18"/>',
+
+  expiry: '<circle cx="12" cy="12" r="9"/><path d="M12 7V12L16 14"/>',
+
+  reports: '<path d="M4 3V20H21M8 16V11M13 16V5M18 16V8"/>'
+};
+
+const v10Labels = {
+  home:'Beranda',
+  products:'Produk',
+  salesPage:'Penjualan',
+  expensesPage:'Biaya',
+  expiry:'Expired',
+  reports:'Laporan'
+};
+
+document.querySelectorAll('#nav button')
+.forEach(btn=>{
+  let page=btn.dataset.page;
+
+  btn.innerHTML=`
+    <span class="v10-icon">
+      <svg viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.9"
+        stroke-linecap="round"
+        stroke-linejoin="round">
+        ${v10Icons[page]}
+      </svg>
+    </span>
+    <span class="v10-label">
+      ${v10Labels[page]}
+    </span>
+  `;
+});
+
+const v10Style=document.createElement('style');
+
+v10Style.textContent=`
+#nav{
+  display:grid;
+  grid-template-columns:repeat(6,minmax(0,1fr));
+  gap:2px;
+  padding:8px 3px max(10px,env(safe-area-inset-bottom));
+  background:#ffffff;
+  border-top:1px solid #e8dcef;
+  box-shadow:0 -3px 15px #49365b0d;
+  z-index:100;
+}
+
+#nav button{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  width:100%;
+  min-width:0;
+  max-width:none;
+  min-height:65px;
+  padding:3px 0;
+  background:transparent;
+  color:#806397;
+}
+
+#nav .v10-icon{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:40px;
+  height:40px;
+  border-radius:13px;
+  background:#f3eafa;
+  color:#8753b6;
+}
+
+#nav .v10-icon svg{
+  width:25px;
+  height:25px;
+}
+
+#nav .v10-label{
+  font-size:clamp(10px,3vw,12px);
+  font-weight:650;
+  white-space:nowrap;
+}
+
+#nav button.active{
+  background:transparent;
+  color:#7540a4;
+}
+
+#nav button.active .v10-icon{
+  background:#9560c6;
+  color:white;
+  box-shadow:0 3px 8px #9560c640;
+}
+
+main{
+  padding-bottom:calc(100px + env(safe-area-inset-bottom));
+}
+`;
+
+document.head.appendChild(v10Style);
+
+// WITY FINANCE V11 - SMART FINANCE
+
+// SEMBUNYIKAN PIUTANG
+$('debt').closest('.metric').hidden = true;
+$('debtsList').closest('.panel').hidden = true;
+$('compactPaymentFilter').value = 'all';
+$('compactPaymentFilter').hidden = true;
+
+// SEMUA TRANSAKSI BARU LUNAS
+sale.elements.status.closest('label').hidden = true;
+
+sale.addEventListener('submit', e=>{
+  if(editSale){
+    let old = rows.find(
+      r=>String(r.id)===String(editSale)
+    );
+
+    if(old && old.status!=='Lunas'){
+      if(!confirm('Pembayaran sudah diterima?')){
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        return;
+      }
+    }
+  }
+
+  sale.elements.status.value = 'Lunas';
+
+},true);
+
+const v11ResetSale = resetSale;
+
+resetSale = function(){
+  v11ResetSale();
+  sale.elements.status.value = 'Lunas';
+};
+
+document.addEventListener('click',e=>{
+  if(e.target.closest('[data-repeat]')){
+    sale.elements.status.value = 'Lunas';
+  }
+});
+
+
+// RINGKASAN PENJUALAN HARI INI
+
+cSaldo.insertAdjacentHTML('afterend',`
+<div class="panel" id="v11TodayPanel">
+  <div class="compact-head">
+    <h2>Penjualan hari ini ♡</h2>
+    <small id="v11TodayDate"></small>
+  </div>
+
+  <div class="v11-grid">
+    <div class="v11-purple">
+      Transaksi
+      <strong id="v11TodayCount">0</strong>
+    </div>
+
+    <div class="v11-pink">
+      Omzet
+      <strong id="v11TodaySales">Rp0</strong>
+    </div>
+
+    <div class="v11-green">
+      Untung
+      <strong id="v11TodayProfit">Rp0</strong>
+    </div>
+  </div>
+</div>
+`);
+
+
+// RINGKASAN BULANAN
+
+const v11Monthly = $('cost').closest('.panel');
+
+v11Monthly.classList.add('v11-monthly');
+
+v11Monthly.insertAdjacentHTML('afterbegin',`
+<h2 class="v11-full">Ringkasan periode ♡</h2>
+`);
+
+$('count').closest('.metric')
+.classList.add('v11-total');
+
+$('count').closest('.metric')
+.firstChild.textContent = 'Total transaksi ';
+
+
+// PENGINGAT EXPIRED BERANDA
+
+const v11Reminder = $('homeExpired')
+.closest('.expiry-stats');
+
+v11Reminder.insertAdjacentHTML('afterbegin',`
+<div class="late-exp">
+  <strong id="v11LateCount">0</strong>
+  Expired
+</div>
+`);
+
+$('homeExpired').parentElement.className =
+'today-exp';
+
+$('homeTomorrow').parentElement.className =
+'soon-exp';
+
+$('homeSoon').parentElement.className =
+'soon-exp';
+
+v11Reminder.classList.add('v11-reminder');
+
+
+// APLIKASI PALING CUAN
+
+uWarranty.insertAdjacentHTML('afterend',`
+<div class="panel">
+  <h2>Aplikasi paling cuan ♡</h2>
+  <small>Berdasarkan laba kotor periode terpilih</small>
+  <div id="v11Ranking"></div>
+</div>
+
+<div class="panel">
+  <h2>Metode pembayaran ♡</h2>
+  <small>Pembayaran pelanggan yang sudah diterima</small>
+  <div id="v11Payments"></div>
+  <div class="v11-payment-total">
+    Total pembayaran
+    <strong id="v11PaymentTotal">Rp0</strong>
+  </div>
+</div>
+`);
+
+
+// WARNA GARANSI
+
+$('gPending').parentElement.classList.add(
+  'v11-yellow'
+);
+
+$('gDone').parentElement.classList.add(
+  'v11-green'
+);
+
+
+// PERINGATAN HARGA JUAL DI BAWAH MODAL
+
+function v11Warning(form,id){
+
+  let warning = document.createElement('div');
+
+  warning.id = id;
+  warning.className = 'v11-warning full';
+  warning.hidden = true;
+
+  warning.textContent =
+  '⚠ Harga jual lebih rendah dari modal. Transaksi ini rugi.';
+
+  form.querySelector('.metric').before(warning);
+
+  function check(){
+
+    let modal = moneyValue(
+      form.elements.modal.value
+    );
+
+    let jual = moneyValue(
+      form.elements.harga_jual.value
+    );
+
+    warning.hidden = !(
+      form.elements.harga_jual.value!=='' &&
+      jual<modal
+    );
+  }
+
+  form.addEventListener('input',check);
+  form.addEventListener('change',check);
+
+  form.addEventListener('submit',e=>{
+    check();
+
+    if(!warning.hidden &&
+      !confirm('Harga jual di bawah modal. Tetap simpan?')){
+
+      e.preventDefault();
+      e.stopImmediatePropagation();
+    }
+  },true);
+
+  form.addEventListener('reset',()=>{
+    warning.hidden=true;
+  });
+
+  return check;
+}
+
+const v11SaleCheck = v11Warning(
+  sale,'v11SaleWarning'
+);
+
+const v11ProductCheck = v11Warning(
+  pf,'v11ProductWarning'
+);
+
+document.addEventListener('click',e=>{
+  if(e.target.closest(
+    '[data-edit],[data-pe],[data-repeat]'
+  )){
+    v11SaleCheck();
+    v11ProductCheck();
+  }
+});
+
+
+// PERHITUNGAN OTOMATIS V11
+
+function renderV11(){
+
+  let a = filtered(rows);
+
+  let todayRows = rows.filter(
+    r=>r.tanggal===day()
+  );
+
+  const sum = (arr,fn)=>
+    arr.reduce((s,r)=>s+fn(r),0);
+
+  const salesTotal = r=>
+    Number(r.harga_jual)*Number(r.jumlah);
+
+  // Penjualan hari ini
+
+  $('v11TodayDate').textContent =
+    shortDate(day());
+
+  $('v11TodayCount').textContent =
+    todayRows.length;
+
+  $('v11TodaySales').textContent =
+    rp(sum(todayRows,salesTotal));
+
+  $('v11TodayProfit').textContent =
+    rp(sum(todayRows,profit));
+
+
+  // Saldo yang sudah diterima
+
+  let unpaid = a.filter(
+    r=>r.status!=='Lunas'
+  );
+
+  let received = a.filter(
+    r=>r.status==='Lunas'
+  );
+
+  let pending = sum(unpaid,salesTotal);
+
+  let net = sum(a,profit)
+    -sum(filtered(expenses),
+      r=>Number(r.nominal));
+
+  let withdrawn = sum(
+    filtered(withdrawals),
+    r=>Number(r.nominal)
+  );
+
+  $('v3Balance').textContent =
+    rp(net-pending-withdrawn);
+
+  // Data pembayaran lama tidak diubah otomatis
+
+  let oldNotice = $('v11OldNotice');
+
+  if(!oldNotice){
+
+    oldNotice = document.createElement('div');
+
+    oldNotice.id = 'v11OldNotice';
+    oldNotice.className = 'v11-warning';
+
+    cSaldo.after(oldNotice);
+  }
+
+  oldNotice.hidden = unpaid.length===0;
+
+  oldNotice.textContent =
+    'Ada '+unpaid.length+
+    ' transaksi lama yang belum lunas. '+
+    'Periksa melalui menu Penjualan.';
+
+
+  // Pengingat expired
+
+  let renewed = new Set(
+    rows.map(r=>r.repeat_of).filter(Boolean)
+  );
+
+  $('v11LateCount').textContent =
+    rows.filter(r=>
+      r.expired &&
+      !renewed.has(r.id) &&
+      expiryDays(r)<0
+    ).length;
+
+
+  // Peringkat keuntungan aplikasi
+
+  let ranking = new Map();
+
+  a.forEach(r=>{
+
+    let name = r.aplikasi;
+
+    ranking.set(
+      name,
+      (ranking.get(name)||0)+profit(r)
+    );
+
+  });
+
+  let ranked = [...ranking]
+    .sort((a,b)=>b[1]-a[1]);
+
+  let highest = Math.max(
+    1,...ranked.map(r=>Math.abs(r[1]))
+  );
+
+  $('v11Ranking').innerHTML =
+    ranked.map(([name,value],i)=>`
+
+    <div class="v11-rank">
+
+      <div class="v11-line">
+        <span>${i+1}. ${esc(name)}</span>
+        <b style="color:${
+          value<0?'#a23c55':'#75479b'
+        }">${rp(value)}</b>
+      </div>
+
+      <div class="bar">
+        <span style="
+          width:${Math.abs(value)/highest*100}%;
+          ${value<0?'background:#d87591':''}
+        "></span>
+      </div>
+
+    </div>
+
+  `).join('')||'<p>Belum ada penjualan.</p>';
+
+
+  // Metode pembayaran
+
+  let paymentTypes = [
+    'QRIS','Mandiri','Tunai','Lainnya'
+  ];
+
+  let paymentIcons = [
+    '▦','▤','▣','◇'
+  ];
+
+  $('v11Payments').innerHTML =
+    paymentTypes.map((name,i)=>{
+
+      let matching = received.filter(r=>
+
+        name==='Lainnya'
+        ? !paymentTypes.slice(0,3)
+          .includes(r.pembayaran)
+        : r.pembayaran===name
+
+      );
+
+      return `
+      <div class="v11-payment">
+        <span class="v11-pay-icon">
+          ${paymentIcons[i]}
+        </span>
+
+        <div class="v11-pay-name">
+          <b>${name}</b>
+          <small>${matching.length} transaksi</small>
+        </div>
+
+        <strong>
+          ${rp(sum(matching,salesTotal))}
+        </strong>
+      </div>`;
+    }).join('');
+
+  $('v11PaymentTotal').textContent =
+    rp(sum(received,salesTotal));
+}
+
+
+// DESAIN V11 LAVENDER ULTRA COMPACT
+
+const v11Style = document.createElement('style');
+
+v11Style.textContent = `
+
+[hidden]{
+  display:none!important;
+}
+
+.v11-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:5px;
+}
+
+.v11-grid>div{
+  padding:8px 6px;
+  border-radius:9px;
+  font-size:11px;
+  min-width:0;
+}
+
+.v11-grid strong{
+  display:block;
+  font-size:clamp(12px,3.5vw,16px);
+  margin-top:4px;
+  overflow-wrap:anywhere;
+}
+
+.v11-purple{
+  background:#f0e4fc;
+  color:#75479b;
+}
+
+.v11-pink{
+  background:#fce5f2;
+  color:#955579;
+}
+
+.v11-green{
+  background:#e1f3e5!important;
+  color:#286d45!important;
+}
+
+.v11-yellow{
+  background:#fff0cf!important;
+  color:#865c13!important;
+}
+
+#home>.v11-monthly{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:6px;
+}
+
+.v11-full{
+  grid-column:1/-1;
+}
+
+#home>.v11-monthly .metric{
+  padding:9px;
+}
+
+#home>.v11-monthly .metric strong{
+  font-size:16px;
+}
+
+#home>.v11-monthly .v11-total{
+  grid-column:1/-1;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  background:#f0e4fc;
+  color:#75479b;
+}
+
+.v11-total strong{
+  margin:0;
+}
+
+.v11-reminder{
+  grid-template-columns:repeat(4,minmax(0,1fr));
+}
+
+.v11-reminder div{
+  font-size:10px;
+}
+
+.v11-reminder strong{
+  font-size:19px;
+}
+
+.v11-rank{
+  padding:8px 0;
+  border-bottom:1px solid #eee3f5;
+}
+
+.v11-rank:last-child{
+  border:0;
+}
+
+.v11-line{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+  margin-bottom:6px;
+  font-size:12px;
+}
+
+.v11-line span{
+  overflow-wrap:anywhere;
+  min-width:0;
+}
+
+.v11-line b{
+  white-space:nowrap;
+  color:#75479b;
+}
+
+.v11-payment{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding:8px 0;
+  border-bottom:1px solid #eee3f5;
+}
+
+.v11-pay-icon{
+  display:grid;
+  place-items:center;
+  background:#f0e4fc;
+  color:#8753b6;
+  width:32px;
+  height:32px;
+  border-radius:9px;
+  font-size:19px;
+}
+
+.v11-pay-name{
+  flex:1;
+}
+
+.v11-pay-name b{
+  font-size:13px;
+}
+
+.v11-pay-name small{
+  display:block;
+  margin-top:2px;
+}
+
+.v11-payment strong{
+  font-size:13px;
+  color:#75479b;
+}
+
+.v11-payment-total{
+  background:#f0e4fc;
+  color:#75479b;
+  padding:10px;
+  margin-top:7px;
+  border-radius:9px;
+  display:flex;
+  justify-content:space-between;
+  gap:6px;
+  font-size:12px;
+}
+
+.v11-warning{
+  background:#ffe4ed;
+  color:#a43e65;
+  border-radius:9px;
+  padding:9px;
+  font-size:12px;
+  margin:5px 0;
+}
+
+`;
+
+document.head.appendChild(v11Style);
+
+
+// AKTIFKAN SEMUA FITUR
+
+const v11RenderBase = render;
+
+render = function(){
+  v11RenderBase();
+  renderV11();
+};
+
+$('month').onchange = render;
+$('search').oninput = render;
+
+// WITY FINANCE V12 - GABUNG GRAFIK
+
+let v12ChartMode = 'profit';
+
+function findPanelByTitle(text){
+  return [...document.querySelectorAll('.panel h2')]
+    .find(h => h.textContent.trim() === text)
+    ?.closest('.panel');
+}
+
+// sembunyikan panel lama
+const oldDailyPanel = findPanelByTitle('Grafik keuntungan harian');
+const oldSalesChartPanel = findPanelByTitle('Penjualan per aplikasi');
+const oldRankPanel = findPanelByTitle('Aplikasi paling cuan ♡');
+
+if(oldDailyPanel) oldDailyPanel.hidden = true;
+if(oldSalesChartPanel) oldSalesChartPanel.hidden = true;
+if(oldRankPanel) oldRankPanel.hidden = true;
+
+// buat panel gabungan
+const v11MonthlyPanel = [...document.querySelectorAll('.panel h2')]
+  .find(h => h.textContent.trim() === 'Ringkasan periode ♡')
+  ?.closest('.panel');
+
+if(v11MonthlyPanel && !document.getElementById('v12Panel')){
+  v11MonthlyPanel.insertAdjacentHTML('afterend', `
+    <div class="panel" id="v12Panel">
+      <div class="compact-head">
+        <h2>Performa grafik ♡</h2>
+      </div>
+
+      <div class="v12-tabs">
+        <button type="button" id="v12TabProfit" class="secondary">Paling cuan</button>
+        <button type="button" id="v12TabDaily" class="secondary">Harian</button>
+        <button type="button" id="v12TabSales" class="secondary">Penjualan</button>
+      </div>
+
+      <small id="v12Caption"></small>
+      <div id="v12ChartWrap"></div>
+    </div>
+  `);
+}
+
+function v12SetMode(mode){
+  v12ChartMode = mode;
+  render();
+}
+
+document.addEventListener('click', e=>{
+  if(e.target.id === 'v12TabProfit') v12SetMode('profit');
+  if(e.target.id === 'v12TabDaily') v12SetMode('daily');
+  if(e.target.id === 'v12TabSales') v12SetMode('sales');
+});
+
+function v12BarList(items, formatter = rp){
+  if(!items.length) return '<p>Belum ada data.</p>';
+
+  let max = Math.max(1, ...items.map(x => Math.abs(x.value)));
+
+  return items.map((item, i) => `
+    <div class="v12-item">
+      <div class="v12-line">
+        <span>${item.rank ? item.rank + '. ' : ''}${esc(item.label)}</span>
+        <b>${formatter(item.value)}</b>
+      </div>
+      <div class="bar">
+        <span style="
+          width:${Math.abs(item.value)/max*100}%;
+          ${item.value < 0 ? 'background:#d87591;' : ''}
+        "></span>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderV12(){
+  const wrap = $('v12ChartWrap');
+  const caption = $('v12Caption');
+  if(!wrap || !caption) return;
+
+  const data = filtered(rows);
+
+  // tab active
+  const tabs = {
+    profit: $('v12TabProfit'),
+    daily: $('v12TabDaily'),
+    sales: $('v12TabSales')
+  };
+
+  Object.entries(tabs).forEach(([key, btn])=>{
+    if(!btn) return;
+    btn.classList.toggle('active', key === v12ChartMode);
+  });
+
+  if(v12ChartMode === 'daily'){
+    let daily = new Map();
+
+    data.forEach(r=>{
+      daily.set(
+        r.tanggal,
+        (daily.get(r.tanggal) || 0) + profit(r)
+      );
+    });
+
+    let items = [...daily]
+      .sort((a,b)=>a[0].localeCompare(b[0]))
+      .map(([label, value])=>({
+        label,
+        value
+      }));
+
+    caption.textContent = 'Grafik keuntungan harian pada periode terpilih';
+    wrap.innerHTML = v12BarList(items);
+    return;
+  }
+
+  if(v12ChartMode === 'sales'){
+    let salesMap = new Map();
+
+    data.forEach(r=>{
+      salesMap.set(
+        r.aplikasi,
+        (salesMap.get(r.aplikasi) || 0) + Number(r.harga_jual) * Number(r.jumlah)
+      );
+    });
+
+    let items = [...salesMap]
+      .sort((a,b)=>b[1]-a[1])
+      .map(([label, value])=>({
+        label,
+        value
+      }));
+
+    caption.textContent = 'Grafik omzet penjualan per aplikasi';
+    wrap.innerHTML = v12BarList(items);
+    return;
+  }
+
+  // default: paling cuan
+  let profitMap = new Map();
+
+  data.forEach(r=>{
+    profitMap.set(
+      r.aplikasi,
+      (profitMap.get(r.aplikasi) || 0) + profit(r)
+    );
+  });
+
+  let items = [...profitMap]
+    .sort((a,b)=>b[1]-a[1])
+    .map(([label, value], i)=>({
+      rank:i+1,
+      label,
+      value
+    }));
+
+  caption.textContent = 'Grafik laba kotor per aplikasi';
+  wrap.innerHTML = v12BarList(items);
+}
+
+const v12Style = document.createElement('style');
+
+v12Style.textContent = `
+#v12Panel .compact-head{
+  margin-bottom:8px;
+}
+
+.v12-tabs{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:6px;
+  margin-bottom:8px;
+}
+
+.v12-tabs button{
+  padding:8px 6px;
+  font-size:11px;
+  min-height:34px;
+  background:#f1e4fc;
+  color:#75479b;
+  border-radius:9px;
+}
+
+.v12-tabs button.active{
+  background:#9560c6;
+  color:white;
+}
+
+#v12Caption{
+  display:block;
+  margin-bottom:8px;
+  color:#806b91;
+}
+
+#v12ChartWrap{
+  display:grid;
+  gap:8px;
+}
+
+.v12-item{
+  padding:3px 0 8px;
+  border-bottom:1px solid #eee3f5;
+}
+
+.v12-item:last-child{
+  border-bottom:0;
+  padding-bottom:0;
+}
+
+.v12-line{
+  display:flex;
+  justify-content:space-between;
+  gap:8px;
+  margin-bottom:6px;
+  font-size:12px;
+  align-items:flex-start;
+}
+
+.v12-line span{
+  min-width:0;
+  overflow-wrap:anywhere;
+}
+
+.v12-line b{
+  white-space:nowrap;
+  color:#75479b;
+}
+`;
+
+document.head.appendChild(v12Style);
+
+// sambungkan ke render utama
+const v12RenderBase = render;
+render = function(){
+  v12RenderBase();
+  renderV12();
+};
+
+$('month').onchange = render;
+  
+// WITY FINANCE V13 - SMART ORDER
+
+const v13Order = sale.elements.tanggal;
+const v13Expired = sale.elements.expired;
+
+// PILIHAN DURASI OTOMATIS / MANUAL
+
+v13Expired.closest('label').insertAdjacentHTML(
+  'afterend',`
+  <div class="v13-date-settings full">
+    <label>Durasi (hari)
+      <input id="v13Duration"
+        type="number" min="1" step="1"
+        placeholder="Durasi">
+    </label>
+
+    <label>Pengaturan tanggal
+      <select id="v13DateMode">
+        <option value="auto">Otomatis</option>
+        <option value="manual">Manual</option>
+      </select>
+    </label>
+  </div>
+  `
+);
+
+const v13Duration = $('v13Duration');
+const v13Mode = $('v13DateMode');
+
+function v13GetDuration(){
+  let a = Date.parse(v13Order.value);
+  let b = Date.parse(v13Expired.value);
+
+  let n = Math.round((b-a)/86400000);
+
+  return Number.isFinite(n) && n>0 ? n : '';
+}
+
+function v13SyncDate(source){
+
+  if(v13Mode.value!=='auto')return;
+
+  let n = Number(v13Duration.value);
+
+  if(!Number.isInteger(n)||n<=0)return;
+
+  if(source==='expired'){
+
+    if(v13Expired.value){
+      v13Order.value =
+        datePlus(v13Expired.value,-n);
+    }
+
+  }else{
+
+    if(v13Order.value){
+      v13Expired.value =
+        datePlus(v13Order.value,n);
+    }
+
+  }
+}
+
+
+// TANGGAL SALING MENYESUAIKAN
+
+sale.elements.tanggal.removeEventListener(
+  'change',applyExpiry
+);
+
+v13Order.addEventListener('change',()=>{
+  v13SyncDate('order');
+});
+
+v13Expired.addEventListener('change',()=>{
+  v13SyncDate('expired');
+});
+
+v13Duration.addEventListener('change',()=>{
+  v13SyncDate('order');
+});
+
+v13Mode.addEventListener('change',()=>{
+  if(v13Mode.value==='auto'){
+    if(!v13Duration.value){
+      v13Duration.value=v13GetDuration();
+    }
+    v13SyncDate('order');
+  }
+});
+
+
+// DURASI DARI MASTER PRODUK
+
+const v13ProductPick =
+  $('productPick').onchange;
+
+$('productPick').onchange=function(e){
+
+  v13ProductPick.call(this,e);
+
+  let p=products.find(
+    x=>String(x.id)===this.value
+  );
+
+  v13Duration.value=p?.durasi||'';
+
+  v13Mode.value=p?.durasi?'auto':'manual';
+
+  v13SyncDate('order');
+
+  formatMoneyInput(sale.elements.modal);
+  formatMoneyInput(sale.elements.harga_jual);
+
+  v13ProductVisibility();
+  preview();
+};
+
+
+// SEMBUNYIKAN INPUT PRODUK GANDA
+
+function v13ProductVisibility(){
+
+  sale.elements.aplikasi.closest('label')
+  .hidden=!!$('productPick').value;
+
+}
+
+
+// DETAIL TAMBAHAN BISA DIBUKA TUTUP
+
+const v13Details=document.createElement('details');
+
+v13Details.className='v13-details full';
+
+v13Details.innerHTML=`
+  <summary>Detail tambahan (opsional)</summary>
+  <div class="v13-extra"></div>
+`;
+
+sale.querySelector('.metric').before(v13Details);
+
+const v13Extra=v13Details.querySelector('.v13-extra');
+
+['whatsapp','supplier','catatan'].forEach(k=>{
+  v13Extra.appendChild(
+    sale.elements[k].closest('label')
+  );
+});
+
+sale.elements.catatan.closest('label')
+.classList.add('full');
+
+
+// FORMAT RUPIAH DAN DURASI SAAT EDIT
+
+document.addEventListener('click',e=>{
+
+  let b=e.target.closest(
+    '[data-edit],[data-repeat]'
+  );
+
+  if(!b)return;
+
+  if(!b.dataset.repeat &&
+    b.dataset.type!=='transaksi')return;
+
+  let r=rows.find(x=>
+    String(x.id)===(b.dataset.edit||b.dataset.repeat)
+  );
+
+  if(!r)return;
+
+  let p=products.find(x=>
+    x.aplikasi===r.aplikasi &&
+    x.supplier===r.supplier
+  )||products.find(x=>
+    x.aplikasi===r.aplikasi
+  );
+
+  if(p){
+    $('productPick').value=p.id;
+  }
+
+  // Pertahankan durasi transaksi lama
+  v13Duration.value=
+    v13GetDuration()||p?.durasi||'';
+
+  v13Mode.value=v13Duration.value
+    ?'auto':'manual';
+
+  formatMoneyInput(sale.elements.modal);
+  formatMoneyInput(sale.elements.harga_jual);
+
+  v13ProductVisibility();
+
+  v13Details.open=false;
+
+  preview();
+
+});
+
+
+// RESET FORM
+
+const v13ResetBase=resetSale;
+
+resetSale=function(){
+
+  v13ResetBase();
+
+  v13Duration.value='';
+  v13Mode.value='auto';
+
+  v13Details.open=false;
+
+  v13ProductVisibility();
+
+};
+
+
+// VALIDASI TANGGAL
+
+sale.addEventListener('submit',e=>{
+
+  if(v13Expired.value &&
+    v13Expired.value<v13Order.value){
+
+    e.preventDefault();
+    e.stopImmediatePropagation();
+
+    msg('Tanggal expired tidak boleh sebelum tanggal order.');
+  }
+
+},true);
+
+
+// DESAIN FORM ULTRA COMPACT
+
+const v13Style=document.createElement('style');
+
+v13Style.textContent=`
+
+#saleForm{
+  gap:6px;
+}
+
+#saleForm label{
+  font-size:11px;
+  gap:3px;
+}
+
+#saleForm input,
+#saleForm select{
+  font-size:16px;
+  min-height:32px;
+  padding:5px 7px;
+}
+
+.v13-date-settings{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:6px;
+}
+
+.v13-details{
+  background:#f7effc;
+  border-radius:8px;
+  padding:8px;
+  color:#75479b;
+}
+
+.v13-details summary{
+  font-size:12px;
+  font-weight:650;
+  cursor:pointer;
+  padding:3px 0;
+}
+
+.v13-extra{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:6px;
+  margin-top:8px;
+}
+
+#saleForm .metric{
+  padding:9px;
+}
+
+#saleForm .metric strong{
+  font-size:18px;
+}
+
+#saleForm>.row{
+  position:sticky;
+  bottom:0;
+  background:white;
+  padding:6px 0;
+  z-index:5;
+}
+
+#saleForm>.row button{
+  min-height:36px;
+  font-size:13px;
+}
+
+`;
+
+document.head.appendChild(v13Style);
+
+v13ProductVisibility();
+// WITY FINANCE V12B - GRAFIK BATANG KE ATAS
+
+function v12ShortLabel(text, max=10){
+  text = String(text||'');
+  return text.length > max ? text.slice(0,max-1)+'…' : text;
+}
+
+function v12ShortDateLabel(d){
+  if(!d) return '-';
+  let [y,m,dd] = String(d).slice(0,10).split('-');
+  return `${dd}/${m}`;
+}
+
+function v12VerticalBars(items, opts={}){
+  const formatter = opts.formatter || rp;
+  const max = Math.max(1, ...items.map(x=>Math.abs(x.value||0)));
+
+  if(!items.length){
+    return '<p>Belum ada data.</p>';
+  }
+
+  return `
+    <div class="v12-vertical-scroll">
+      <div class="v12-vertical-chart">
+        ${items.map(item=>`
+          <div class="v12-col">
+            <div class="v12-top">
+              ${item.rank ? `<small class="v12-rank">${item.rank}</small>` : ''}
+              <b class="v12-value">${formatter(item.value)}</b>
+            </div>
+
+            <div class="v12-bar-wrap">
+              <div class="v12-bar ${item.value < 0 ? 'neg' : ''}"
+                style="height:${Math.max(8,(Math.abs(item.value)/max)*100)}%">
+              </div>
+            </div>
+
+            <div class="v12-label" title="${esc(item.fullLabel || item.label)}">
+              ${esc(item.label)}
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `;
+}
+
+// override renderV12 lama
+renderV12 = function(){
+  const wrap = $('v12ChartWrap');
+  const caption = $('v12Caption');
+
+  if(!wrap || !caption) return;
+
+  const data = filtered(rows);
+
+  const tabs = {
+    profit: $('v12TabProfit'),
+    daily: $('v12TabDaily'),
+    sales: $('v12TabSales')
+  };
+
+  Object.entries(tabs).forEach(([key,btn])=>{
+    if(btn) btn.classList.toggle('active', key===v12ChartMode);
+  });
+
+  if(v12ChartMode === 'daily'){
+    let daily = new Map();
+
+    data.forEach(r=>{
+      daily.set(
+        r.tanggal,
+        (daily.get(r.tanggal)||0) + profit(r)
+      );
+    });
+
+    let items = [...daily]
+      .sort((a,b)=>a[0].localeCompare(b[0]))
+      .map(([label,value])=>({
+        label: v12ShortDateLabel(label),
+        fullLabel: label,
+        value
+      }));
+
+    caption.textContent = 'Grafik keuntungan harian pada periode terpilih';
+    wrap.innerHTML = v12VerticalBars(items);
+    return;
+  }
+
+  if(v12ChartMode === 'sales'){
+    let salesMap = new Map();
+
+    data.forEach(r=>{
+      salesMap.set(
+        r.aplikasi,
+        (salesMap.get(r.aplikasi)||0) + Number(r.harga_jual)*Number(r.jumlah)
+      );
+    });
+
+    let items = [...salesMap]
+      .sort((a,b)=>b[1]-a[1])
+      .map(([label,value])=>({
+        label: v12ShortLabel(label,11),
+        fullLabel: label,
+        value
+      }));
+
+    caption.textContent = 'Grafik omzet penjualan per aplikasi';
+    wrap.innerHTML = v12VerticalBars(items);
+    return;
+  }
+
+  // default = paling cuan
+  let profitMap = new Map();
+
+  data.forEach(r=>{
+    profitMap.set(
+      r.aplikasi,
+      (profitMap.get(r.aplikasi)||0) + profit(r)
+    );
+  });
+
+  let items = [...profitMap]
+    .sort((a,b)=>b[1]-a[1])
+    .map(([label,value],i)=>({
+      rank:i+1,
+      label: v12ShortLabel(label,11),
+      fullLabel: label,
+      value
+    }));
+
+  caption.textContent = 'Grafik laba kotor per aplikasi';
+  wrap.innerHTML = v12VerticalBars(items);
+};
+
+// style batang vertikal
+const v12BStyle = document.createElement('style');
+v12BStyle.textContent = `
+#v12ChartWrap{
+  display:block;
+}
+
+.v12-vertical-scroll{
+  overflow-x:auto;
+  padding-bottom:4px;
+}
+
+.v12-vertical-chart{
+  display:flex;
+  align-items:flex-end;
+  gap:10px;
+  min-width:max-content;
+  padding:8px 2px 2px;
+}
+
+.v12-col{
+  width:72px;
+  flex:0 0 72px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:6px;
+}
+
+.v12-top{
+  text-align:center;
+  min-height:40px;
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+  align-items:center;
+  gap:2px;
+}
+
+.v12-rank{
+  font-size:10px;
+  color:#806b91;
+  line-height:1;
+}
+
+.v12-value{
+  font-size:11px;
+  color:#75479b;
+  line-height:1.15;
+  overflow-wrap:anywhere;
+}
+
+.v12-bar-wrap{
+  width:100%;
+  height:170px;
+  background:#f3ebfa;
+  border-radius:12px;
+  display:flex;
+  align-items:flex-end;
+  padding:6px;
+}
+
+.v12-bar{
+  width:100%;
+  border-radius:10px 10px 6px 6px;
+  background:linear-gradient(180deg,#b184dc,#9560c6);
+  min-height:8px;
+}
+
+.v12-bar.neg{
+  background:linear-gradient(180deg,#ef9ab2,#d87591);
+}
+
+.v12-label{
+  width:100%;
+  font-size:10px;
+  text-align:center;
+  color:#5f4a72;
+  overflow-wrap:anywhere;
+  line-height:1.2;
+  min-height:26px;
+}
+`;
+document.head.appendChild(v12BStyle);
+
+/* Wity Finance - personal order cards; existing accounting and database preserved. */
+const wfHome=$('home');
+$('app').classList.add('wf-personal');
+document.querySelector('#app header small').textContent='Pembukuan pribadi Witystore';
+const wfDashboard=document.createElement('div');
+wfDashboard.className='wf-dashboard';
+wfDashboard.innerHTML='<div class="wf-balance"><small>Keuntungan bersih periode ini</small><strong id="wfNet">Rp0</strong><small>Omzet − modal − pengeluaran</small></div><div class="wf-metrics"><div class="wf-stat">Omzet<strong id="wfOmzet">Rp0</strong></div><div class="wf-stat">Modal<strong id="wfModal">Rp0</strong></div><div class="wf-stat">Pengeluaran<strong id="wfBiaya">Rp0</strong></div><div class="wf-stat">Total order<strong id="wfCount">0</strong></div></div><div class="wf-addrow"><button type="button" id="wfAddSale">＋ Tambah order</button><button type="button" id="wfAddExpense" class="secondary">＋ Pengeluaran</button></div><div id="wfMetaInfo" hidden>Untuk menyimpan tanggal garansi &amp; status SS ke database, jalankan sekali file upgrade SQL di Supabase. Order lama tetap dapat dilihat dan diedit.</div><div><div class="wf-section-head"><h2>Daftar order</h2><small id="wfOrderCount"></small></div><div id="wfOrders"></div><button id="wfAllOrders" type="button" class="secondary">Lihat semua order</button></div><div><div class="wf-section-head"><h2>Pengeluaran</h2><button id="wfAllExpenses" class="secondary" type="button">Lihat semua</button></div><div id="wfExpenses"></div></div>';
+const wfMore=document.createElement('details');
+wfMore.className='wf-more';
+wfMore.innerHTML='<summary>Saldo, grafik, target &amp; laporan lainnya</summary>';
+for(const child of [...wfHome.children]){
+  if(child!==uReminder)wfMore.append(child);
+}
+wfHome.prepend(wfDashboard);
+wfHome.append(wfMore);
+if(cHomeAdd)cHomeAdd.hidden=true;
+$('wfAddSale').onclick=()=>{resetSale();go('salesPage');if(!cSale.open)cSale.showModal()};
+$('wfAddExpense').onclick=()=>{resetExpense();go('expensesPage');if(!cExpense.open)cExpense.showModal()};
+$('wfAllOrders').onclick=()=>go('salesPage');
+$('wfAllExpenses').onclick=()=>go('expensesPage');
+const wfStyle=document.createElement('style');
+wfStyle.textContent="\n#app.wf-personal{max-width:660px;padding:12px 12px calc(105px + env(safe-area-inset-bottom))}\nbody{background:#f8f4ff}\n.wf-personal header{padding:12px;background:#fff;border:1px solid #edddf7;border-radius:19px;gap:10px;margin-bottom:7px}\n.wf-personal header .avatar{width:43px;height:43px;flex-shrink:0;border-radius:14px}\n.wf-personal header .avatar svg{width:40px;height:40px}\n.wf-personal header h1{font-size:22px;letter-spacing:-.6px}\n.wf-personal header small{display:block;font-size:11px;margin-top:3px}\n.wf-personal #logout{padding:9px 12px;font-size:12px}\n.wf-personal .ultra-period{background:white;padding:9px 12px;border-radius:14px}\n.wf-dashboard{display:grid;gap:12px}\n.wf-balance{background:linear-gradient(120deg,#7951ab,#a477cb);color:#fff;border-radius:19px;padding:16px;display:flex;flex-direction:column;gap:5px;box-shadow:0 5px 16px #8057b125}\n.wf-balance small{color:#fff;font-size:12px}\n.wf-balance strong{font-size:clamp(25px,7vw,34px);overflow-wrap:anywhere}\n.wf-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}\n.wf-stat{border-radius:15px;padding:11px 12px;min-height:76px;display:flex;flex-direction:column;justify-content:center;gap:5px;color:#59436a;background:#ebe0fc;font-size:12px}\n.wf-stat:nth-child(2){background:#f9e0ed}.wf-stat:nth-child(3){background:#fff2d8}.wf-stat:nth-child(4){background:#dff2e9}\n.wf-stat strong{font-size:clamp(17px,5vw,22px);overflow-wrap:anywhere}\n.wf-addrow{display:grid;grid-template-columns:1fr 1fr;gap:8px}\n.wf-addrow button{border-radius:13px;min-height:44px;font-size:13px;padding:10px 5px}\n.wf-addrow .secondary{background:white;border:1px solid #dbc5ed;color:#75479b}\n.wf-section-head{display:flex;justify-content:space-between;align-items:center;gap:8px}\n.wf-section-head h2{font-size:18px;margin:0;color:#65418a}\n.wf-order{background:#fff;border:1px solid #ebdff5;border-radius:16px;padding:13px;margin:9px 0;box-shadow:0 2px 8px #8057b109}\n.wf-order-head{display:flex;gap:9px;justify-content:space-between;align-items:flex-start}\n.wf-order-head b{font-size:15px;min-width:0;overflow-wrap:anywhere;color:#49365b}\n.wf-profit{font-size:13px;font-weight:800;background:#e1f4e9;color:#256647;border-radius:10px;padding:7px 9px;white-space:normal;overflow-wrap:anywhere;text-align:right;max-width:53%}\n.wf-profit.loss{background:#ffe5eb;color:#9a3a56}\n.wf-customer{color:#6c577f;font-size:12px;margin:5px 0 9px;overflow-wrap:anywhere}\n.wf-costs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:7px 0}\n.wf-costs div{background:#f8f3fc;border-radius:9px;padding:7px;min-width:0;font-size:11px}\n.wf-costs strong{display:block;font-size:13px;margin-top:3px;overflow-wrap:anywhere}\n.wf-tags{display:flex;flex-wrap:wrap;gap:5px;margin:7px 0}\n.wf-tag{background:#f3edf9;color:#675078;padding:5px 8px;border-radius:8px;font-size:11px;overflow-wrap:anywhere}\n.wf-tag.good{background:#e2f4e9;color:#286d45}.wf-tag.warn{background:#fff1d2;color:#885e15}.wf-tag.bad{background:#fce4ec;color:#a23c55}\n.wf-note{font-size:12px;color:#765d87;margin:5px 0 8px;overflow-wrap:anywhere}\n.wf-wa-actions,.wf-manage-actions{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}\n.wf-wa-actions button,.wf-manage-actions button{font-size:11px;padding:7px 8px;border-radius:9px;min-height:32px}\n.wf-wa-actions button{background:#e7f6ef;color:#27714c;border:1px solid #b5dfc8}\n.wf-manage-actions button{flex:1;min-width:0}\n.wf-manage-actions button:disabled{opacity:.45;cursor:not-allowed}\n.wf-empty{border:1px dashed #e1d0ef;border-radius:15px;background:#fff;padding:24px;text-align:center;color:#806b91}\n#wfAllOrders{width:100%;padding:9px;margin-top:3px;font-size:12px}\n.wf-more{border:1px solid #e6d8f0;border-radius:15px;background:white;padding:12px;margin-top:12px}\n.wf-more summary{font-size:14px;cursor:pointer;color:#75479b;font-weight:700}\n.wf-more[open] summary{margin-bottom:10px}\n#wfMetaInfo{font-size:11px;color:#805721;background:#fff2d8;padding:8px;border-radius:9px;line-height:1.5}\n#wfMetaFields{padding:7px;background:#f8f3fc;border-radius:9px}\n.wf-personal #message:not(:empty){white-space:pre-wrap;overflow-wrap:anywhere}\n@media(max-width:350px){.wf-order-head b{font-size:13px}.wf-profit{font-size:11px}.wf-order{padding:10px}}\n";
+document.head.append(wfStyle);
+
+// Optional metadata supported by an additive SQL migration. Never overwrite old notes.
+let wfMetaAvailable=false,wfSchemaChecked=false;
+const wfMetaFields=document.createElement('div');
+wfMetaFields.id='wfMetaFields';
+wfMetaFields.className='grid full';
+wfMetaFields.hidden=true;
+wfMetaFields.innerHTML='<label>Garansi sampai (opsional)<input type="date" id="wfWarrantyField"></label><label>Screenshot login<select id="wfSSField"><option value="">Belum dicatat</option><option value="false" selected>Belum diterima</option><option value="true">Sudah diterima</option></select></label>';
+v13Expired.closest('label').after(wfMetaFields);
+function wfConfigureFields(available){
+  wfMetaAvailable=available;
+  wfMetaFields.hidden=!available;
+  for(const [el,name] of [[$('wfWarrantyField'),'garansi_sampai'],[$('wfSSField'),'ss_login']]){
+    if(available)el.name=name;else el.removeAttribute('name');
+    el.disabled=!available;
+  }
+  $('wfMetaInfo').hidden=available||local;
+}
+const wfOriginalLoad=load;
+load=async function(){
+  await wfOriginalLoad();
+  if(local){wfConfigureFields(true)}
+  else if(!wfSchemaChecked){
+    wfSchemaChecked=true;
+    try{
+      const {error}=await db.from('transaksi').select('garansi_sampai,ss_login').limit(1);
+      wfConfigureFields(!error);
+    }catch(e){wfConfigureFields(false)}
+  }
+  render();
+};
+const wfOriginalChange=change;
+change=async function(type,id,data,del=false){
+  if(type==='transaksi'&&data){
+    data={...data};
+    if(!wfMetaAvailable){delete data.garansi_sampai;delete data.ss_login}
+    else {
+      if('garansi_sampai' in data)data.garansi_sampai=data.garansi_sampai||null;
+      if('ss_login' in data)data.ss_login=data.ss_login===''||data.ss_login===null?null:data.ss_login===true||data.ss_login==='true';
+    }
+  }
+  return wfOriginalChange(type,id,data,del);
+};
+sale.addEventListener('submit',e=>{
+  if(wfMetaAvailable&&$('wfWarrantyField').value&&$('wfWarrantyField').value<sale.elements.tanggal.value){
+    e.preventDefault();e.stopImmediatePropagation();msg('Tanggal garansi tidak boleh sebelum tanggal order.');
+  }
+},true);
+
+function wfDate(value){
+  if(!value)return '—';
+  const d=new Date(String(value).slice(0,10)+'T00:00:00Z');
+  if(!Number.isFinite(d.getTime()))return '—';
+  return new Intl.DateTimeFormat('id-ID',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}).format(d);
+}
+function wfDays(value){
+  if(!value)return null;
+  const n=Math.round((Date.parse(String(value).slice(0,10))-Date.parse(day()))/86400000);
+  return Number.isFinite(n)?n:null;
+}
+function wfTimeLeft(n){
+  return n===null?'Belum diatur':n<0?'Lewat '+Math.abs(n)+' hari':n===0?'Habis hari ini':n+' hari lagi';
+}
+function wfOrderCard(r){
+  const cost=Number(r.modal)*Number(r.jumlah),total=Number(r.harga_jual)*Number(r.jumlah),gain=total-cost;
+  const active=wfDays(r.expired),warranty=wfDays(r.garansi_sampai),renewed=rows.some(x=>String(x.repeat_of||'')===String(r.id));
+  const pay=r.status==='Lunas';
+  const status=renewed?'Order ulang':active===null?'Tanpa tanggal aktif':active<0?'Expired':active===0?'Habis hari ini':'Aktif';
+  const id=esc(r.id);
+  const ss=r.ss_login===true?'SS login diterima':r.ss_login===false?'SS login belum masuk':'SS login belum dicatat';
+  const ssClass=r.ss_login===true?'good':'warn';
+  return '<article class="entry wf-order"><div class="wf-order-head"><b>'+esc(r.aplikasi)+'</b><span class="wf-profit '+(gain<0?'loss':'')+'">'+(gain<0?'Rugi ':'Untung ')+rp(Math.abs(gain))+'</span></div><p class="wf-customer">♙ '+esc(r.pelanggan||'Tanpa nama')+' · '+esc(wfDate(r.tanggal))+(Number(r.jumlah)>1?' · '+esc(r.jumlah)+' unit':'')+'</p><div class="wf-costs"><div>Modal<strong>'+rp(cost)+'</strong></div><div>Harga jual<strong>'+rp(total)+'</strong></div></div><div class="wf-tags"><span class="wf-tag '+(renewed?'':active!==null&&active<0?'bad':active===0?'warn':active!==null?'good':'')+'">'+status+'</span><span class="wf-tag '+(pay?'good':'warn')+'">'+(pay?'Lunas':'Belum lunas')+'</span><span class="wf-tag '+(active!==null&&active<0?'bad':active===0?'warn':'')+'">◷ '+(r.expired?'Aktif s/d '+esc(wfDate(r.expired))+' · '+wfTimeLeft(active):'Masa aktif belum diatur')+'</span><span class="wf-tag '+(warranty!==null&&warranty<0?'bad':warranty===0?'warn':'')+'">◇ '+(r.garansi_sampai?'Garansi s/d '+esc(wfDate(r.garansi_sampai))+' · '+wfTimeLeft(warranty):'Garansi belum diatur')+'</span><span class="wf-tag '+ssClass+'">▣ '+ss+'</span></div>'+(r.catatan?'<p class="wf-note">Catatan: '+esc(r.catatan)+'</p>':'')+'<div class="wf-wa-actions"><button type="button" data-wfwa="ss" data-wfid="'+id+'">Logout / SS</button><button type="button" data-wfwa="active" data-wfid="'+id+'">Masa aktif</button><button type="button" data-wfwa="warranty" data-wfid="'+id+'">Garansi</button></div><button type="button" class="secondary wf-reminder-open" data-wfreminder="'+id+'">🔔 Kirim ke WityReminder</button><div class="wf-manage-actions"><button type="button" class="secondary" data-wfss="'+id+'" '+(!wfMetaAvailable?'disabled title="Aktifkan upgrade SQL terlebih dahulu"':'')+'>'+(r.ss_login===true?'Batalkan SS':'SS diterima')+'</button>'+(!pay?'<button type="button" data-paid="'+id+'">Lunaskan</button>':'')+'<button type="button" class="secondary" data-edit="'+id+'" data-type="transaksi">Edit</button><button type="button" class="danger" data-delete="'+id+'" data-type="transaksi">Hapus</button></div></article>';
+}
+const wfBaseEntry=entry;
+entry=function(r,type){return type==='transaksi'?wfOrderCard(r):wfBaseEntry(r,type)};
+function wfRenderDashboard(){
+  const a=filtered(rows),b=filtered(expenses);
+  const modal=a.reduce((s,r)=>s+Number(r.modal)*Number(r.jumlah),0);
+  const omzet=a.reduce((s,r)=>s+Number(r.harga_jual)*Number(r.jumlah),0);
+  const biaya=b.reduce((s,r)=>s+Number(r.nominal),0);
+  $('wfNet').textContent=rp(omzet-modal-biaya);
+  $('wfOmzet').textContent=rp(omzet);
+  $('wfModal').textContent=rp(modal);
+  $('wfBiaya').textContent=rp(biaya);
+  $('wfCount').textContent=String(a.length);
+  $('wfOrderCount').textContent=a.length>12?'12 dari '+a.length:a.length+' order';
+  $('wfOrders').innerHTML=a.length?a.slice().sort((x,y)=>String(y.tanggal).localeCompare(String(x.tanggal))).slice(0,12).map(wfOrderCard).join(''):'<div class="wf-empty">♡<p>Belum ada order pada periode ini.</p></div>';
+  $('wfAllOrders').hidden=a.length===0;
+  $('wfExpenses').innerHTML=b.length?b.slice().sort((x,y)=>String(y.tanggal).localeCompare(String(x.tanggal))).slice(0,5).map(r=>entry(r,'pengeluaran')).join(''):'<div class="wf-empty">Belum ada pengeluaran pada periode ini.</div>';
+}
+const wfOriginalRender=render;
+render=function(){wfOriginalRender();wfRenderDashboard()};
+$('month').onchange=render;
+$('search').oninput=render;
+
+document.addEventListener('click',async e=>{
+  const ssBtn=e.target.closest('[data-wfss]');
+  if(ssBtn){
+    if(!wfMetaAvailable)return;
+    const r=rows.find(x=>String(x.id)===ssBtn.dataset.wfss);
+    if(!r)return;
+    if(r.ss_login===true&&!confirm('Tandai SS login belum diterima?'))return;
+    ssBtn.disabled=true;
+    try{await change('transaksi',r.id,{ss_login:r.ss_login!==true});msg('Status screenshot login disimpan.')}
+    catch(err){msg('Gagal menyimpan SS: '+err.message);ssBtn.disabled=false}
+    return;
+  }
+  const btn=e.target.closest('[data-wfwa]');
+  if(!btn)return;
+  const r=rows.find(x=>String(x.id)===btn.dataset.wfid);
+  if(!r)return;
+  let phone=r.whatsapp||prompt('Nomor WhatsApp pelanggan (08… atau 62…)');
+  if(!phone)return;
+  phone=String(phone).replace(/\D/g,'');
+  if(phone.startsWith('0'))phone='62'+phone.slice(1);
+  if(!/^\d{8,15}$/.test(phone)){msg('Nomor WhatsApp tidak valid.');return}
+  const app=r.aplikasi;
+  let message='';
+  if(btn.dataset.wfwa==='ss')message='Hii kak, kalau akun '+app+' logout, chat admin yaa. Jangan lupa kirim screenshot login berhasil. Makasih kak!';
+  if(btn.dataset.wfwa==='active')message=r.expired?'Hii kak, masa aktif '+app+' sampai '+wfDate(r.expired)+' ('+wfTimeLeft(wfDays(r.expired))+'). Terima kasih yaa!':'Hii kak, mau cek masa aktif '+app+'? Chat admin yaa.';
+  if(btn.dataset.wfwa==='warranty')message=r.garansi_sampai?'Hii kak, garansi '+app+' sampai '+wfDate(r.garansi_sampai)+'. Kalau ada kendala, kirim screenshot dan detailnya yaa.':'Hii kak, kalau '+app+' ada kendala, boleh kirim screenshot dan detailnya untuk admin cek ketentuan garansi.';
+  window.open('https://wa.me/'+phone+'?text='+encodeURIComponent(message),'_blank','noopener,noreferrer');
+});
+wfRenderDashboard();
+
+const wfUltraOrderStyle=document.createElement('style');
+wfUltraOrderStyle.textContent="\n/* Ultra-compact mobile order cards */\n.wf-personal .wf-order{padding:9px 10px;margin:6px 0;border-radius:12px;box-shadow:none}\n.wf-personal .wf-order-head{gap:6px;align-items:center}\n.wf-personal .wf-order-head b{font-size:13px;line-height:1.25;flex:1;min-width:0}\n.wf-personal .wf-profit{font-size:11px;line-height:1.2;padding:5px 7px;border-radius:8px;max-width:49%}\n.wf-personal .wf-customer{font-size:11px;line-height:1.25;margin:4px 0 5px}\n.wf-personal .wf-costs{gap:5px;margin:4px 0}\n.wf-personal .wf-costs div{padding:5px 6px;min-height:24px;border-radius:6px;font-size:10px;display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:3px;line-height:1.2}\n.wf-personal .wf-costs strong{font-size:11px;line-height:1.2;margin:0;max-width:100%;overflow-wrap:anywhere}\n.wf-personal .wf-tags{gap:3px;margin:4px 0}\n.wf-personal .wf-tag{padding:3px 5px;border-radius:6px;font-size:10px;line-height:1.3}\n.wf-personal .wf-note{font-size:11px;margin:3px 0 4px;line-height:1.35}\n.wf-personal .wf-wa-actions,.wf-personal .wf-manage-actions{gap:4px;margin-top:5px}\n.wf-personal .wf-wa-actions button,.wf-personal .wf-manage-actions button{flex:1;min-width:0;min-height:30px;padding:5px 4px;font-size:10px;line-height:1.2;border-radius:7px}\n.wf-personal .wf-wa-actions button:focus-visible,.wf-personal .wf-manage-actions button:focus-visible{outline:2px solid #8753b6;outline-offset:2px}\n.wf-personal .wf-section-head h2{font-size:16px}\n.wf-personal .wf-dashboard{gap:9px}\n.wf-personal .wf-addrow button{min-height:38px;padding:7px 5px;font-size:12px}\n.wf-personal .wf-stat{min-height:66px;padding:9px;gap:4px;border-radius:12px}\n.wf-personal .wf-stat strong{font-size:18px}\n.wf-personal .wf-balance{padding:13px;border-radius:15px}\n.wf-personal .wf-balance strong{font-size:27px}\n.wf-personal .wf-empty{padding:16px}\n@media(max-width:350px){.wf-personal .wf-order-head b{font-size:12px}.wf-personal .wf-costs div{align-items:flex-start;flex-direction:column}.wf-personal .wf-wa-actions button,.wf-personal .wf-manage-actions button{font-size:10px}}\n";
+document.head.append(wfUltraOrderStyle);
+
+function wfWaReadField(lines, labels){
+  const re=new RegExp('^(?:[\\s*•_>\\-]*)('+labels+')\\s*(?::|=|[-–])\\s*(.+?)\\s*$','i');
+  for(const line of lines){const m=line.match(re);if(m)return m[2].replace(/^\*+|\*+$/g,'').trim()}
+  return '';
+}
+function wfWaMoney(value){
+  if(!value)return null;
+  const s=String(value).trim().toLowerCase().replace(/^rp[\s.]*\s*/,'').replace(/\s+/g,' ').trim();
+  const k=s.match(/^(\d+(?:[.,]\d{1,2})?)\s*(?:k|rb|ribu)$/);
+  if(k){const n=Number(k[1].replace(',','.'))*1000;return Number.isSafeInteger(n)&&n>=0?n:null}
+  if(/^\d+$/.test(s)){const n=Number(s);return Number.isSafeInteger(n)?n:null}
+  if(/^\d{1,3}(?:[., ]\d{3})+$/.test(s)){const n=Number(s.replace(/[., ]/g,''));return Number.isSafeInteger(n)?n:null}
+  return null;
+}
+function wfWaDate(value){
+  if(!value)return '';
+  let s=String(value).trim().toLowerCase(),y,m,d;
+  let a=s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
+  if(a){[,y,m,d]=a}
+  else if((a=s.match(/^(\d{1,2})[\/-](\d{1,2})[\/-](\d{4})$/))){[,d,m,y]=a}
+  else if((a=s.match(/^(\d{1,2})\s+([a-z]+)\s+(\d{4})$/))){
+    const months=['januari','februari','maret','april','mei','juni','juli','agustus','september','oktober','november','desember'];
+    const i=months.findIndex(x=>x===a[2]||x.slice(0,3)===a[2]);
+    if(i<0)return '';[,d,,y]=a;m=i+1;
+  }else return '';
+  const iso=String(y).padStart(4,'0')+'-'+String(m).padStart(2,'0')+'-'+String(d).padStart(2,'0');
+  const stamp=Date.parse(iso);
+  return Number.isFinite(stamp)&&new Date(stamp).toISOString().slice(0,10)===iso?iso:'';
+}
+function wfWaNorm(value){return String(value||'').toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,' ').trim().replace(/\s+/g,' ')}
+function wfWaParse(text,master=[]){
+  // Ignore WhatsApp export timestamps and sender metadata; only explicit field labels are parsed.
+  const lines=String(text||'').split(/\r?\n/).map(s=>s.replace(/^\[[^\]]{1,65}\]\s*[^:]{1,50}:\s*/,'').replace(/^\s*[*_]+|[*_]+\s*$/g,'').trim());
+  const field=labels=>wfWaReadField(lines,labels);
+  const warnings=[];
+  let name=field('nama(?:\\s+pelanggan)?|pelanggan|customer|nama\\s+pembeli');
+  let product=field('produk(?:\\s*\\/\\s*aplikasi)?|aplikasi|paket|order|pesanan');
+  const durationText=field('durasi|masa\\s+aktif|lama');
+  let days=null;
+  const dm=durationText.match(/^(\d{1,4})\s*(?:hari|h|d|day|days)?$/i);
+  if(dm&&Number(dm[1])>0)days=Number(dm[1]);
+  if(!days&&durationText){const wm=durationText.match(/^(\d{1,3})\s*(?:minggu|week|w)$/i);if(wm&&Number(wm[1])>0)days=Number(wm[1])*7}
+  const countText=field('jumlah|qty|kuantitas');
+  const countMatch=countText.match(/^(\d{1,5})(?:\s*(?:unit|pcs|akun))?$/i);
+  const qty=countMatch&&Number(countMatch[1])>0?Number(countMatch[1]):1;
+  if(countText&&!countMatch)warnings.push('Jumlah tidak terbaca; periksa jumlah unit.');
+  const priceText=field('harga(?:\\s+jual)?(?:\\s+per\\s+unit)?|jual|price');
+  const totalText=field('total(?:\\s+harga)?|total\\s+bayar');
+  let price=wfWaMoney(priceText);
+  let total=wfWaMoney(totalText);
+  if(priceText&&price===null)warnings.push('Harga chat tidak terbaca; isi harga jual manual.');
+  if(!priceText&&totalText){
+    if(total!==null&&total%qty===0)price=total/qty;
+    else warnings.push('Total dibagi jumlah unit tidak jelas; isi harga jual manual.');
+  }
+  if(price!==null&&price<1000)warnings.push('Harga jual di bawah Rp1.000; pastikan nominalnya benar.');
+  if(price!==null&&total!==null&&price*qty!==total)warnings.push('Harga per unit dan total di chat berbeda; cek kembali.');
+  const dateText=field('tanggal(?:\\s+order|\\s+pesanan)?|tgl(?:\\s+order)?|order\\s+date');
+  const expText=field('expired|exp|tanggal\\s+expired|aktif\\s+s\\s*\\/\\s*d|berakhir');
+  const date=wfWaDate(dateText),expired=wfWaDate(expText);
+  if(dateText&&!date)warnings.push('Tanggal order tidak terbaca; periksa tanggal.');
+  if(expText&&!expired)warnings.push('Tanggal expired tidak terbaca; atur secara manual.');
+  const phoneText=field('no\\.?\\s*(?:wa|whatsapp|hp)|nomor\\s*(?:wa|whatsapp|hp)|whatsapp|wa|telepon');
+  let phone=phoneText.replace(/\D/g,'');
+  if(phone&&!/^\d{8,15}$/.test(phone)){warnings.push('Nomor WA tidak valid; isi manual.');phone=''}
+  const note=field('catatan|note|keterangan');
+  let candidates=[];
+  if(product){
+    const n=wfWaNorm(product);
+    candidates=master.filter(p=>wfWaNorm(p.aplikasi)===n);
+  }else{
+    const hay=' '+wfWaNorm(lines.join(' '))+' ';
+    const matches=master.filter(p=>{const n=wfWaNorm(p.aplikasi);return n.length>=3&&hay.includes(' '+n+' ')});
+    if(matches.length){
+      const max=Math.max(...matches.map(p=>wfWaNorm(p.aplikasi).length));
+      candidates=matches.filter(p=>wfWaNorm(p.aplikasi).length===max);
+      const names=new Set(candidates.map(p=>wfWaNorm(p.aplikasi)));
+      if(names.size===1)product=candidates[0].aplikasi;else candidates=[];
+    }
+  }
+  if(candidates.length>1&&days){
+    const same=candidates.filter(p=>Number(p.durasi)===days);
+    if(same.length)candidates=same;
+  }
+  const selected=candidates.length===1?candidates[0]:null;
+  if(!name)warnings.push('Nama pelanggan belum ditemukan.');
+  if(!product)warnings.push('Produk belum ditemukan; pilih master atau isi manual.');
+  else if(!selected)warnings.push(candidates.length>1?'Ada beberapa master produk yang cocok; pilih supplier/produk yang benar.':'Produk tidak cocok persis dengan master; modal harus diperiksa atau diisi manual.');
+  if(selected&&days&&Number(selected.durasi)>0&&days!==Number(selected.durasi))warnings.push('Durasi chat berbeda dari master; durasi chat dipakai, periksa modal.');
+  if(selected&&price!==null&&Number(selected.harga_jual)!==price)warnings.push('Harga chat berbeda dari master; harga chat dipakai.');
+  if(durationText&&!days&&!expired&&!(selected&&Number(selected.durasi)>0))warnings.push('Durasi bulan/paket belum bisa dihitung; isi jumlah hari atau tanggal expired.');
+  if(price===null&&!selected)warnings.push('Harga jual belum ditemukan.');
+  return {name,product,days,qty,price,date,expired,phone,note,selected,warnings};
+}
+
+
+/* WhatsApp order draft importer: no access to WhatsApp, never auto-saves. */
+const wfWaDialog=document.createElement('dialog');
+wfWaDialog.className='wf-wa-dialog';
+wfWaDialog.innerHTML='<div class="wf-wa-head"><h2>Impor order WhatsApp</h2><button type="button" class="secondary" id="wfWaClose" aria-label="Tutup">✕</button></div><p>Salin chat order dari WA, lalu tempel di bawah. Data belum disimpan sampai kakak menekan Simpan transaksi.</p><label for="wfWaText">Chat order</label><textarea id="wfWaText" rows="8" maxlength="12000" placeholder="Nama: Nadia&#10;Produk: Netflix 2U Promo&#10;Durasi: 28 hari&#10;Harga: 25.000&#10;Nomor WA: 08xxxxxxxxxx"></textarea><small>Format paling akurat: Nama, Produk, Durasi (hari), Harga per unit, dan Nomor WA. Jangan tempel password, kode login, atau OTP.</small><div class="notice" id="wfWaError" hidden></div><div class="row"><button type="button" id="wfWaRead">Isi draft order</button><button type="button" class="secondary" id="wfWaClear">Kosongkan</button></div>';
+document.body.append(wfWaDialog);
+const wfWaDraftNote=document.createElement('div');
+wfWaDraftNote.className='notice full';
+wfWaDraftNote.hidden=true;
+sale.prepend(wfWaDraftNote);
+function wfWaOpen(){
+  $('wfWaError').hidden=true;
+  if(!wfWaDialog.open)wfWaDialog.showModal();
+}
+const wfWaHomeBtn=document.createElement('button');
+wfWaHomeBtn.type='button';wfWaHomeBtn.textContent='Impor chat WA';wfWaHomeBtn.className='secondary wf-wa-import';wfWaHomeBtn.onclick=wfWaOpen;
+wfDashboard.querySelector('.wf-addrow').append(wfWaHomeBtn);
+const wfWaSaleBtn=wfWaHomeBtn.cloneNode(true);
+wfWaSaleBtn.onclick=wfWaOpen;
+$('search').before(wfWaSaleBtn);
+$('wfWaClose').onclick=()=>wfWaDialog.close();
+$('wfWaClear').onclick=()=>{$('wfWaText').value='';$('wfWaError').hidden=true;$('wfWaText').focus()};
+const wfBeforeWaReset=resetSale;
+resetSale=function(){wfBeforeWaReset();wfWaDraftNote.hidden=true;wfWaDraftNote.textContent=''};
+$('wfWaRead').onclick=()=>{
+  const input=$('wfWaText').value.trim();
+  if(!input){$('wfWaError').textContent='Tempel chat order terlebih dahulu.';$('wfWaError').hidden=false;return}
+  const data=wfWaParse(input,products);
+  if(!data.name&&!data.product&&data.price===null&&!data.phone){$('wfWaError').textContent='Belum menemukan format order. Tambahkan label Nama:, Produk:, Durasi:, dan Harga:.';$('wfWaError').hidden=false;return}
+  resetSale();
+  if(data.date)sale.elements.tanggal.value=data.date;
+  if(data.selected){
+    $('productPick').value=String(data.selected.id);
+    $('productPick').onchange();
+  }else{
+    sale.elements.aplikasi.value=data.product;
+    sale.elements.modal.value='';
+    sale.elements.harga_jual.value='';
+  }
+  sale.elements.pelanggan.value=data.name;
+  sale.elements.whatsapp.value=data.phone;
+  sale.elements.jumlah.value=String(data.qty);
+  sale.elements.catatan.value=data.note;
+  if(data.price!==null)sale.elements.harga_jual.value=String(data.price);
+  if(data.expired){
+    v13Expired.value=data.expired;v13Mode.value='manual';v13Duration.value=v13GetDuration();
+    if(data.expired<sale.elements.tanggal.value)data.warnings.push('Expired sebelum tanggal order; periksa dan koreksi.');
+  }else if(data.days){
+    v13Duration.value=String(data.days);v13Mode.value='auto';v13SyncDate('order');
+  }else if(!data.selected||!Number(data.selected.durasi)){
+    v13Mode.value='manual';v13Duration.value='';v13Expired.value='';
+  }
+  formatMoneyInput(sale.elements.modal);
+  formatMoneyInput(sale.elements.harga_jual);
+  v13ProductVisibility();
+  preview();
+  const messages=['Draft dari WhatsApp — cek kembali sebelum simpan.','Pastikan pelanggan sudah membayar sebelum menyimpan (status default Lunas).'];
+  if(!data.date)messages.push('Tanggal order memakai hari ini; ubah bila perlu.');
+  if(data.warnings.length)messages.push(...data.warnings);
+  wfWaDraftNote.textContent=messages.join('\n• ');
+  wfWaDraftNote.style.whiteSpace='pre-wrap';
+  wfWaDraftNote.hidden=false;
+  // Chat text is held in memory only and cleared once the draft is created.
+  $('wfWaText').value='';
+  wfWaDialog.close();
+  go('salesPage');
+  if(!cSale.open)cSale.showModal();
+};
+const wfWaStyle=document.createElement('style');
+wfWaStyle.textContent="\n.wf-wa-dialog{width:calc(100% - 24px);max-width:450px;max-height:84vh;overflow:auto;border:1px solid #e4d5f0;border-radius:19px;padding:14px;background:#faf6ff;color:#49365b;box-sizing:border-box}\n.wf-wa-dialog::backdrop{background:#3d245e75}\n.wf-wa-dialog .wf-wa-head{display:flex;justify-content:space-between;align-items:center;gap:8px}\n.wf-wa-dialog h2{margin:0;font-size:17px;color:#75479b}\n.wf-wa-dialog p{font-size:12px;line-height:1.5;margin:8px 0}\n.wf-wa-dialog label{margin-top:9px;font-size:12px;color:#75479b}\n#wfWaText{display:block;width:100%;border:1px solid #dfcdea;border-radius:11px;padding:10px;margin:6px 0;resize:vertical;background:white;color:#49365b;font:14px system-ui;box-sizing:border-box}\n.wf-wa-dialog small{display:block;font-size:11px;line-height:1.45;margin:8px 0}\n.wf-wa-dialog .row{margin-top:10px}\n.wf-wa-dialog button{min-height:34px;font-size:12px}\n.wf-personal .wf-addrow{grid-template-columns:repeat(3,minmax(0,1fr))}\n.wf-personal .wf-addrow .wf-wa-import,.wf-personal #salesPage .wf-wa-import{background:#e2f5eb;border:1px solid #bce1cd;color:#2b7150;min-height:36px;padding:6px 4px;font-size:11px}\n.wf-personal #salesPage .wf-wa-import{display:block;width:100%;margin:5px 0}\n";
+document.head.append(wfWaStyle);
+
+$('connect').requestSubmit();
+window.addEventListener('pageshow',async ev=>{if(ev.persisted&&db){const {data}=await db.auth.getSession();if(!data.session)location.replace('wity-center.html?next=wity-finance.html')}});
+</script><style>
+.wf-reminder-open{width:100%;margin:7px 0;background:#eee5fa!important;color:#6d4a9c!important;font-size:12px!important}
+#wfReminderDialog{border:1px solid #e1d6ec;border-radius:17px;padding:15px;width:min(calc(100% - 24px),440px);max-height:88vh;overflow:auto;background:#fff;color:#443454}
+#wfReminderDialog::backdrop{background:#26183288}
+#wfReminderDialog h2{font-size:18px;margin:0;color:#7651ab}
+#wfReminderDialog p{font-size:12px;line-height:1.5;margin:7px 0}
+#wfReminderDialog label{font-size:12px;font-weight:650;display:block;margin:8px 0 3px}
+#wfReminderDialog input{width:100%;box-sizing:border-box;padding:9px;border:1px solid #dfd1ed;border-radius:8px}
+#wfReminderDialog button{min-height:36px}
+#wfReminderPreview{white-space:pre-line;background:#f2eafa;border-radius:9px;padding:10px}
+#wfReminderStatus{white-space:pre-line;overflow-wrap:anywhere;color:#705192}
+#wfReminderDialog [hidden]{display:none!important}
+</style>
+<dialog id="wfReminderDialog">
+ <div class="row"><h2>🔔 WityReminder</h2><button type="button" class="secondary" id="wfReminderClose">Tutup</button></div>
+ <p id="wfReminderPreview"></p>
+ <p>Hanya aplikasi dan tanggal masa aktif dibagikan ke member yang nomor WA-nya cocok. Tidak ada modal, harga, catatan, atau keuntungan yang dibagikan.</p>
+ <form id="wfReminderLogin" hidden>
+  <p>Login sekali dengan akun admin <b>WityBestie Rewards</b> (bukan akun Finance jika berbeda).</p>
+  <label for="wfReminderEmail">Email admin Rewards</label><input id="wfReminderEmail" type="email" autocomplete="username" required>
+  <label for="wfReminderPassword">Kata sandi</label><input id="wfReminderPassword" type="password" autocomplete="current-password" required>
+  <button type="submit" id="wfReminderLoginBtn">Hubungkan Rewards</button>
+ </form>
+ <div id="wfReminderActions" hidden>
+  <p id="wfReminderMember"></p>
+  <button type="button" id="wfReminderSend" disabled>Kirim / perbarui langganan</button>
+  <button type="button" class="secondary" id="wfReminderRemove" hidden>Tarik dari WityReminder</button>
+  <p>Jika order diubah, sinkronkan kembali. Jika order akan dihapus atau dibatalkan, tarik dahulu dari Reminder.</p>
+ </div>
+ <p id="wfReminderStatus" role="status" aria-live="polite"></p>
+</dialog>
+<script>
+(()=>{
+ const byId=id=>document.getElementById(id);
+ let client=null,currentId=null,matched=null,busy=false,version=0;
+ const dlg=byId('wfReminderDialog');
+ const status=t=>byId('wfReminderStatus').textContent=t;
+ const wa=raw=>{let p=String(raw||'').replace(/[^0-9]/g,'');if(p.startsWith('0'))p='62'+p.slice(1);return p};
+ const current=()=>rows.find(r=>String(r.id)===currentId);
+ const source=()=> 'wf:'+currentId;
+ const validDate=d=>/^\d{4}-\d{2}-\d{2}$/.test(String(d||''))&&Number.isFinite(Date.parse(d));
+ const eligible=r=>r&&r.status==='Lunas'&&r.aplikasi&&r.aplikasi.length<=160&&validDate(r.tanggal)&&validDate(r.expired)&&r.expired>=r.tanggal&&/^[0-9]{8,16}$/.test(wa(r.whatsapp));
+ function getClient(){
+  if(!client)client=window.supabase.createClient('https://fbrvxonpoqvijrwhjmnt.supabase.co','sb_publishable_3xHe531NObIFctWC9L5ERg_hkarVUCy',{auth:{storage:localStorage,storageKey:'wity-center-store-v1',persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
+  return client;
+ }
+ async function rpc(name,args){const {data,error}=await getClient().rpc(name,args);if(error)throw error;return data}
+ function lock(on){busy=on;byId('wfReminderClose').disabled=on;byId('wfReminderLoginBtn').disabled=on;byId('wfReminderRemove').disabled=on;byId('wfReminderSend').disabled=on||!matched?.member_id||matched.conflict||!eligible(current())}
+ function showLogin(){byId('wfReminderLogin').hidden=false;byId('wfReminderActions').hidden=true;status('');}
+ async function check(){
+  const r=current(),v=++version;matched=null;
+  byId('wfReminderLogin').hidden=true;byId('wfReminderActions').hidden=false;byId('wfReminderMember').textContent='Memeriksa member...';byId('wfReminderSend').disabled=true;byId('wfReminderRemove').hidden=true;
+  if(!r)return;
+  try{
+   const m=await rpc('wity_reminder_admin_check',{p_source:source(),p_whatsapp:wa(r.whatsapp)});
+   if(v!==version||!dlg.open)return;
+   matched=m;
+   byId('wfReminderRemove').hidden=!m.exists;
+   byId('wfReminderMember').textContent=m.conflict?'Order sudah terhubung ke member lain. Tarik dahulu sebelum mengirim ke member baru.':m.member_id?'Member tujuan: '+m.name+(m.exists?' · Sudah disinkronkan':''):'Nomor WA belum cocok dengan member Rewards. Daftarkan member terlebih dahulu.';
+   if(!eligible(r))status('Pastikan transaksi lunas, nomor WA benar dan tanggal masa aktif lengkap.');
+   else status('');
+   lock(false);
+  }catch(e){
+   if(v!==version||!dlg.open)return;
+   byId('wfReminderMember').textContent='Pemeriksaan gagal.';
+   status(e?.message||'Gagal terhubung. Pastikan SQL WityReminder sudah dijalankan.');
+   byId('wfReminderSend').disabled=true;
+  }
+ }
+ async function open(id){
+  if(local){msg('WityReminder tidak tersedia di mode demo.');return;}
+  if(busy)return;
+  currentId=String(id);version++;matched=null;const r=current();if(!r)return;
+  byId('wfReminderPreview').textContent=(r.pelanggan||'Tanpa nama')+' · '+(r.aplikasi||'Tanpa aplikasi')+'\nWA: '+(wa(r.whatsapp)||'Belum diisi')+'\nAktif: '+wfDate(r.tanggal)+' s/d '+wfDate(r.expired);
+  status('');byId('wfReminderActions').hidden=true;byId('wfReminderLogin').hidden=true;
+  dlg.showModal();try{const {data}=await getClient().auth.getSession();if(!dlg.open)return;if(data.session)await check();else showLogin()}catch(e){showLogin();status('Koneksi Rewards belum tersedia. Coba lagi.');}
+ }
+ document.addEventListener('click',e=>{const b=e.target.closest('[data-wfreminder]');if(b)open(b.dataset.wfreminder)});
+ byId('wfReminderClose').onclick=()=>{if(!busy)dlg.close()};
+ dlg.addEventListener('cancel',e=>{if(busy)e.preventDefault()});
+ dlg.addEventListener('close',()=>{version++;matched=null;currentId=null;byId('wfReminderPassword').value=''});
+ byId('wfReminderLogin').onsubmit=async e=>{
+  e.preventDefault();if(busy)return;lock(true);status('Menghubungkan...');
+  try{const {error}=await getClient().auth.signInWithPassword({email:byId('wfReminderEmail').value.trim(),password:byId('wfReminderPassword').value});if(error)throw error;byId('wfReminderPassword').value='';await check();}
+  catch(err){status(err?.message||'Login gagal.');}finally{lock(false);}
+ };
+ byId('wfReminderSend').onclick=async()=>{
+  const r=current(),m=matched;if(busy||!eligible(r)||!m?.member_id||m.conflict)return;
+  lock(true);status('Menyimpan langganan...');
+  try{const result=await rpc('wity_reminder_admin_sync',{p_source:source(),p_whatsapp:wa(r.whatsapp),p_member:m.member_id,p_application:r.aplikasi,p_start:r.tanggal,p_expiry:r.expired});await check();status('✓ Langganan '+result.name+' berhasil disinkronkan. Masa aktif sampai '+wfDate(result.expiry)+'.');}
+  catch(e){status((e?.message||'Gagal sinkronisasi.')+' Cek ulang sebelum mengirim kembali.');}finally{lock(false);}
+ };
+ byId('wfReminderRemove').onclick=async()=>{
+  if(busy||!matched?.exists)return;
+  if(!confirm('Tarik langganan dari tampilan customer? Data Finance tidak akan dihapus.'))return;
+  lock(true);status('Menarik langganan...');
+  try{await rpc('wity_reminder_admin_remove',{p_source:source()});await check();status('✓ Langganan sudah ditarik dari WityReminder.');}
+  catch(e){status(e?.message||'Gagal menarik langganan.');}finally{lock(false);}
+ };
+})();
+</script></body></html>
+
+

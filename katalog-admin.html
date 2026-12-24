@@ -16,7 +16,7 @@ main{padding:14px 12px 60px}.hero{padding:14px 15px;border-radius:17px;gap:10px}
 @media(max-width:370px){.appCard{gap:6px;padding:10px 7px}.appCard .logo{width:31px;height:31px}.appCard .arrow{display:none}.head a{font-size:11px}.compactActions button{padding:7px;font-size:11px}}
 </style>
 </head><body>
-<header><div class="head"><div class="mark">W</div><div class="brand"><strong>WITYSTORE</strong><small>Admin katalog</small></div><a href="https://witystore28.web.app/" target="_blank" rel="noopener">Lihat katalog ↗</a><button id="logout" hidden>Keluar</button></div></header>
+<header><div class="head"><div class="mark">W</div><div class="brand"><strong>WITYSTORE</strong><small>Admin katalog</small></div><a href="wity-center.html">‹ Center</a><button id="logout" hidden>Keluar</button></div></header>
 <main><section id="login" class="panel login"><h1>Halo, Minty! 💜</h1><p class="muted">Masuk dengan akun admin WityRewards kamu.</p><form id="loginForm"><label class="field">Email<input id="email" type="email" autocomplete="username" required></label><label class="field">Password<input id="password" type="password" autocomplete="current-password" required></label><button class="primary wide" id="loginButton">Masuk</button></form><div id="loginMsg" role="status" hidden></div></section>
 <section id="dash" hidden>
 <div class="hero" id="hero"><div><h1>Katalog aplikasi</h1><p>Pilih aplikasi untuk kelola paket.</p></div><button class="primary" id="add">＋ Aplikasi</button></div>
@@ -26,7 +26,10 @@ main{padding:14px 12px 60px}.hero{padding:14px 15px;border-radius:17px;gap:10px}
 <dialog id="editor"><div class="modal"><form id="editForm"><div class="modalhead"><h2 id="editTitle">Tambah aplikasi</h2><button type="button" id="close">Tutup</button></div><label class="field">Nama aplikasi / kategori<input id="category" list="categories" required maxlength="100" placeholder="Contoh: NETFLIX BULANAN"><datalist id="categories"></datalist></label><label class="field">Logo aplikasi (opsional)<span class="row"><span id="preview" class="logo">W</span><input id="logoFile" type="file" accept="image/png,image/jpeg,image/webp"></span></label><label class="field">Atau link logo (HTTPS)<input id="logoUrl" type="url" placeholder="https://..."></label><div id="packFields"></div><button id="more" type="button" class="wide">＋ Tambah paket lain</button><button type="button" id="deleteEdit" hidden>Hapus paket permanen</button><div id="formMsg" role="status" hidden></div><div class="bottom"><button type="button" id="cancel">Batal</button><button class="primary" id="save">Simpan</button></div></form></div></dialog>
 <script type="module">
 import {createClient} from 'https://esm.sh/@supabase/supabase-js@2.49.4';
-const supa=createClient('https://fbrvxonpoqvijrwhjmnt.supabase.co','sb_publishable_3xHe531NObIFctWC9L5ERg_hkarVUCy',{auth:{storage:sessionStorage,storageKey:'wity-katalog-admin-v1',persistSession:true,autoRefreshToken:true}});
+const supa=createClient('https://fbrvxonpoqvijrwhjmnt.supabase.co','sb_publishable_3xHe531NObIFctWC9L5ERg_hkarVUCy',{auth:{storage:localStorage,storageKey:'wity-center-store-v1',persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
+const centerLogin=()=>location.replace('wity-center.html?next=katalog-admin.html'+(location.hash==='#promo'?'%23promo':''));
+supa.auth.onAuthStateChange((event)=>{if(event==='SIGNED_OUT')setTimeout(centerLogin,0)}); 
+window.addEventListener('pageshow',async ev=>{if(ev.persisted){const {data}=await supa.auth.getSession();if(!data.session)centerLogin()}});
 const $=id=>document.getElementById(id), el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e};
 const format=n=>new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(Number(n)||0);
 const active=p=>p.status==='aktif', name=p=>p.nama_produk||p.name||'Paket', category=p=>p.kategori||'Lainnya', norm=s=>s.trim().toLowerCase();
@@ -37,7 +40,7 @@ function btn(label,cls,fn){let b=el('button',cls,label);b.type='button';b.onclic
 async function checkSession(){const {data,error}=await supa.rpc('wity_catalog_is_admin');if(error)throw error;if(data!==true)throw Error('Akun ini tidak memiliki akses admin.');}
 async function begin(){await checkSession();$('login').hidden=true;$('dash').hidden=false;$('logout').hidden=false;await load()}
 $('loginForm').onsubmit=async e=>{e.preventDefault();$('loginButton').disabled=true;notice('loginMsg','Sedang masuk...');try{const {error}=await supa.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error)throw error;$('password').value='';await begin();notice('loginMsg')}catch(err){await supa.auth.signOut({scope:'local'});notice('loginMsg',err.message||'Gagal masuk.',true)}finally{$('loginButton').disabled=false}};
-$('logout').onclick=async()=>{await supa.auth.signOut({scope:'local'});location.reload()};
+$('logout').onclick=()=>location.assign('wity-center.html?logout=1');
 async function load(){if(busy)return;busy=true;$('refresh').disabled=true;try{await checkSession();let all=[],offset=0;while(true){let {data,error}=await supa.from('produk').select('id,name,kategori,harga,deskripsi,nama_produk,gambar_produk,status').order('id').range(offset,offset+499);if(error)throw error;all.push(...data);if(data.length<500)break;offset+=500}rows=all;loaded=true;render();notice('msg')}catch(err){notice('msg','Gagal memuat: '+err.message,true)}finally{busy=false;$('refresh').disabled=false}}
 function goApp(cat){selectedApp=cat;render();window.scrollTo({top:0,behavior:'auto'})}
 function render(){
@@ -85,5 +88,5 @@ $('editForm').onsubmit=async e=>{e.preventDefault();if(busy)return;busy=true;$('
 async function changeStatus(p){if(busy)return;if(active(p)&&!confirm('Sembunyikan '+name(p)+' dari katalog?'))return;await mutate(()=>supa.from('produk').update({status:active(p)?'nonaktif':'aktif'}).eq('id',p.id).select('id'),active(p)?'Paket disembunyikan.':'Paket ditampilkan.')}
 async function remove(p,fromEditor=false){if(busy||!confirm('Hapus permanen '+name(p)+'? Pilih Sembunyikan jika hanya stok kosong.'))return;if(fromEditor)close();await mutate(()=>supa.from('produk').delete().eq('id',p.id).select('id'),'Paket dihapus.')}
 async function mutate(fn,m){busy=true;try{await checkSession();const {data,error}=await fn();if(error)throw error;if(data.length!==1)throw Error('Paket tidak berubah.');busy=false;await load();notice('msg',m)}catch(err){notice('msg',err.message,true)}finally{busy=false}}
-try{const {data}=await supa.auth.getSession();if(data.session){try{await begin()}catch(err){await supa.auth.signOut({scope:'local'});notice('loginMsg',err.message,true)}}}catch(err){notice('loginMsg','Gagal menyambungkan. Coba muat ulang.',true)}
+try{const {data}=await supa.auth.getSession();if(!data.session){centerLogin()}else{try{await begin()}catch(err){await supa.auth.signOut({scope:'local'});notice('loginMsg',err.message,true)}}}catch(err){notice('loginMsg','Gagal menyambungkan. Coba muat ulang.',true)}
 </script></body></html>
